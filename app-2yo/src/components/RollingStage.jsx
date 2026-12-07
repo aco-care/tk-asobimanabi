@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import rollingData from '../data/rolling-activity.json';
 import Mascot2yo from './Mascot2yo';
+import Icon2yo from './Icons2yo';
 import PhraseText from './PhraseText';
 import Rolling3DStage from './Rolling3DStage';
 import Item3DThumb from './Item3DThumb';
@@ -266,7 +267,7 @@ export default function RollingStage({
           }}
           aria-label="おうちへ もどる"
         >
-          🏠
+          <Icon2yo name="home" size={24} />
         </button>
 
         <nav className="mode2-pills-inline" aria-label="あそびを えらぶ">
@@ -277,7 +278,10 @@ export default function RollingStage({
               className={`mode2-pill-btn ${mode === m.id ? 'active' : ''}`}
               onClick={() => handleModeSwitch(m.id)}
             >
-              <span>{m.emoji}</span>
+              <Icon2yo
+                name={m.id === 'everyday' ? 'shape_roll' : m.id === 'shapes' ? 'shapes' : 'playground'}
+                size={18}
+              />
               <span>{m.id === 'everyday' ? 'もの' : m.id === 'shapes' ? 'かたち' : 'じゆう'}</span>
             </button>
           ))}
@@ -289,7 +293,7 @@ export default function RollingStage({
           onClick={toggleMute}
           aria-label={mutedUi ? 'おとを オンにする' : 'おとを オフにする'}
         >
-          {mutedUi ? '🔇' : '🔊'}
+          <Icon2yo name={mutedUi ? 'sound_off' : 'sound_on'} size={24} />
         </button>
       </header>
 
@@ -309,8 +313,8 @@ export default function RollingStage({
               const done = i < roundIdx || (i === roundIdx && hasFoundRoller);
               const active = i === roundIdx;
               return (
-                <span key={r.id} className={`mini-dot ${done ? 'done' : ''} ${active ? 'active' : ''}`}>
-                  {done ? '🌸' : active ? '🌼' : '🌱'}
+                <span key={r.id} className="mini-dot-icon">
+                  <Icon2yo name={done ? 'flower' : active ? 'bud' : 'sprout'} size={20} />
                 </span>
               );
             })}
@@ -321,7 +325,6 @@ export default function RollingStage({
       {/* === モードA・B：スクロール不要！選択＋リアル3Dころころ体験 === */}
       {mode !== 'playground' && currentRound && (
         <main className={`stage2-oneview ${hasFoundRoller ? 'state-rolled' : 'state-choosing'}`}>
-          {/* 上段：2つの大きなイラストカード（どちらを何度押しても下の3Dステージが即座に反応！） */}
           <div className={`choice2-grid ${hasFoundRoller ? 'compact-after-roll' : ''}`}>
             {currentRound.choices.map((choice) => {
               const isPlopped = ploppedIds.includes(choice.id);
@@ -348,10 +351,10 @@ export default function RollingStage({
                   aria-label={`${choice.label} を さわる`}
                 >
                   {isPlopped && !choice.rolls && (
-                    <span className="choice2-reaction-pill pill-plop">💨 ぺたっ！</span>
+                    <span className="choice2-reaction-pill pill-plop">ぺたっ！</span>
                   )}
                   {isRollerFound && (
-                    <span className="choice2-reaction-pill pill-roll">✨ ころころ！</span>
+                    <span className="choice2-reaction-pill pill-roll">ころころ！</span>
                   )}
                   <div className="choice2-illu-wrap">
                     <Item3DThumb kind={choice.illustration} size={hasFoundRoller ? 62 : 124} alt={choice.label} />
@@ -362,7 +365,6 @@ export default function RollingStage({
             })}
           </div>
 
-          {/* 中段：同じ画面内のリアル3Dころころ草原ステージ */}
           <section
             className={`hill2-track ${activePreview?.rolls ? 'has-rolling' : ''} ${hasFoundRoller ? 'expanded' : ''} ${activePreview && !activePreview.rolls ? 'has-plop' : ''}`}
             aria-live="polite"
@@ -377,18 +379,12 @@ export default function RollingStage({
             ) : (
               <div className="hill2-waiting">
                 <span className="hill2-wait-hint">
-                  <PhraseText text="👆 どちらを さわっても ここで うごくよ！" />
+                  <PhraseText text="うえの 絵を タッチすると ここで うごくよ！" />
                 </span>
-                <div className="hill2-ground" aria-hidden="true">
-                  <span>🌱</span>
-                  <span>🌼</span>
-                  <span>🍀</span>
-                </div>
               </div>
             )}
           </section>
 
-          {/* 下段：転がる物を見つけたら表示（もう片方の「転がらない物」も何度でも試せます！） */}
           {hasFoundRoller && (
             <div className="stage2-after-actions">
               <button
@@ -396,7 +392,8 @@ export default function RollingStage({
                 className="btn2-replay"
                 onClick={handleReplayPreview}
               >
-                🔄 もういっかい
+                <Icon2yo name="replay" size={20} />
+                <span>もういっかい</span>
               </button>
               <button
                 type="button"
@@ -404,7 +401,8 @@ export default function RollingStage({
                 onClick={handleNext}
                 disabled={!nextReady}
               >
-                {roundIdx + 1 < rounds.length ? 'つぎへ ▶' : '💮 はなまるへ'}
+                <span>{roundIdx + 1 < rounds.length ? 'つぎへ' : 'はなまるへ'}</span>
+                <Icon2yo name={roundIdx + 1 < rounds.length ? 'next' : 'hanamaru'} size={20} />
               </button>
             </div>
           )}
@@ -424,13 +422,8 @@ export default function RollingStage({
             ) : (
               <div className="hill2-waiting">
                 <span className="hill2-wait-hint">
-                  <PhraseText text="🌈 下の 絵を さわって 3Dで ころころ あそぼう！" />
+                  <PhraseText text="下の 絵を タッチして 3Dで あそぼう！" />
                 </span>
-                <div className="hill2-ground" aria-hidden="true">
-                  <span>🌱</span>
-                  <span>🌼</span>
-                  <span>🍀</span>
-                </div>
               </div>
             )}
           </section>

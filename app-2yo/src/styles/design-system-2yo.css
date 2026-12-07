@@ -2031,3 +2031,670 @@ button {
     padding: 8px 12px;
   }
 }
+
+
+/* ==========================================================================
+   6. 統一絵本アイコン・自然な日本語改行（孤立1〜2文字防止）・全6単元スタイル
+   ========================================================================== */
+.icon2-svg,
+.book-art-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 中央揃えテキスト・見出し・ボタンの自然な文節バランス改行 */
+.daily2-note,
+.daily2-title,
+.celebrate2-title,
+.btn2-giant-start,
+.btn2-start-label,
+.mascot2-bubble,
+.tap2-mascot-hint,
+.hill2-wait-hint,
+.unit2-desc,
+.counting-tap-cue,
+.chopstick-parent-tip {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.daily2-badge,
+.daily2-streak,
+.parent2-entry-btn,
+.section2-heading,
+.hanamaru2-stamp,
+.btn2-home-big,
+.btn2-replay,
+.btn2-giant-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn2-giant-next,
+.btn2-replay,
+.btn2-home-big {
+  display: flex;
+}
+
+.stage2-after-actions.single-btn {
+  grid-template-columns: 1fr;
+}
+
+.mode2-pills-inline.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stage2-title-pill.sm {
+  font-size: 15px;
+  padding: 7px 16px;
+}
+
+.mini-dot-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === ホーム画面：全6単元カード（統一絵本イラスト・スマホ2列／PC3列） === */
+.units2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.unit2-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--u-soft, #FFF2E6) 100%);
+  border: 3.5px solid var(--u-color, #FF9457);
+  border-radius: 26px;
+  padding: 14px 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 6px 0 var(--u-dark, #D96626), var(--shadow-soft);
+  transition: transform 0.12s;
+}
+
+.unit2-card:active {
+  transform: translateY(4px);
+}
+
+.unit2-icon-wrap {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid rgba(74, 55, 53, 0.1);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.unit2-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.unit2-pages {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.unit2-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.unit2-desc {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+/* === 単元2：は行・ま行 の ことば === */
+.row-switch-bar {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.row-switch-btn {
+  min-height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 2.5px solid #EBDAD0;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.row-switch-btn.active {
+  background: #FFEBF0;
+  border-color: var(--coral);
+  color: var(--coral-dark);
+}
+
+.word-target-banner {
+  background: #FFFFFF;
+  border: 3.5px solid #FFB3C1;
+  border-radius: 22px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.word-target-kana {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FF758F;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.word-target-word {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.word-cards-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.word-mini-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 3.5px solid #FFD4DF;
+  border-radius: 24px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 5px 0 #F2B5C6;
+  transition: transform 0.12s;
+}
+
+.word-mini-card.active {
+  border-color: var(--coral);
+  background: #FFF6F8;
+  transform: scale(1.03);
+}
+
+.word-mini-card:active {
+  transform: translateY(3px);
+}
+
+.word-mini-kana {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFEBF0;
+  color: var(--coral-dark);
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.word-mini-label {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.word-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.word-page-num {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.kana-target-box {
+  background: #FFFFFF;
+  border: 4px solid #FFB3C1;
+  border-radius: 26px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.kana-target-hint {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.kana-giant-sample {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--coral-dark);
+}
+
+.kana-choice-card {
+  min-height: 150px;
+}
+
+.kana-choice-char {
+  font-size: 74px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* === 単元3：いろんな かぞえかた === */
+.counting-meadow-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #E8F8FF 0%, #F7FDFF 42%, #C3F4CE 42%, #92E4A8 100%);
+  border: 4.5px solid #82DB9C;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 8px 0 #5CC07B, var(--shadow-soft);
+}
+
+.counting-meadow-stage:active {
+  transform: translateY(3px);
+}
+
+.counting-header-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.counting-item-name {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.counting-word-pill {
+  background: #FF9457;
+  color: #FFFFFF;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 900;
+  animation: bloomPop 0.35s ease-out;
+}
+
+.counting-slots-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.counting-slot {
+  aspect-ratio: 1;
+  max-height: 138px;
+  margin: 0 auto;
+  width: 100%;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.counting-slot.empty {
+  background: rgba(255, 255, 255, 0.55);
+  border: 3px dashed #6CC987;
+}
+
+.counting-slot.filled {
+  background: rgba(255, 255, 255, 0.94);
+  border: 3.5px solid #48C78E;
+  box-shadow: 0 5px 12px rgba(45, 130, 75, 0.16);
+}
+
+.counting-pop-art {
+  animation: bloomPop 0.38s ease-out;
+}
+
+.counting-empty-num {
+  font-size: 32px;
+  font-weight: 900;
+  color: #5BAE74;
+  opacity: 0.65;
+}
+
+.counting-tap-cue {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #2B6E44;
+}
+
+/* === 単元4：4と5の ゆびなぞり === */
+.trace-board {
+  flex: 1;
+  min-height: 0;
+  background: #FFFFFF;
+  border: 4.5px solid #9CD4FA;
+  border-radius: 30px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.trace-board.done {
+  border-color: #FF8FA3;
+  background: #FFF9FB;
+}
+
+.trace-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 340px;
+  max-height: 320px;
+  touch-action: none;
+}
+
+.trace-guide-dot {
+  animation: gentleStartPulse 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* === 単元5：のりもの カード === */
+.vehicle-stage-track {
+  position: relative;
+  flex: 0.85;
+  min-height: 132px;
+  border-radius: 26px;
+  border: 4px solid #9CD4FA;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #DDF2FF 0%, #EFF9FF 56%, #B4C0CE 56%, #94A3B8 100%);
+}
+
+.vehicle-stage-track.motion-bg-fly {
+  background: linear-gradient(180deg, #B8E6FF 0%, #E8F7FF 100%);
+}
+
+.vehicle-stage-track.motion-bg-sail {
+  background: linear-gradient(180deg, #DDF2FF 0%, #EFF9FF 54%, #67B8F7 54%, #3B9AE0 100%);
+}
+
+.vehicle-sound-badge {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #C9512C;
+  white-space: nowrap;
+}
+
+.vehicle-actor {
+  position: absolute;
+  bottom: 12px;
+  left: 4%;
+  padding: 0;
+}
+
+.vehicle-actor.motion-drive {
+  animation: vehicleDrive 1.8s cubic-bezier(0.24, 0.72, 0.36, 1) forwards;
+}
+
+.vehicle-actor.motion-fly {
+  bottom: 24px;
+  animation: vehicleFly 1.9s ease-out forwards;
+}
+
+.vehicle-actor.motion-sail {
+  bottom: 18px;
+  animation: vehicleSail 2s ease-in-out forwards;
+}
+
+@keyframes vehicleDrive {
+  0% { left: -12%; transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { left: 56%; transform: translateY(0); }
+}
+
+@keyframes vehicleFly {
+  0% { left: -12%; bottom: 16px; transform: rotate(-10deg); }
+  50% { left: 32%; bottom: 44px; transform: rotate(-4deg); }
+  100% { left: 56%; bottom: 28px; transform: rotate(0deg); }
+}
+
+@keyframes vehicleSail {
+  0% { left: -10%; transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+  100% { left: 54%; transform: rotate(0deg); }
+}
+
+.vehicle-cards-grid {
+  flex: 1.1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.vehicle-tile {
+  background: #FFFFFF;
+  border: 3px solid #FFE0BE;
+  border-radius: 20px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 4px 0 #F0C497;
+}
+
+.vehicle-tile.active {
+  border-color: var(--tangerine);
+  background: #FFF7EE;
+}
+
+.vehicle-tile span {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* === 単元6：おはし たいけん === */
+.chopstick-play-stage {
+  flex: 1;
+  min-height: 0;
+  background: #FFFFFF;
+  border: 4px solid #DDD0FA;
+  border-radius: 30px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: var(--shadow-soft);
+}
+
+.chopstick-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.chopstick-visual .chop-top,
+.chopstick-visual .chop-bot {
+  transition: all 0.2s ease;
+}
+
+.chopstick-food-bite {
+  position: absolute;
+  right: 8px;
+  top: 16px;
+  animation: bloomPop 0.3s ease-out;
+}
+
+.chopstick-parent-tip {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B558A;
+  text-align: center;
+}
+
+.chopstick-foods-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.chopstick-food-btn {
+  background: #FFFFFF;
+  border: 3.5px solid #DDD0FA;
+  border-radius: 22px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 5px 0 #BFA9F5;
+}
+
+.chopstick-food-btn.active {
+  border-color: #9B7BF7;
+  background: #F6F2FF;
+}
+
+.chopstick-food-btn span {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+@media (max-width: 780px) {
+  .units2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .unit2-card {
+    min-width: 0;
+    flex-direction: column;
+    text-align: center;
+    padding: 12px 8px;
+    gap: 6px;
+  }
+
+  .unit2-text {
+    align-items: center;
+    width: 100%;
+  }
+
+  .unit2-title {
+    font-size: 15px;
+  }
+
+  .unit2-desc {
+    font-size: 11px;
+  }
+
+  .word-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .vehicle-stage-track {
+    flex: 0.72;
+    min-height: 114px;
+  }
+
+  .vehicle-cards-grid {
+    flex: 1.25;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .vehicle-tile {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 4px 10px;
+    gap: 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .vehicle-tile svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .vehicle-tile span {
+    font-size: 13px;
+  }
+}

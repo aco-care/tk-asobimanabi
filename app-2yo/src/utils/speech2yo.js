@@ -1,9 +1,9 @@
 /**
  * TKあそびまなび 2さい 音声読み上げ＆感覚あそび効果音エンジン
  * - 2歳児向けに「ゆっくり（rate 0.80）・やさしく・明るめ（pitch 1.16）」で読み上げ
- * - 表示テキスト（やさしいひらがな）と読み上げテキスト（漢字かな交じり等）を明確に分離可能
- * - 「はこ→わこ」誤読を防ぐため、単語読み辞書（WORD_READING_OVERRIDES）を助詞ルールより優先適用
- * - 不正解ブザーは鳴らさず、「ころころ〜♪」「ぽてっ・ごとん」など楽しい感覚音を合成
+ * - 表示テキスト（やさしいひらがな）と読み上げテキスト（漢字かな交じり等）を明確に分離
+ * - 単語読み辞書（WORD_READING_OVERRIDES）を助詞ルールより優先適用し「はこ→わこ」等を完全防止
+ * - 乗り物音・お箸ぱくぱく音・木琴ころころ音など完全オフライン効果音を内蔵
  */
 
 let muted = false;
@@ -12,13 +12,8 @@ let activeUtterance = null;
 let pendingSpeakTimer = null;
 let lastSpeechError = null;
 
-/**
- * よく使う単語の正しい読み辞書（助詞「は→わ」置換より優先して単語単位で上書き）
- * ひらがな表記のまま TTS に渡すと「しかくのはこ→しかくのわこ」と誤読されやすいため、
- * TTS が確実に正しく発音できる表記（漢字・カタカナ等）へ単語単位で変換します。
- */
 export const WORD_READING_OVERRIDES = {
-  // 複合語（長い語から先にマッチさせる）
+  // 複合語（長い語から先にマッチ）
   しかくのはこ: '四角の箱',
   しかくいはこ: '四角い箱',
   さんかくのはこ: '三角の箱',
@@ -32,10 +27,40 @@ export const WORD_READING_OVERRIDES = {
   はさみ: 'ハサミ',
   はっぱ: '葉っぱ',
   おはし: 'お箸',
-  // 基本単語（は行・へ行などで誤読されやすい語）
+  ひとはり: '一張り',
+  ふたはり: '二張り',
+  さんばり: '三張り',
+  ひとひら: '一片',
+  ふたひら: '二片',
+  みひら: '三片',
+  ひとかぶ: '一株',
+  ふたかぶ: '二株',
+  さんかぶ: '三株',
+  ひとたま: '一玉',
+  ふたたま: '二玉',
+  さんたま: '三玉',
+  ふたつ: '二つ',
+  ふうせん: '風船',
+  ほうせき: '宝石',
+  ほうき: 'ほうき',
+  まつむし: '松虫',
+  むつごろう: 'ムツゴロウ',
+  めがね: '眼鏡',
+  めいろ: '迷路',
+  めだか: 'メダカ',
+  もみじ: '紅葉',
+  ひこうき: '飛行機',
+  しょうぼうしゃ: '消防車',
+  きゅうきゅうしゃ: '救急車',
+  しんかんせん: '新幹線',
+  // 基本単語（は行・へ行など誤読されやすい語を確実に保護）
   はこ: '箱',
   はな: '花',
   はし: '箸',
+  ひざ: '膝',
+  ひじ: '肘',
+  ふえ: '笛',
+  ふゆ: '冬',
   へび: '蛇',
   へや: '部屋',
   へちま: 'ヘチマ',
@@ -43,8 +68,18 @@ export const WORD_READING_OVERRIDES = {
   へい: '塀',
   ほし: '星',
   ほん: '本',
-  ほうき: 'ほうき',
-  ほうせき: '宝石',
+  まる: '丸',
+  まめ: '豆',
+  まち: '町',
+  みず: '水',
+  みち: '道',
+  みかん: 'みかん',
+  むし: '虫',
+  むぎ: '麦',
+  むき: '向き',
+  もも: '桃',
+  もち: '餅',
+  ふね: '船',
   たいら: '平ら',
   かど: '角',
   こんにちは: 'こんにちわ',
@@ -109,14 +144,10 @@ export function setMuted(val) {
   if (muted) stopSpeaking();
 }
 
-/**
- * 単語単位の読み上書きを優先しつつ、助詞の「は」だけを正しく「わ」と読ませる正規化関数
- */
 export function normalizeJapaneseForTTS(text, customOverrides = null) {
   if (!text) return '';
   let s = String(text);
 
-  // 1. 呼び出し元の個別単語上書きがあれば最優先適用
   if (customOverrides && typeof customOverrides === 'object') {
     const customEntries = Object.entries(customOverrides).sort(
       (a, b) => b[0].length - a[0].length
@@ -126,8 +157,6 @@ export function normalizeJapaneseForTTS(text, customOverrides = null) {
     }
   }
 
-  // 2. 共通の単語読み辞書（はこ→箱、はな→花、はし→箸 など）を適用
-  //    スペース入りの分かち書き（例:「しかくの はこ」「さんかくの はこ」）も正しく保護
   s = s.replace(/しかくの\s+はこ/g, '四角の箱');
   s = s.replace(/しかくい\s+はこ/g, '四角い箱');
   s = s.replace(/さんかくの\s+はこ/g, '三角の箱');
@@ -135,8 +164,6 @@ export function normalizeJapaneseForTTS(text, customOverrides = null) {
     s = s.split(word).join(reading);
   }
 
-  // 3. 明確な助詞の「は・へ・を」だけを読み補正（語頭の「は」は絶対に変換しない）
-  //    直前が単語（漢字・カタカナ・ひらがな）で、直後がスペース・読点・句点・感嘆符の「は」のみ助詞扱い
   s = s.replace(/([ぁ-んァ-ヶー一-龥0-9])のは([\s、。！？!?]|$)/g, '$1のわ$2');
   s = s.replace(/([ぁ-んァ-ヶー一-龥0-9])は([\s、。！？!?]|$)/g, '$1わ$2');
   s = s.replace(/([ぁ-んァ-ヶー一-龥0-9])へ([\s、。！？!?]|$)/g, '$1え$2');
@@ -194,11 +221,6 @@ export function stopSpeaking() {
   }
 }
 
-/**
- * 2歳児向け読み上げ
- * - explicitSpeechText を指定した場合は表示テキストとは完全に分離した読み上げ文を使用
- * - いずれの場合も WORD_READING_OVERRIDES を通して「はこ」等の誤読を防止
- */
 export function speak(
   displayText,
   explicitSpeechText = null,
@@ -382,6 +404,33 @@ export const sfx = {
     playTone(659.25, 0.16, 0, 'triangle', 0.18);
     playTone(783.99, 0.16, 0.1, 'triangle', 0.18);
     playTone(1046.5, 0.34, 0.2, 'sine', 0.2);
+  },
+  chime(step = 0) {
+    const scale = [523.25, 659.25, 783.99, 1046.5, 1174.66];
+    playTone(scale[step % scale.length], 0.18, 0, 'triangle', 0.18);
+  },
+  chomp() {
+    playTone(320, 0.09, 0, 'triangle', 0.18, 480);
+    playTone(460, 0.1, 0.11, 'triangle', 0.16, 620);
+  },
+  siren() {
+    playTone(740, 0.22, 0, 'sine', 0.15, 960);
+    playTone(960, 0.22, 0.23, 'sine', 0.15, 740);
+  },
+  horn() {
+    playTone(440, 0.14, 0, 'triangle', 0.17);
+    playTone(554.37, 0.18, 0.16, 'triangle', 0.17);
+  },
+  train() {
+    [0, 0.14, 0.28, 0.42].forEach((t, i) => {
+      playTone(i % 2 === 0 ? 310 : 415, 0.1, t, 'triangle', 0.15);
+    });
+  },
+  plane() {
+    playTone(260, 0.45, 0, 'sine', 0.15, 680);
+  },
+  boat() {
+    playTone(220, 0.38, 0, 'triangle', 0.16, 200);
   },
   fanfare() {
     const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];

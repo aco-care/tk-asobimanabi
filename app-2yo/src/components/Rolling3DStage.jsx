@@ -308,10 +308,10 @@ export default function Rolling3DStage({ item, animKey, onReplay }) {
       <div ref={mountRef} className="stage3d-canvas-host" />
       <div className={`stage3d-caption ${item?.rolls ? 'rolls' : 'stops'}`}>
         {item?.illustration === 'cone'
-          ? '✨ さきっぽを ちゅうしんに くる〜ん！'
+          ? 'さきっぽを ちゅうしんに くる〜ん！'
           : item?.rolls
-            ? `✨ ${item.label} ころころ〜！`
-            : `💨 ${item.label} ごとん！ころがらないね`}
+            ? `${item.label} ころころ〜！`
+            : `${item.label} ごとん！ころがらないね`}
       </div>
     </button>
   );

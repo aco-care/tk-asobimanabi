@@ -1,0 +1,152 @@
+{
+  "groups": [
+    { "id": "set_a", "label": "どうぶつ・たべもの", "pages": "p.27〜28" },
+    { "id": "set_b", "label": "しぜん・みぢか", "pages": "p.29〜31" }
+  ],
+  "items": [
+    {
+      "id": "usagi",
+      "group": "set_a",
+      "name": "うさぎ",
+      "speechName": "うさぎ",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "いちわ", "speech": "いちわ！うさぎ、いちわ！" },
+        { "n": 2, "display": "にわ", "speech": "にわ！うさぎ、にわ！" },
+        { "n": 3, "display": "さんわ", "speech": "さんわ！うさぎ、さんわ！ぴょんぴょん！" }
+      ]
+    },
+    {
+      "id": "choucho",
+      "group": "set_a",
+      "name": "ちょうちょ",
+      "speechName": "ちょうちょ",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "いっぴき", "speech": "いっぴき！ちょうちょ、いっぴき！" },
+        { "n": 2, "display": "にひき", "speech": "にひき！ちょうちょ、にひき！" },
+        { "n": 3, "display": "さんびき", "speech": "さんびき！ちょうちょ、さんびき！ひらひら！" }
+      ]
+    },
+    {
+      "id": "tori",
+      "group": "set_a",
+      "name": "とり",
+      "speechName": "とり",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "いちわ", "speech": "いちわ！とり、いちわ！" },
+        { "n": 2, "display": "にわ", "speech": "にわ！とり、にわ！" },
+        { "n": 3, "display": "さんわ", "speech": "さんわ！とり、さんわ！こけこっこー！" }
+      ]
+    },
+    {
+      "id": "ushi",
+      "group": "set_a",
+      "name": "うし",
+      "speechName": "牛",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "いっとう", "speech": "いっとう！牛、いっとう！" },
+        { "n": 2, "display": "にとう", "speech": "にとう！牛、にとう！" },
+        { "n": 3, "display": "さんとう", "speech": "さんとう！牛、さんとう！もーもー！" }
+      ]
+    },
+    {
+      "id": "broccoli",
+      "group": "set_a",
+      "name": "ブロッコリー",
+      "speechName": "ブロッコリー",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "ひとかぶ", "speech": "ひとかぶ！ブロッコリー、ひとかぶ！" },
+        { "n": 2, "display": "ふたかぶ", "speech": "ふたかぶ！ブロッコリー、ふたかぶ！" },
+        { "n": 3, "display": "さんかぶ", "speech": "さんかぶ！ブロッコリー、さんかぶ！" }
+      ]
+    },
+    {
+      "id": "toufu",
+      "group": "set_a",
+      "name": "とうふ",
+      "speechName": "とうふ",
+      "page": "p.27・28",
+      "counts": [
+        { "n": 1, "display": "いっちょう", "speech": "いっちょう！とうふ、いっちょう！" },
+        { "n": 2, "display": "にちょう", "speech": "にちょう！とうふ、にちょう！" },
+        { "n": 3, "display": "さんちょう", "speech": "さんちょう！とうふ、さんちょう！" }
+      ]
+    },
+    {
+      "id": "sakana",
+      "group": "set_b",
+      "name": "さかな",
+      "speechName": "魚",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "いっぴき", "speech": "いっぴき！お魚、いっぴき！" },
+        { "n": 2, "display": "にひき", "speech": "にひき！お魚、にひき！" },
+        { "n": 3, "display": "さんびき", "speech": "さんびき！お魚、さんびき！すいすい！" }
+      ]
+    },
+    {
+      "id": "shizuku",
+      "group": "set_b",
+      "name": "しずく",
+      "speechName": "しずく",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "いってき", "speech": "いってき！しずく、いってき！" },
+        { "n": 2, "display": "にてき", "speech": "にてき！しずく、にてき！" },
+        { "n": 3, "display": "さんてき", "speech": "さんてき！しずく、さんてき！ぽちゃん！" }
+      ]
+    },
+    {
+      "id": "tent",
+      "group": "set_b",
+      "name": "テント",
+      "speechName": "テント",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "ひとはり", "speech": "ひとはり！テント、ひとはり！" },
+        { "n": 2, "display": "ふたはり", "speech": "ふたはり！テント、ふたはり！" },
+        { "n": 3, "display": "さんばり", "speech": "さんばり！テント、さんばり！" }
+      ]
+    },
+    {
+      "id": "hanabira",
+      "group": "set_b",
+      "name": "はなびら",
+      "speechName": "花びら",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "ひとひら", "speech": "ひとひら！花びら、ひとひら！" },
+        { "n": 2, "display": "ふたひら", "speech": "ふたひら！花びら、ふたひら！" },
+        { "n": 3, "display": "みひら", "speech": "みひら！花びら、みひら！ひらひら！" }
+      ]
+    },
+    {
+      "id": "kutsushita",
+      "group": "set_b",
+      "name": "くつした",
+      "speechName": "くつした",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "いっそく", "speech": "いっそく！くつした、いっそく！" },
+        { "n": 2, "display": "にそく", "speech": "にそく！くつした、にそく！" },
+        { "n": 3, "display": "さんぞく", "speech": "さんぞく！くつした、さんぞく！" }
+      ]
+    },
+    {
+      "id": "cabbage",
+      "group": "set_b",
+      "name": "キャベツ",
+      "speechName": "キャベツ",
+      "page": "p.29〜31",
+      "counts": [
+        { "n": 1, "display": "ひとたま", "speech": "ひとたま！キャベツ、ひとたま！" },
+        { "n": 2, "display": "ふたたま", "speech": "ふたたま！キャベツ、ふたたま！" },
+        { "n": 3, "display": "さんたま", "speech": "さんたま！キャベツ、さんたま！" }
+      ]
+    }
+  ]
+}

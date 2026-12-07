@@ -1,15 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import curriculum from '../data/curriculum-2yo.json';
 import rollingData from '../data/rolling-activity.json';
+import wordsData from '../data/words-2yo.json';
+import countingData from '../data/counting-2yo.json';
+import vehiclesData from '../data/vehicles-2yo.json';
 import Item3DThumb from './Item3DThumb';
+import BookArt2yo from './BookArt2yo';
+import Icon2yo from './Icons2yo';
 import { sfx, speak, getAudioDiagnostics } from '../utils/speech2yo';
 
-/**
- * 2歳児向け 保護者ふりかえり画面
- * - 5歳児のような「正答率・苦手テスト」ではなく、
- *   「何に興味を持って触ったか」「どんな発見があったか」「おうちでの声かけ」を温かく共有します。
- * - 誤操作防止のペアレンタルゲート付き・個人情報ゼロ（端末内ローカル保存のみ）。
- */
 export default function ParentReflection({
   progress,
   onClose,
@@ -24,19 +23,33 @@ export default function ParentReflection({
 
   const gateProblem = useMemo(() => ({ a: 4, b: 3, ans: 7 }), []);
 
-  // 全アイテムの辞書（イラスト表示用）
+  // 全6単元アイテムの辞書（3Dモデル・絵本SVG・アイコンを正しく出し分け）
   const itemLookup = useMemo(() => {
     const map = {};
     for (const r of rollingData.rounds) {
       for (const c of r.choices) {
-        map[c.id] = { label: c.label, illustration: c.illustration, rolls: c.rolls };
+        map[c.id] = { kind: '3d', label: c.label, illustration: c.illustration, rolls: c.rolls };
       }
     }
     for (const p of rollingData.playgroundItems) {
       if (!map[p.id]) {
-        map[p.id] = { label: p.label, illustration: p.illustration, rolls: p.rolls };
+        map[p.id] = { kind: '3d', label: p.label, illustration: p.illustration, rolls: p.rolls };
       }
     }
+    for (const w of [...wordsData.haRow, ...wordsData.maRow]) {
+      map[`word_${w.id}`] = { kind: 'art', label: w.word, illustration: w.id, rolls: true };
+    }
+    for (const c of countingData.items) {
+      map[`count_${c.id}`] = { kind: 'art', label: c.name, illustration: c.id, rolls: true };
+    }
+    for (const v of vehiclesData.vehicles) {
+      map[`veh_${v.id}`] = { kind: 'art', label: v.name, illustration: v.id, rolls: true };
+    }
+    map.trace_4 = { kind: 'icon', label: 'すうじ「4」なぞり', illustration: 'trace_45', rolls: true };
+    map.trace_5 = { kind: 'icon', label: 'すうじ「5」なぞり', illustration: 'trace_45', rolls: true };
+    map.chop_onigiri = { kind: 'art', label: 'おはし（おにぎり）', illustration: 'onigiri', rolls: true };
+    map.chop_mini_tomato = { kind: 'art', label: 'おはし（トマト）', illustration: 'mini_tomato', rolls: true };
+    map.chop_broccoli = { kind: 'art', label: 'おはし（ブロッコリー）', illustration: 'broccoli', rolls: true };
     return map;
   }, []);
 
@@ -197,7 +210,13 @@ export default function ParentReflection({
                   {topInterests.map((item) => (
                     <div key={item.id} className="interest-row">
                       <div className="interest-thumb">
-                        <Item3DThumb kind={item.illustration} size={52} alt={item.label} />
+                        {item.kind === 'art' ? (
+                          <BookArt2yo kind={item.illustration} size={48} />
+                        ) : item.kind === 'icon' ? (
+                          <Icon2yo name={item.illustration} size={40} />
+                        ) : (
+                          <Item3DThumb kind={item.illustration} size={50} alt={item.label} />
+                        )}
                       </div>
                       <div className="interest-info">
                         <strong>{item.label}</strong>
@@ -290,7 +309,7 @@ export default function ParentReflection({
               {curriculum.activities.map((act) => (
                 <div key={act.id} className="curr2-row">
                   <div className="curr2-emoji" style={{ background: act.bgSoft }}>
-                    {act.emoji}
+                    <Icon2yo name={act.icon || 'book'} size={36} />
                   </div>
                   <div className="curr2-body">
                     <div className="curr2-top">

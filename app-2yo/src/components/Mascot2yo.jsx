@@ -1,5 +1,6 @@
 import React from 'react';
 import PhraseText from './PhraseText';
+import Icon2yo from './Icons2yo';
 
 /**
  * TKあそびまなび 2さい 主役キャラクター「ピヨたま」
@@ -29,7 +30,9 @@ export default function Mascot2yo({
           onClick={onClick}
           aria-label="ピヨたまのおはなしを もういちど きく"
         >
-          <span className="bubble-speaker" aria-hidden="true">🔊</span>
+          <span className="bubble-speaker" aria-hidden="true">
+            <Icon2yo name="sound_on" size={20} />
+          </span>
           <PhraseText text={speech} />
         </button>
       )}

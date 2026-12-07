@@ -1,0 +1,68 @@
+{
+  "vehicles": [
+    {
+      "id": "patrol_car",
+      "name": "パトカー",
+      "soundText": "うー！うー！",
+      "speech": "うーうー！パトカーだよ！まちを まもるよ！",
+      "sfx": "siren",
+      "motion": "drive"
+    },
+    {
+      "id": "fire_truck",
+      "name": "しょうぼうしゃ",
+      "soundText": "かんかん！",
+      "speech": "うーかんかん！消防車だよ！お水をかけるよ！",
+      "sfx": "siren",
+      "motion": "drive"
+    },
+    {
+      "id": "ambulance",
+      "name": "きゅうきゅうしゃ",
+      "soundText": "ぴーぽー！",
+      "speech": "ぴーぽーぴーぽー！救急車だよ！やさしいね！",
+      "sfx": "siren",
+      "motion": "drive"
+    },
+    {
+      "id": "shinkansen",
+      "name": "しんかんせん",
+      "soundText": "しゅーっ！",
+      "speech": "しゅーっ！新幹線だよ！とっても速いね！",
+      "sfx": "train",
+      "motion": "drive"
+    },
+    {
+      "id": "bus",
+      "name": "バス",
+      "soundText": "ぷっぷー！",
+      "speech": "ぷっぷー！おおきなバスだよ！みんな乗ってね！",
+      "sfx": "horn",
+      "motion": "drive"
+    },
+    {
+      "id": "airplane",
+      "name": "ひこうき",
+      "soundText": "ぶーん！",
+      "speech": "ぶーん！飛行機だよ！おそらを飛ぶよ！",
+      "sfx": "plane",
+      "motion": "fly"
+    },
+    {
+      "id": "ship",
+      "name": "ふね",
+      "soundText": "ぼーっ！",
+      "speech": "ぼーっ！大きな船だよ！うみを進むよ！",
+      "sfx": "boat",
+      "motion": "sail"
+    },
+    {
+      "id": "excavator",
+      "name": "ショベルカー",
+      "soundText": "がしゃん！",
+      "speech": "がしゃん！ショベルカーだよ！土をすくうよ！",
+      "sfx": "horn",
+      "motion": "drive"
+    }
+  ]
+}
