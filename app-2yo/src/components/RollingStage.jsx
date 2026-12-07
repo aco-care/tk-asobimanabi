@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import rollingData from '../data/rolling-activity.json';
 import Mascot2yo from './Mascot2yo';
 import PhraseText from './PhraseText';
+import Rolling3DStage from './Rolling3DStage';
 import { RollingIllustration } from './Illustrations2yo';
 import { speak, stopSpeaking, sfx, isMuted, setMuted } from '../utils/speech2yo';
 
@@ -16,86 +17,6 @@ const NUDGE_MESSAGES = [
   },
 ];
 
-/**
- * とんがり（円すい）のリアルな転がりアニメーション
- * 現実の円すいと同じく「とがった先（頂点）を中心に固定し、丸い底面がぐるっと円を描いて転がる」動きを表現します。
- */
-function ConePivotRollScene({ animKey, onReplay }) {
-  return (
-    <button
-      key={animKey}
-      type="button"
-      className="cone-pivot-scene"
-      onClick={onReplay}
-      aria-label="もういっかい とんがりを ころがす"
-    >
-      <svg viewBox="0 0 340 150" className="cone-pivot-svg" role="img" aria-label="さきっぽを中心に丸く転がる円すい">
-        {/* 草のひろば（少し上から見た遠近感のある丸い広場） */}
-        <ellipse cx="170" cy="84" rx="146" ry="58" fill="#A6EDB9" opacity="0.65" />
-
-        {/* ころがる円形の点線トラック */}
-        <ellipse
-          cx="170"
-          cy="82"
-          rx="86"
-          ry="44"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="4.5"
-          strokeDasharray="10 8"
-          opacity="0.92"
-        />
-
-        {/* 頂点（さきっぽ）の固定中心マーカー */}
-        <circle cx="170" cy="82" r="9" fill="#FF758F" stroke="#FFFFFF" strokeWidth="3" />
-
-        {/* 遠近感（縦を少し圧縮）の中で、頂点(170, 82)を軸に360度ぐるっと旋回して転がる円すい */}
-        <g transform="translate(170, 82) scale(1, 0.56)">
-          <g className="cone-orbit-rotator">
-            {/* 底面が転がる軌跡のきらめき */}
-            <circle cx="0" cy="0" r="84" fill="none" stroke="#FFD166" strokeWidth="7" strokeDasharray="90 450" strokeLinecap="round" opacity="0.7" />
-            {/* 横倒しになった円すい本体：頂点が原点(0,0)に固定され、丸い底面が外側(x=84)で転がる */}
-            <g className="cone-body-horizontal">
-              {/* 地面のやわらかい影 */}
-              <polygon points="0,4 82,-22 82,30" fill="rgba(45, 92, 62, 0.16)" />
-              {/* 円すいの側面（頂点0,0から右へ広がる） */}
-              <path
-                d="M0 0 L80 -34 A16 34 0 0 1 80 34 Z"
-                fill="#FFD166"
-                stroke="#3A2E2E"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-              {/* 側面のつや */}
-              <line x1="16" y1="-4" x2="72" y2="-18" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
-              {/* 丸い底面（ここが地面をぐるっと転がる！） */}
-              <ellipse
-                cx="80"
-                cy="0"
-                rx="16"
-                ry="34"
-                fill="#FFE699"
-                stroke="#3A2E2E"
-                strokeWidth="4.5"
-              />
-              {/* 底面が回転しているのがわかる模様ドット */}
-              <circle cx="80" cy="-16" r="5" fill="#FF9457" />
-              <circle cx="80" cy="16" r="5" fill="#FF9457" />
-              {/* 頂点のぽんぽん */}
-              <circle cx="0" cy="0" r="9" fill="#FF758F" stroke="#3A2E2E" strokeWidth="3.5" />
-            </g>
-          </g>
-        </g>
-
-        {/* やさしいガイドラベル */}
-        <text x="170" y="142" textAnchor="middle" fill="#2E6B47" fontSize="13" fontWeight="900">
-          さきっぽを ちゅうしんに くる〜ん！
-        </text>
-      </svg>
-    </button>
-  );
-}
-
 export default function RollingStage({
   initialMode = 'everyday',
   onRecordDiscovery,
@@ -106,14 +27,14 @@ export default function RollingStage({
   const [roundIdx, setRoundIdx] = useState(0);
   const [mutedUi, setMutedUi] = useState(() => isMuted());
 
-  // ラウンド内状態
+  // ラウンド内状態：
+  // activePreview = いま最後に触ったアイテム（転がる／転がらない関係なく常に3Dステージへ表示！）
+  // hasFoundRoller = このラウンドで転がるものを見つけたか（「つぎへ」解放フラグ）
   const [ploppedIds, setPloppedIds] = useState([]);
   const [plopAnimId, setPlopAnimId] = useState(null);
-  const [lastPloppedChoice, setLastPloppedChoice] = useState(null);
-  const [plopStageKey, setPlopStageKey] = useState(0);
-
-  const [rolledChoice, setRolledChoice] = useState(null);
-  const [rollAnimKey, setRollAnimKey] = useState(0);
+  const [activePreview, setActivePreview] = useState(null);
+  const [stageAnimKey, setStageAnimKey] = useState(0);
+  const [hasFoundRoller, setHasFoundRoller] = useState(false);
   const [nextReady, setNextReady] = useState(false);
 
   // じゆうあそび広場用
@@ -150,8 +71,8 @@ export default function RollingStage({
     if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
     setPloppedIds([]);
     setPlopAnimId(null);
-    setLastPloppedChoice(null);
-    setRolledChoice(null);
+    setActivePreview(null);
+    setHasFoundRoller(false);
     setNextReady(false);
     lockTapRef.current = false;
 
@@ -200,13 +121,14 @@ export default function RollingStage({
       say('すきな 絵を さわってね！', 'えへへ！好きなものをどんどん転がしてね！', 'happy', 'idle');
       return;
     }
-    if (rolledChoice) {
-      say(
-        rolledChoice.repeatDisplay || rolledChoice.reactionDisplay,
-        rolledChoice.repeatSpeech || rolledChoice.reactionSpeech,
-        'happy',
-        'happy'
-      );
+    if (activePreview) {
+      const d = activePreview.rolls
+        ? activePreview.repeatDisplay || activePreview.reactionDisplay
+        : activePreview.reactionDisplay;
+      const sp = activePreview.rolls
+        ? activePreview.repeatSpeech || activePreview.reactionSpeech
+        : activePreview.reactionSpeech;
+      say(d, sp, activePreview.rolls ? 'happy' : 'curious', 'idle');
     } else if (currentRound) {
       say(currentRound.promptDisplay, currentRound.promptSpeech, 'talking', 'idle');
     }
@@ -216,17 +138,17 @@ export default function RollingStage({
     if (lockTapRef.current) return;
     if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
 
+    // どの順番で押しても、いま押したアイテムの動きを必ず3Dステージで実演！
+    setActivePreview(choice);
+    setStageAnimKey((k) => k + 1);
+
     if (!choice.rolls) {
-      // ころがらない物：下の草原でも「ごとん！ぺたっ！」と止まる様子をそのまま見せる
+      // ころがらない物：転がる物を押した後であっても必ず「ごとん！ぺたっ！」の3D動作を表示！
       sfx.plop();
       setPlopAnimId(null);
       requestAnimationFrame(() => setPlopAnimId(choice.id));
       if (!ploppedIds.includes(choice.id)) {
         setPloppedIds((prev) => [...prev, choice.id]);
-      }
-      if (!rolledChoice) {
-        setLastPloppedChoice(choice);
-        setPlopStageKey((k) => k + 1);
       }
       onRecordDiscovery({
         itemId: choice.id,
@@ -240,16 +162,13 @@ export default function RollingStage({
       return;
     }
 
-    // ころがる物：同じ画面の草原ステージで大きく転がる！
-    const isRepeat = Boolean(rolledChoice && rolledChoice.id === choice.id);
+    // ころがる物：リアル3D物理で転がる！
+    const isRepeat = hasFoundRoller;
     sfx.roll();
     setTimeout(() => sfx.praise(), 520);
 
-    setLastPloppedChoice(null);
-    setRolledChoice(choice);
-    setRollAnimKey((k) => k + 1);
-
-    if (!isRepeat) {
+    if (!hasFoundRoller) {
+      setHasFoundRoller(true);
       lockTapRef.current = true;
       setNextReady(false);
       setTimeout(() => {
@@ -272,21 +191,29 @@ export default function RollingStage({
     say(d, sp, 'happy', 'happy');
   };
 
-  const handleReplayRoll = () => {
-    if (!rolledChoice) return;
-    sfx.roll();
-    setRollAnimKey((k) => k + 1);
+  const handleReplayPreview = () => {
+    if (!activePreview) return;
+    setStageAnimKey((k) => k + 1);
+    if (activePreview.rolls) {
+      sfx.roll();
+    } else {
+      sfx.plop();
+    }
     onRecordDiscovery({
-      itemId: rolledChoice.id,
-      label: rolledChoice.label,
-      rolls: true,
+      itemId: activePreview.id,
+      label: activePreview.label,
+      rolls: activePreview.rolls,
       mode,
       pageRef: currentRound?.pageRef || 'p.32〜35',
       isRepeat: true,
     });
-    const d = rolledChoice.repeatDisplay || rolledChoice.reactionDisplay;
-    const sp = rolledChoice.repeatSpeech || rolledChoice.reactionSpeech;
-    say(d, sp, 'happy', 'happy');
+    const d = activePreview.rolls
+      ? activePreview.repeatDisplay || activePreview.reactionDisplay
+      : activePreview.reactionDisplay;
+    const sp = activePreview.rolls
+      ? activePreview.repeatSpeech || activePreview.reactionSpeech
+      : activePreview.reactionSpeech;
+    say(d, sp, activePreview.rolls ? 'happy' : 'curious', 'idle');
   };
 
   const handleNext = () => {
@@ -327,7 +254,7 @@ export default function RollingStage({
 
   return (
     <div className={`rolling-stage-screen ${mode !== 'playground' ? 'single-screen-lock' : ''}`}>
-      {/* 1行目：超コンパクトな統合トップバー（ホーム・モード切替・おと） */}
+      {/* 1行目：超コンパクトな統合トップバー */}
       <header className="stage2-topbar">
         <button
           type="button"
@@ -366,11 +293,11 @@ export default function RollingStage({
         </button>
       </header>
 
-      {/* 2行目：ピヨたま声かけ ＋ お花プログレス（1画面に収まるスリム設計） */}
+      {/* 2行目：ピヨたま声かけ ＋ お花プログレス */}
       <section className="stage2-mascot-strip">
         <Mascot2yo
           mood={mascotMood}
-          size={68}
+          size={64}
           compact
           isSpeaking={isSpeaking}
           speech={mascotSpeech}
@@ -379,7 +306,7 @@ export default function RollingStage({
         {mode !== 'playground' && currentRound && (
           <div className="round2-mini-dots" aria-label={`${roundIdx + 1}ばんめ / ぜんぶで ${rounds.length}こ`}>
             {rounds.map((r, i) => {
-              const done = i < roundIdx || (i === roundIdx && Boolean(rolledChoice));
+              const done = i < roundIdx || (i === roundIdx && hasFoundRoller);
               const active = i === roundIdx;
               return (
                 <span key={r.id} className={`mini-dot ${done ? 'done' : ''} ${active ? 'active' : ''}`}>
@@ -391,16 +318,17 @@ export default function RollingStage({
         )}
       </section>
 
-      {/* === モードA・B：スクロール不要！選択＋ころころ体験が1画面に収まる === */}
+      {/* === モードA・B：スクロール不要！選択＋リアル3Dころころ体験 === */}
       {mode !== 'playground' && currentRound && (
-        <main className={`stage2-oneview ${rolledChoice ? 'state-rolled' : 'state-choosing'}`}>
-          {/* 上段：2つの大きなイラストカード（転がし中はスリムに収まって下の体験を主役に！） */}
-          <div className={`choice2-grid ${rolledChoice ? 'compact-after-roll' : ''}`}>
+        <main className={`stage2-oneview ${hasFoundRoller ? 'state-rolled' : 'state-choosing'}`}>
+          {/* 上段：2つの大きなイラストカード（どちらを何度押しても下の3Dステージが即座に反応！） */}
+          <div className={`choice2-grid ${hasFoundRoller ? 'compact-after-roll' : ''}`}>
             {currentRound.choices.map((choice) => {
               const isPlopped = ploppedIds.includes(choice.id);
               const isPlopAnimating = plopAnimId === choice.id;
-              const isRolled = rolledChoice?.id === choice.id;
-              const gentlyNudge = ploppedIds.length > 0 && choice.rolls && !rolledChoice;
+              const isActiveOnStage = activePreview?.id === choice.id;
+              const isRollerFound = hasFoundRoller && choice.rolls;
+              const gentlyNudge = ploppedIds.length > 0 && choice.rolls && !hasFoundRoller;
 
               return (
                 <button
@@ -410,7 +338,8 @@ export default function RollingStage({
                     'choice2-card',
                     isPlopped ? 'is-plopped' : '',
                     isPlopAnimating ? 'anim-plop' : '',
-                    isRolled ? 'is-rolled' : '',
+                    isRollerFound ? 'is-rolled' : '',
+                    isActiveOnStage ? 'is-stage-selected' : '',
                     gentlyNudge ? 'gentle-glow' : '',
                   ]
                     .filter(Boolean)
@@ -418,14 +347,14 @@ export default function RollingStage({
                   onClick={() => handleChoiceTap(choice)}
                   aria-label={`${choice.label} を さわる`}
                 >
-                  {isPlopped && !isRolled && (
+                  {isPlopped && !choice.rolls && (
                     <span className="choice2-reaction-pill pill-plop">💨 ぺたっ！</span>
                   )}
-                  {isRolled && (
+                  {isRollerFound && (
                     <span className="choice2-reaction-pill pill-roll">✨ ころころ！</span>
                   )}
                   <div className="choice2-illu-wrap">
-                    <RollingIllustration kind={choice.illustration} size={rolledChoice ? 74 : 122} />
+                    <RollingIllustration kind={choice.illustration} size={hasFoundRoller ? 58 : 118} />
                   </div>
                   <div className="choice2-label">{choice.label}</div>
                 </button>
@@ -433,64 +362,22 @@ export default function RollingStage({
             })}
           </div>
 
-          {/* 中段：同じ画面内に常に大きく見える「ころころ草原ステージ」 */}
+          {/* 中段：同じ画面内のリアル3Dころころ草原ステージ */}
           <section
-            className={`hill2-track ${rolledChoice ? 'has-rolling expanded' : ''} ${lastPloppedChoice ? 'has-plop' : ''}`}
+            className={`hill2-track ${activePreview?.rolls ? 'has-rolling' : ''} ${hasFoundRoller ? 'expanded' : ''} ${activePreview && !activePreview.rolls ? 'has-plop' : ''}`}
             aria-live="polite"
             aria-label="ころころ たいけん ステージ"
           >
-            <div className="hill2-sky-sparkles" aria-hidden="true">
-              {rolledChoice && (
-                <>
-                  <span className="spark s1">✨</span>
-                  <span className="spark s2">🌸</span>
-                  <span className="spark s3">⭐</span>
-                  <span className="spark s4">🎵</span>
-                </>
-              )}
-            </div>
-
-            {rolledChoice ? (
-              rolledChoice.rollStyle === 'cone' ? (
-                <ConePivotRollScene animKey={rollAnimKey} onReplay={handleReplayRoll} />
-              ) : (
-                <div className="hill2-active-stage">
-                  {/* 円柱（びん・缶・えんぴつ・つつ）用のころころ風すじライン */}
-                  {rolledChoice.rollStyle === 'cylinder' && (
-                    <div key={`trail-${rollAnimKey}`} className="cylinder-roll-trail" aria-hidden="true" />
-                  )}
-                  <button
-                    key={rollAnimKey}
-                    type="button"
-                    className={`rolling-actor style-${rolledChoice.rollStyle || 'sphere'}`}
-                    onClick={handleReplayRoll}
-                    aria-label="もういっかい ころがす"
-                  >
-                    <RollingIllustration kind={rolledChoice.illustration} size={94} />
-                  </button>
-                  <div className="hill2-ground" aria-hidden="true">
-                    <span>🌱</span>
-                    <span>🌼</span>
-                    <span>🍀</span>
-                  </div>
-                </div>
-              )
-            ) : lastPloppedChoice ? (
-              <div className="hill2-active-stage">
-                <div key={plopStageKey} className="plopping-actor">
-                  <RollingIllustration kind={lastPloppedChoice.illustration} size={86} />
-                </div>
-                <div className="pg-status-chip plop-chip">💨 ぺたっ！とまるね〜</div>
-                <div className="hill2-ground" aria-hidden="true">
-                  <span>🌱</span>
-                  <span>🌼</span>
-                  <span>🍀</span>
-                </div>
-              </div>
+            {activePreview ? (
+              <Rolling3DStage
+                item={activePreview}
+                animKey={stageAnimKey}
+                onReplay={handleReplayPreview}
+              />
             ) : (
               <div className="hill2-waiting">
                 <span className="hill2-wait-hint">
-                  <PhraseText text="👆 うえの 絵を さわると ここで ころころ！" />
+                  <PhraseText text="👆 どちらを さわっても ここで うごくよ！" />
                 </span>
                 <div className="hill2-ground" aria-hidden="true">
                   <span>🌱</span>
@@ -501,13 +388,13 @@ export default function RollingStage({
             )}
           </section>
 
-          {/* 下段：転がしたらすぐ押せる2つの大型ボタン（スマホでも1画面内にぴったり収まる） */}
-          {rolledChoice && (
+          {/* 下段：転がる物を見つけたら表示（もう片方の「転がらない物」も何度でも試せます！） */}
+          {hasFoundRoller && (
             <div className="stage2-after-actions">
               <button
                 type="button"
                 className="btn2-replay"
-                onClick={handleReplayRoll}
+                onClick={handleReplayPreview}
               >
                 🔄 もういっかい
               </button>
@@ -524,45 +411,20 @@ export default function RollingStage({
         </main>
       )}
 
-      {/* === モードC：じゆうに ころころ ひろば === */}
+      {/* === モードC：じゆうに ころころ ひろば（すべてリアル3D！） === */}
       {mode === 'playground' && (
         <main className="stage2-play-area playground-layout">
-          <section className={`hill2-track playground-hill ${pgActiveItem ? 'has-rolling' : ''}`}>
+          <section className={`hill2-track playground-hill ${pgActiveItem?.rolls ? 'has-rolling' : ''}`}>
             {pgActiveItem ? (
-              pgActiveItem.rollStyle === 'cone' ? (
-                <ConePivotRollScene
-                  animKey={pgAnimKey}
-                  onReplay={() => handlePlaygroundTap(pgActiveItem)}
-                />
-              ) : (
-                <div className="hill2-active-stage">
-                  {pgActiveItem.rollStyle === 'cylinder' && (
-                    <div key={`pg-trail-${pgAnimKey}`} className="cylinder-roll-trail" aria-hidden="true" />
-                  )}
-                  <div
-                    key={pgAnimKey}
-                    className={
-                      pgActiveItem.rolls
-                        ? `rolling-actor style-${pgActiveItem.rollStyle || 'sphere'}`
-                        : 'plopping-actor'
-                    }
-                  >
-                    <RollingIllustration kind={pgActiveItem.illustration} size={92} />
-                  </div>
-                  <div className="pg-status-chip">
-                    {pgActiveItem.rolls ? `✨ ${pgActiveItem.label} ころころ〜！` : `💨 ${pgActiveItem.label} ごとん！`}
-                  </div>
-                  <div className="hill2-ground" aria-hidden="true">
-                    <span>🌱</span>
-                    <span>🌼</span>
-                    <span>🍀</span>
-                  </div>
-                </div>
-              )
+              <Rolling3DStage
+                item={pgActiveItem}
+                animKey={pgAnimKey}
+                onReplay={() => handlePlaygroundTap(pgActiveItem)}
+              />
             ) : (
               <div className="hill2-waiting">
                 <span className="hill2-wait-hint">
-                  <PhraseText text="🌈 下の 絵を さわって ころころ あそぼう！" />
+                  <PhraseText text="🌈 下の 絵を さわって 3Dで ころころ あそぼう！" />
                 </span>
                 <div className="hill2-ground" aria-hidden="true">
                   <span>🌱</span>

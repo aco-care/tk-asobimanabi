@@ -1019,7 +1019,60 @@ button {
 
 .hill2-track.playground-hill {
   flex: none;
-  min-height: 164px;
+  height: 215px;
+  min-height: 215px;
+}
+
+.hill2-track.has-plop {
+  border-color: #9CC6EB;
+}
+
+.stage3d-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 145px;
+  padding: 0;
+  display: block;
+}
+
+.stage3d-canvas-host {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage3d-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.stage3d-caption {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(40, 80, 60, 0.14);
+  pointer-events: none;
+}
+
+.stage3d-caption.rolls {
+  color: #C9512C;
+}
+
+.stage3d-caption.stops {
+  color: #1D6FA5;
+}
+
+.choice2-card.is-stage-selected {
+  transform: translateY(-2px);
 }
 
 .hill2-waiting {
