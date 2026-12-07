@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tk-asobimanabi-v4';
+const CACHE_NAME = 'tk-asobimanabi-v5';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

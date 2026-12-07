@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { sfx } from '../utils/speech';
 
 /**
- * 書く練習コンポーネント（ズレゼロの点線お手本＋動く赤い点＋鏡文字チェック付き厳密採点）
- * 1) TraceWritingBoard: カタカナ濁音・半濁音（p.3〜9）・助詞「は」（p.13）
- * 2) DotGridBoard: 小学校入試 点図形（p.31）
+ * 書く練習コンポーネント（ズレゼロの点線お手本＋動く赤い点＋厳密採点＆PCマウス安定動作）
+ * - 画数チェック（例：3画の「パ」に4画の「バ」を描いたら即NG）
+ * - 向き・傾きチェック（例：「/\」と「\/」の逆向きを確実に検出）
+ * - まる（゜）の閉ループ判定（直線「゛」と丸「゜」を明確に区別）
+ * - 左右反転（鏡文字）検出
  */
 
 const CANVAS_SIZE = 280;
@@ -19,6 +21,47 @@ function polylineLength(pts) {
     len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   }
   return len;
+}
+
+function getBounds(pts) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [x, y] of pts) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
+}
+
+function isClosedLoopStroke(pts) {
+  const len = polylineLength(pts);
+  if (len < 24) return false;
+  const startEnd = Math.hypot(
+    pts[pts.length - 1][0] - pts[0][0],
+    pts[pts.length - 1][1] - pts[0][1]
+  );
+  const b = getBounds(pts);
+  // 始点と終点が近く、かつ縦横ともに広がりがある（直線ではなく丸・輪になっている）
+  return startEnd < len * 0.42 && b.w >= 11 && b.h >= 11;
+}
+
+function totalTurnAngle(pts) {
+  const r = resamplePolyline(pts, 14);
+  let total = 0;
+  for (let i = 1; i < r.length - 1; i++) {
+    const v1x = r[i][0] - r[i - 1][0];
+    const v1y = r[i][1] - r[i - 1][1];
+    const v2x = r[i + 1][0] - r[i][0];
+    const v2y = r[i + 1][1] - r[i][1];
+    const m1 = Math.hypot(v1x, v1y);
+    const m2 = Math.hypot(v2x, v2y);
+    if (m1 > 1e-3 && m2 > 1e-3) {
+      const cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (m1 * m2)));
+      total += Math.acos(cos);
+    }
+  }
+  return total;
 }
 
 function resamplePolyline(pts, count = 18) {
@@ -54,18 +97,21 @@ function resamplePolyline(pts, count = 18) {
   return out;
 }
 
-/** 2本のストローク間の双方向平均距離（順方向重視） */
-function strokeError(userPts, modelPts) {
+/** 2本のストローク間の厳密評価（位置・向き・始点終点・丸の形状トポロジー） */
+function evaluateSingleStroke(userPts, modelPts) {
   const u = resamplePolyline(userPts, 16);
   const m = resamplePolyline(modelPts, 16);
-  // 順番対応の平均距離（向きも含めてチェック！）
+
+  const modelIsLoop = isClosedLoopStroke(modelPts);
+
+  // 順番対応の平均距離（始点→終点の軌道が一致しているか）
   let orderedDist = 0;
   for (let i = 0; i < u.length; i++) {
     orderedDist += Math.hypot(u[i][0] - m[i][0], u[i][1] - m[i][1]);
   }
   orderedDist /= u.length;
 
-  // 双方向最近傍距離（形の重なりチェック）
+  // 双方向最近傍距離
   let uToM = 0;
   for (const [ux, uy] of u) {
     let best = Infinity;
@@ -88,55 +134,94 @@ function strokeError(userPts, modelPts) {
   }
   mToU /= m.length;
 
-  // 重心位置のズレも加味（鏡文字・左右ズレを確実に検出）
   const avgU = u.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / u.length);
   const avgM = m.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / m.length);
   const centroidDist = Math.hypot(avgU[0] - avgM[0], avgU[1] - avgM[1]);
 
+  if (modelIsLoop) {
+    // 半濁点「゜」などの丸：閉じた輪になっているか＆一定以上曲がっているかを厳密チェック！
+    const userIsLoop = isClosedLoopStroke(userPts);
+    const turn = totalTurnAngle(userPts); // 直線は~0、円は~5〜6.3 rad
+    const loopFail = !userIsLoop || turn < 3.2;
+    return {
+      combined: uToM * 0.45 + mToU * 0.45 + centroidDist * 0.1 + (loopFail ? 80 : 0),
+      loopFail,
+      directionFail: false,
+      startEndDist: centroidDist,
+    };
+  }
+
+  // 非ループ画：始点・終点のズレ＋全体の傾き（ベクトル内積）をチェック！
+  const startDist = Math.hypot(u[0][0] - m[0][0], u[0][1] - m[0][1]);
+  const endDist = Math.hypot(u[u.length - 1][0] - m[m.length - 1][0], u[u.length - 1][1] - m[m.length - 1][1]);
+  const startEndDist = (startDist + endDist) / 2;
+
+  const mDx = m[m.length - 1][0] - m[0][0];
+  const mDy = m[m.length - 1][1] - m[0][1];
+  const uDx = u[u.length - 1][0] - u[0][0];
+  const uDy = u[u.length - 1][1] - u[0][1];
+  const mMag = Math.hypot(mDx, mDy);
+  const uMag = Math.hypot(uDx, uDy);
+
+  let dirCos = 1;
+  if (mMag > 16 && uMag > 10) {
+    dirCos = (mDx * uDx + mDy * uDy) / (mMag * uMag);
+  }
+  // 全体の向きが約42度以上ずれていたら傾きNG（例：「/」のつもりが「\」になっている）
+  const directionFail = mMag > 25 && dirCos < 0.74;
+
+  // 向きズレ・始点終点ズレをスコアに強く反映
+  const dirPenalty = directionFail ? (0.85 - dirCos) * 90 : 0;
+  const combined =
+    orderedDist * 0.42 +
+    uToM * 0.22 +
+    mToU * 0.22 +
+    centroidDist * 0.14 +
+    dirPenalty;
+
   return {
-    combined: uToM * 0.4 + mToU * 0.4 + centroidDist * 0.2,
-    orderedDist,
-    uToM,
-    mToU,
+    combined,
+    loopFail: false,
+    directionFail,
+    startEndDist,
   };
 }
 
-/** モデル画群とユーザー画群の最適1対1マッチング誤差を計算 */
-function totalTemplateError(userStrokes, modelStrokes) {
+function evaluateTemplate(userStrokes, modelStrokes) {
   const used = new Set();
   let sumErr = 0;
   let maxStrokeErr = 0;
+  let hasLoopFail = false;
+  let hasDirectionFail = false;
 
   for (const m of modelStrokes) {
-    let bestErr = Infinity;
+    let best = null;
     let bestIdx = -1;
     for (let i = 0; i < userStrokes.length; i++) {
       if (used.has(i)) continue;
-      const res = strokeError(userStrokes[i], m);
-      // 向きが大きく逆すぎる場合（例：横線を逆向きに引く等）に軽いペナルティ
-      const score = res.combined + Math.max(0, res.orderedDist - 42) * 0.25;
-      if (score < bestErr) {
-        bestErr = score;
+      const res = evaluateSingleStroke(userStrokes[i], m);
+      if (!best || res.combined < best.combined) {
+        best = res;
         bestIdx = i;
       }
     }
-    if (bestIdx >= 0) {
+    if (bestIdx >= 0 && best) {
       used.add(bestIdx);
-      sumErr += bestErr;
-      maxStrokeErr = Math.max(maxStrokeErr, bestErr);
+      sumErr += best.combined;
+      maxStrokeErr = Math.max(maxStrokeErr, best.combined);
+      if (best.loopFail) hasLoopFail = true;
+      if (best.directionFail) hasDirectionFail = true;
     } else {
       sumErr += 120;
       maxStrokeErr = 120;
     }
   }
 
-  // 余分な落書き・はみ出しペナルティ（全ユーザー点がモデルのどれかに近いか）
   const allModelPts = modelStrokes.flatMap((m) => resamplePolyline(m, 14));
   const allUserPts = userStrokes.flatMap((u) => resamplePolyline(u, 14));
   let onTrack = 0;
   for (const [ux, uy] of allUserPts) {
-    const near = allModelPts.some(([mx, my]) => Math.hypot(ux - mx, uy - my) <= 28);
-    if (near) onTrack++;
+    if (allModelPts.some(([mx, my]) => Math.hypot(ux - mx, uy - my) <= 26)) onTrack++;
   }
   const precision = allUserPts.length ? onTrack / allUserPts.length : 0;
 
@@ -144,14 +229,16 @@ function totalTemplateError(userStrokes, modelStrokes) {
     avgErr: sumErr / Math.max(1, modelStrokes.length),
     maxStrokeErr,
     precision,
+    hasLoopFail,
+    hasDirectionFail,
   };
 }
 
 export function TraceWritingBoard({ question, onComplete }) {
   const canvasRef = useRef(null);
+  const isDrawingRef = useRef(false);
   const [practiceStep, setPracticeStep] = useState('trace'); // 'trace' | 'free'
   const [strokePoints, setStrokePoints] = useState([]);
-  const [isDrawing, setIsDrawing] = useState(false);
   const [animPhase, setAnimPhase] = useState(0);
   const [feedback, setFeedback] = useState('');
   const [done, setDone] = useState(false);
@@ -159,11 +246,27 @@ export function TraceWritingBoard({ question, onComplete }) {
   const strokes = question.strokes || [];
 
   useEffect(() => {
+    isDrawingRef.current = false;
     setPracticeStep('trace');
     setStrokePoints([]);
     setFeedback('');
     setDone(false);
   }, [question.id]);
+
+  // PCマウスでキャンバス外でボタンを離しても描画状態が残らないよう安全に解除
+  useEffect(() => {
+    const finishOutside = () => {
+      if (isDrawingRef.current) {
+        isDrawingRef.current = false;
+      }
+    };
+    window.addEventListener('pointerup', finishOutside);
+    window.addEventListener('blur', finishOutside);
+    return () => {
+      window.removeEventListener('pointerup', finishOutside);
+      window.removeEventListener('blur', finishOutside);
+    };
+  }, []);
 
   // 動く赤い点（お手本ストロークに100%一致して滑らかに移動）
   useEffect(() => {
@@ -204,7 +307,7 @@ export function TraceWritingBoard({ question, onComplete }) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // フォント描画は使わず、お手本ストロークそのものを「点（ドット列）」で描画→ズレ0px！
+    // お手本ストロークそのものを「点（ドット列）」で描画→ズレ0px！
     const canvasStrokes = strokes.map(toCanvasPts);
 
     canvasStrokes.forEach((pts, idx) => {
@@ -212,11 +315,10 @@ export function TraceWritingBoard({ question, onComplete }) {
       const dotCount = Math.max(3, Math.round(len / 13));
       const dots = resamplePolyline(pts, dotCount);
 
-      // 薄い見本ドット
       ctx.save();
       ctx.fillStyle =
         practiceStep === 'trace'
-          ? 'rgba(56, 163, 223, 0.42)'
+          ? 'rgba(56, 163, 223, 0.44)'
           : 'rgba(148, 163, 184, 0.22)';
       const dotR = practiceStep === 'trace' ? 5.2 : 3.2;
       dots.forEach(([dx, dy]) => {
@@ -226,7 +328,6 @@ export function TraceWritingBoard({ question, onComplete }) {
       });
       ctx.restore();
 
-      // 書き順番号バッジ ① ② ③（なぞりステップ時）
       if (practiceStep === 'trace' && pts.length > 0) {
         const [sx, sy] = pts[0];
         ctx.save();
@@ -246,7 +347,7 @@ export function TraceWritingBoard({ question, onComplete }) {
       }
     });
 
-    // 動く赤いガイド点（なぞりステップ時・正確に同じドット軌道上を移動！）
+    // 動く赤いガイド点
     if (practiceStep === 'trace' && canvasStrokes.length > 0) {
       const sIdx = Math.floor(animPhase) % canvasStrokes.length;
       const localT = animPhase - Math.floor(animPhase);
@@ -255,12 +356,10 @@ export function TraceWritingBoard({ question, onComplete }) {
       const [gx, gy] = dense[posIdx];
 
       ctx.save();
-      // 外側のやわらかい赤リング
       ctx.fillStyle = 'rgba(255, 90, 78, 0.25)';
       ctx.beginPath();
       ctx.arc(gx, gy, 14, 0, Math.PI * 2);
       ctx.fill();
-      // 中心のくっきり赤い点
       ctx.fillStyle = '#FF3B30';
       ctx.beginPath();
       ctx.arc(gx, gy, 8, 0, Math.PI * 2);
@@ -297,15 +396,24 @@ export function TraceWritingBoard({ question, onComplete }) {
   };
 
   const handleDown = (e) => {
+    if (done) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
-    canvasRef.current.setPointerCapture?.(e.pointerId);
+    try {
+      canvasRef.current?.setPointerCapture?.(e.pointerId);
+    } catch (_) {}
     const pos = getLocalPos(e);
-    setIsDrawing(true);
+    isDrawingRef.current = true;
     setStrokePoints((prev) => [...prev, [pos]]);
   };
 
   const handleMove = (e) => {
-    if (!isDrawing) return;
+    if (!isDrawingRef.current || done) return;
+    // マウスボタンが離れているのにmoveが来た場合は即終了
+    if (e.pointerType === 'mouse' && e.buttons === 0) {
+      isDrawingRef.current = false;
+      return;
+    }
     const pos = getLocalPos(e);
     setStrokePoints((prev) => {
       if (!prev.length) return [[pos]];
@@ -315,19 +423,33 @@ export function TraceWritingBoard({ question, onComplete }) {
     });
   };
 
-  const handleUp = () => {
-    if (!isDrawing) return;
-    setIsDrawing(false);
+  const handleUp = (e) => {
+    if (!isDrawingRef.current) return;
+    isDrawingRef.current = false;
+    try {
+      if (e?.pointerId != null) {
+        canvasRef.current?.releasePointerCapture?.(e.pointerId);
+      }
+    } catch (_) {}
     sfx.pop();
   };
 
   const handleClear = () => {
+    isDrawingRef.current = false;
     sfx.tap();
     setStrokePoints([]);
     setFeedback('');
   };
 
+  const handleUndo = () => {
+    isDrawingRef.current = false;
+    sfx.tap();
+    setStrokePoints((prev) => prev.slice(0, -1));
+    setFeedback('');
+  };
+
   const evaluateDrawing = () => {
+    isDrawingRef.current = false;
     // 意味のある長さの画だけを抽出（誤タップの1ドットを除外）
     const validUser = strokePoints.filter((s) => s.length >= 2 && polylineLength(s) >= 8);
     const modelStrokes = strokes.map(toCanvasPts);
@@ -340,29 +462,49 @@ export function TraceWritingBoard({ question, onComplete }) {
       return;
     }
 
-    if (validUser.length > modelStrokes.length + 2) {
-      sfx.tryAgain();
-      setFeedback('せんが すこし おおいみたい！けしゴムで けして きれいに かいてみよう！');
-      return;
-    }
-
-    // 通常のモデルと左右反転（鏡文字）モデルの両方で評価！
-    const realScore = totalTemplateError(validUser, modelStrokes);
-    const mirroredModel = modelStrokes.map((s) => s.map(([x, y]) => [CANVAS_SIZE - x, y]));
-    const mirrorScore = totalTemplateError(validUser, mirroredModel);
-
-    // 鏡文字チェック（左右反転モデルの方が圧倒的に近い場合は即NG＋わかりやすく指摘！）
-    if (mirrorScore.avgErr + 8 < realScore.avgErr) {
+    // 画数が一致しない場合（例：3画の「パ」に4画の「バ」を描いた場合）は確実にNG！
+    if (validUser.length > modelStrokes.length) {
       sfx.tryAgain();
       setFeedback(
-        'あっ！ひだりと みぎが はんたい（かがみもじ）に なっているよ！あかい てんの ばしょを みて かいてみよう！'
+        `せんが おおいよ！この もじは ぜんぶで ${modelStrokes.length}かく だよ！けしゴムで なおしてみよう！`
       );
       return;
     }
 
-    const maxAvgErr = practiceStep === 'trace' ? 24 : 30;
-    const maxSingleErr = practiceStep === 'trace' ? 35 : 44;
-    const minPrecision = practiceStep === 'trace' ? 0.76 : 0.66;
+    const realScore = evaluateTemplate(validUser, modelStrokes);
+    const mirroredModel = modelStrokes.map((s) => s.map(([x, y]) => [CANVAS_SIZE - x, y]));
+    const mirrorScore = evaluateTemplate(validUser, mirroredModel);
+
+    // 1. 鏡文字チェック
+    if (mirrorScore.avgErr + 8 < realScore.avgErr) {
+      sfx.tryAgain();
+      setFeedback(
+        'あっ！ひだりと みぎが はんたい（かがみもじ）に なっているよ！あかい てんを みて かいてみよう！'
+      );
+      return;
+    }
+
+    // 2. 半濁点「゜」などの丸チェック
+    if (realScore.hasLoopFail) {
+      sfx.tryAgain();
+      setFeedback(
+        'みぎうえの ちいさな まる（゜）を くるんと まるく かいてみよう！'
+      );
+      return;
+    }
+
+    // 3. 線の向き・傾きチェック（例：「/\」が「\/」になっている等）
+    if (realScore.hasDirectionFail) {
+      sfx.tryAgain();
+      setFeedback(
+        'せんの むき（ななめ）が ちがうみたい！あかい てんの うごきを みて かいてみよう！'
+      );
+      return;
+    }
+
+    const maxAvgErr = practiceStep === 'trace' ? 23 : 27;
+    const maxSingleErr = practiceStep === 'trace' ? 32 : 38;
+    const minPrecision = practiceStep === 'trace' ? 0.78 : 0.70;
 
     const passed =
       realScore.avgErr <= maxAvgErr &&
@@ -372,11 +514,12 @@ export function TraceWritingBoard({ question, onComplete }) {
     if (passed) {
       if (practiceStep === 'trace') {
         sfx.stamp();
-        setFeedback('とっても じょうず！つぎは「② じぶんで かいてみよう！」に チャレンジ！');
+        setFeedback('とっても じょうず！つぎは「② じぶんで かこう！」に チャレンジ！');
         setPracticeStep('free');
         setStrokePoints([]);
       } else {
         setDone(true);
+        setFeedback('はなまる！とっても じょうずに かけたよ！💮');
         onComplete(true);
       }
     } else {
@@ -395,14 +538,14 @@ export function TraceWritingBoard({ question, onComplete }) {
         <button
           type="button"
           className={`pill-btn ${practiceStep === 'trace' ? 'active' : ''}`}
-          onClick={() => { sfx.tap(); setPracticeStep('trace'); setStrokePoints([]); setFeedback(''); }}
+          onClick={() => { isDrawingRef.current = false; sfx.tap(); setPracticeStep('trace'); setStrokePoints([]); setFeedback(''); setDone(false); }}
         >
           ① てんを なぞろう
         </button>
         <button
           type="button"
           className={`pill-btn ${practiceStep === 'free' ? 'active' : ''}`}
-          onClick={() => { sfx.tap(); setPracticeStep('free'); setStrokePoints([]); setFeedback(''); }}
+          onClick={() => { isDrawingRef.current = false; sfx.tap(); setPracticeStep('free'); setStrokePoints([]); setFeedback(''); setDone(false); }}
         >
           ② じぶんで かこう！
         </button>
@@ -417,20 +560,26 @@ export function TraceWritingBoard({ question, onComplete }) {
           onPointerMove={handleMove}
           onPointerUp={handleUp}
           onPointerCancel={handleUp}
+          onLostPointerCapture={handleUp}
           aria-label={`${question.targetChar} を かく キャンバス`}
         />
       </div>
 
       {feedback && <div className="writing-feedback">{feedback}</div>}
 
-      <div className="writing-actions">
-        <button type="button" className="btn-secondary" onClick={handleClear} disabled={done}>
-          🧽 けしゴム
-        </button>
-        <button type="button" className="btn-primary" onClick={evaluateDrawing} disabled={done}>
-          {practiceStep === 'trace' ? '✨ なぞれたよ！採点する' : '💮 かけたよ！こたえあわせ'}
-        </button>
-      </div>
+      {!done && (
+        <div className="writing-actions">
+          <button type="button" className="btn-secondary" onClick={handleUndo} disabled={strokePoints.length === 0}>
+            ↩️ 1かく もどす
+          </button>
+          <button type="button" className="btn-secondary" onClick={handleClear}>
+            🧽 けしゴム
+          </button>
+          <button type="button" className="btn-primary" onClick={evaluateDrawing}>
+            {practiceStep === 'trace' ? '✨ なぞれたよ！採点する' : '💮 かけたよ！こたえあわせ'}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -544,17 +693,19 @@ export function DotGridBoard({ question, onComplete }) {
           {renderGrid(edges, true)}
         </div>
       </div>
-      <div className="writing-actions">
-        <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges([]); setActiveDot(null); }} disabled={done}>
-          🧽 ぜんぶ けす
-        </button>
-        <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges((e) => e.slice(0, -1)); setActiveDot(null); }} disabled={done || !edges.length}>
-          ↩️ 1ぽん もどす
-        </button>
-        <button type="button" className="btn-primary" onClick={checkAnswer} disabled={done}>
-          💮 できたよ！こたえあわせ
-        </button>
-      </div>
+      {!done && (
+        <div className="writing-actions">
+          <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges([]); setActiveDot(null); }}>
+            🧽 ぜんぶ けす
+          </button>
+          <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges((e) => e.slice(0, -1)); setActiveDot(null); }} disabled={!edges.length}>
+            ↩️ 1ぽん もどす
+          </button>
+          <button type="button" className="btn-primary" onClick={checkAnswer}>
+            💮 できたよ！こたえあわせ
+          </button>
+        </div>
+      )}
     </div>
   );
 }

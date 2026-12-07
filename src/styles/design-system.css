@@ -1602,10 +1602,11 @@ button {
   padding: 12px 22px;
   border-radius: 18px;
   box-shadow: 0 5px 0 #1C8441;
+  transition: filter 0.1s, box-shadow 0.1s;
 }
 
-.btn-primary:active {
-  transform: translateY(3px);
+.btn-primary:active:not(:disabled) {
+  filter: brightness(0.94);
   box-shadow: 0 2px 0 #1C8441;
 }
 
@@ -1618,6 +1619,18 @@ button {
   border-radius: 16px;
   border: 2px solid #CBD5E1;
   box-shadow: 0 4px 0 #CBD5E1;
+  transition: filter 0.1s, box-shadow 0.1s;
+}
+
+.btn-secondary:active:not(:disabled) {
+  filter: brightness(0.94);
+  box-shadow: 0 2px 0 #CBD5E1;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .btn-secondary.big {
