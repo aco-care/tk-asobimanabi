@@ -167,11 +167,12 @@ function evaluateSingleStroke(userPts, modelPts) {
   if (mMag > 16 && uMag > 10) {
     dirCos = (mDx * uDx + mDy * uDy) / (mMag * uMag);
   }
-  // 全体の向きが約42度以上ずれていたら傾きNG（例：「/」のつもりが「\」になっている）
-  const directionFail = mMag > 25 && dirCos < 0.74;
+  // 全体の向きが約30度以上ズレている、または斜め線なのに左右の傾きが逆（例：「/」が「\」）ならNG！
+  const oppositeSlant = Math.abs(mDx) >= 28 && mDx * uDx < -120;
+  const directionFail = (mMag > 25 && dirCos < 0.86) || oppositeSlant;
 
   // 向きズレ・始点終点ズレをスコアに強く反映
-  const dirPenalty = directionFail ? (0.85 - dirCos) * 90 : 0;
+  const dirPenalty = directionFail ? Math.max(45, (0.95 - dirCos) * 110) : 0;
   const combined =
     orderedDist * 0.42 +
     uToM * 0.22 +
