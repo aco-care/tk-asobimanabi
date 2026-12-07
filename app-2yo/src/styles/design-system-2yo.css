@@ -4384,4 +4384,60 @@ button {
   font-size: 13px;
 }
 
+/* === じゆうに ころころ ひろば：1画面完結（3Dステージ固定＋全10個 5列×2段） === */
+.playground-oneview {
+  gap: 8px;
+}
+
+.playground-oneview .hill2-track.playground-hill {
+  flex: 1;
+  min-height: 195px;
+  height: auto;
+}
+
+.playground2-grid.oneview-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.playground2-grid.oneview-grid .pg2-tile {
+  min-height: 82px;
+  padding: 6px 2px 5px;
+  border-radius: 16px;
+  border-width: 2.5px;
+  gap: 3px;
+  box-shadow: 0 3px 0 #EED7C2;
+}
+
+.playground2-grid.oneview-grid .pg2-tile.active {
+  border-color: #FF823A;
+  background: #FFF3E5;
+  box-shadow: 0 3px 0 #D96626;
+}
+
+.playground2-grid.oneview-grid .pg2-label {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 520px) {
+  .playground2-grid.oneview-grid .pg2-tile {
+    min-height: 94px;
+    padding: 8px 6px;
+  }
+  .playground2-grid.oneview-grid .pg2-label {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+
+
 

@@ -306,7 +306,7 @@ export default function RollingStage({
   };
 
   return (
-    <div className={`rolling-stage-screen ${mode !== 'playground' ? 'single-screen-lock' : ''}`}>
+    <div className="rolling-stage-screen single-screen-lock">
       {/* 1行目：超コンパクトな統合トップバー */}
       <header className="stage2-topbar">
         <button
@@ -479,10 +479,10 @@ export default function RollingStage({
         </main>
       )}
 
-      {/* === モードC：じゆうに ころころ ひろば（すべてリアル3D！） === */}
+      {/* === モードC：じゆうに ころころ ひろば（1画面完結・全10個すべて動かしながら見える！） === */}
       {mode === 'playground' && (
-        <main className="stage2-play-area playground-layout">
-          <section className={`hill2-track playground-hill ${pgActiveItem?.rolls ? 'has-rolling' : ''}`}>
+        <main className="stage2-oneview playground-oneview">
+          <section className={`hill2-track playground-hill ${pgActiveItem?.rolls ? 'has-rolling' : ''} ${pgActiveItem && !pgActiveItem.rolls ? 'has-plop' : ''}`}>
             {pgActiveItem ? (
               <Rolling3DStage
                 item={pgActiveItem}
@@ -498,7 +498,7 @@ export default function RollingStage({
             )}
           </section>
 
-          <div className="playground2-grid">
+          <div className="playground2-grid oneview-grid">
             {rollingData.playgroundItems.map((item) => (
               <button
                 key={item.id}
@@ -506,7 +506,7 @@ export default function RollingStage({
                 className={`pg2-tile ${pgActiveItem?.id === item.id ? 'active' : ''}`}
                 onClick={() => handlePlaygroundTap(item)}
               >
-                <Item3DThumb kind={item.illustration} size={78} alt={item.label} />
+                <Item3DThumb kind={item.illustration} size={48} alt={item.label} />
                 <span className="pg2-label">{item.label}</span>
               </button>
             ))}
