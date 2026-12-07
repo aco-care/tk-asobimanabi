@@ -1,15 +1,14 @@
 import React from 'react';
 
 /**
- * 日本語の不自然な改行・1〜3文字だけの孤立ぶら下がりを防ぐ文節ラップコンポーネント
- * - 分かち書きスペース・句読点単位で文節を組み立て
- * - 短い断片や末尾4文字以下を前の文節に結合し、中央揃えでも1〜2文字が孤立改行しないように制御
+ * 日本語の不自然な改行・1〜2文字だけの孤立ぶら下がりを防ぐ文節ラップコンポーネント
+ * - 短い断片や末尾の寂しい折り返しを前の文節に結合しつつ、
+ *   1つの結合チャンクが長くなりすぎて狭いスマホ画面から横はみ出ししないよう上限（10文字）を制御します。
  */
 export default function PhraseText({ text, className = '' }) {
   if (!text) return null;
   const raw = String(text).trim();
 
-  // スペースまたは句読点・感嘆符の直後で分割
   const roughParts = raw
     .split(/(\s+|(?<=[、。！？!?]))/u)
     .map((p) => p.trim())
@@ -18,22 +17,30 @@ export default function PhraseText({ text, className = '' }) {
   const plainLength = (str) =>
     str.replace(/[、。！？!?「」（）『』・〜ー\s]/gu, '').length;
 
-  // 短い断片（3文字以下）や記号始まりは前の文節と結合して1〜2文字の孤立を防止
+  const MAX_CHUNK_LEN = 10;
+
   const chunks = [];
   for (const part of roughParts) {
+    const prev = chunks[chunks.length - 1];
+    const isPunctStart = /^[、。！？!?」』）]/u.test(part);
     if (
-      chunks.length > 0 &&
-      (plainLength(part) <= 3 || /^[、。！？!?」』）]/u.test(part))
+      prev &&
+      (isPunctStart ||
+        (plainLength(part) <= 3 && plainLength(prev) + plainLength(part) <= MAX_CHUNK_LEN))
     ) {
-      const sep = /^[、。！？!?」』）]/u.test(part) ? '' : '\u00A0';
-      chunks[chunks.length - 1] = `${chunks[chunks.length - 1]}${sep}${part}`;
+      const sep = isPunctStart ? '' : '\u00A0';
+      chunks[chunks.length - 1] = `${prev}${sep}${part}`;
     } else {
       chunks.push(part);
     }
   }
 
-  // 末尾のチャンクが5文字以下なら前のチャンクと結合して最終行の寂しい折り返しを防止
-  if (chunks.length >= 2 && plainLength(chunks[chunks.length - 1]) <= 5) {
+  // 末尾のチャンクが3文字以下で、結合しても11文字以内なら前のチャンクと結合（横はみ出しは絶対に起こさない）
+  if (
+    chunks.length >= 2 &&
+    plainLength(chunks[chunks.length - 1]) <= 3 &&
+    plainLength(chunks[chunks.length - 2]) + plainLength(chunks[chunks.length - 1]) <= 11
+  ) {
     const last = chunks.pop();
     chunks[chunks.length - 1] = `${chunks[chunks.length - 1]}\u00A0${last}`;
   }

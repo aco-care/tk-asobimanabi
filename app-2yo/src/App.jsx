@@ -343,7 +343,7 @@ export default function App() {
           <div className="celebrate2-card">
             <Mascot2yo
               mood="celebrate"
-              size={168}
+              size={132}
               speech="やったー！たくさん あそんだね！"
               onClick={() => {
                 sfx.boing();
@@ -352,7 +352,7 @@ export default function App() {
             />
 
             <div className="hanamaru2-stamp">
-              <Icon2yo name="hanamaru" size={34} />
+              <Icon2yo name="hanamaru" size={30} />
               <span>はなまる！</span>
             </div>
 
@@ -363,7 +363,7 @@ export default function App() {
             <div className="sticker2-tray" aria-label="あつめた おはな">
               {Array.from({ length: Math.min(Math.max(progress.totalFlowers, 1), 6) }).map((_, idx) => (
                 <span key={idx} className="sticker2-bubble">
-                  <Icon2yo name={idx % 2 === 0 ? 'flower' : 'sparkle'} size={30} />
+                  <Icon2yo name={idx % 2 === 0 ? 'flower' : 'sparkle'} size={26} />
                 </span>
               ))}
             </div>
@@ -374,9 +374,9 @@ export default function App() {
                 className="btn2-giant-start"
                 onClick={() => openActivity(nextRecommendedAct.id)}
               >
-                <Icon2yo name={nextRecommendedAct.icon} size={30} />
+                <Icon2yo name={nextRecommendedAct.icon} size={28} />
                 <span className="btn2-start-label">
-                  <PhraseText text={`つぎは「${nextRecommendedAct.shortName}」で あそぶ`} />
+                  <PhraseText text={`つぎは ${nextRecommendedAct.shortName}で あそぶ`} />
                 </span>
               </button>
 
@@ -389,7 +389,7 @@ export default function App() {
                   setScreen('home');
                 }}
               >
-                <Icon2yo name="home" size={24} />
+                <Icon2yo name="home" size={22} />
                 <span>おうちに もどる</span>
               </button>
             </div>

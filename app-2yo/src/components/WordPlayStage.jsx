@@ -283,17 +283,19 @@ export default function WordPlayStage({ onRecordDiscovery, onCompleteSession, on
             {currentFind.choices.map((c) => {
               const isHit = foundHit && c.id === currentFind.target.id;
               const isOtherTapped = activeCardId === c.id && c.id !== currentFind.target.id;
+              const revealed = isHit || isOtherTapped;
               return (
                 <button
                   key={c.id}
                   type="button"
-                  className={`choice2-card ${isHit ? 'is-rolled' : ''} ${isOtherTapped ? 'is-plopped anim-plop' : ''}`}
+                  className={`choice2-card word-pic-only-card ${isHit ? 'is-rolled' : ''} ${isOtherTapped ? 'is-plopped anim-plop' : ''}`}
                   onClick={() => handleFindTap(c)}
+                  aria-label="絵をえらぶ"
                 >
                   {isHit && <span className="choice2-reaction-pill pill-roll">みつけた！</span>}
-                  {isOtherTapped && <span className="choice2-reaction-pill pill-plop">{c.word}だよ</span>}
-                  <BookArt2yo kind={c.id} size={112} />
-                  <span className="choice2-label">{c.word}</span>
+                  {isOtherTapped && <span className="choice2-reaction-pill pill-plop">これは「{c.word}」</span>}
+                  <BookArt2yo kind={c.id} size={136} />
+                  {revealed && <span className="choice2-label revealed-word">{c.word}</span>}
                 </button>
               );
             })}

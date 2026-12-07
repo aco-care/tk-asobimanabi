@@ -110,9 +110,32 @@ export default function ChopsticksStage({ onRecordDiscovery, onCompleteSession, 
           />
 
           <div className={`chopstick-visual ${pinching ? 'pinching' : ''}`} aria-hidden="true">
-            <svg viewBox="0 0 220 90" width="200" height="80">
-              <line x1="20" y1="22" x2="188" y2={pinching ? 44 : 32} stroke="#D48A3B" strokeWidth="10" strokeLinecap="round" className="chop-top" />
-              <line x1="20" y1="62" x2="188" y2={pinching ? 52 : 60} stroke="#B86B22" strokeWidth="10" strokeLinecap="round" className="chop-bot" />
+            <svg viewBox="0 0 260 116" width="240" height="106">
+              {/* かわいいお皿 */}
+              <ellipse cx="192" cy="96" rx="54" ry="14" fill="#E8F6FF" stroke="#4A3735" strokeWidth="3.5" />
+              <ellipse cx="192" cy="94" rx="38" ry="8" fill="#FFFFFF" opacity="0.8" />
+              {/* 下のおはし（先が細く自然な木のお箸） */}
+              <path d="M22 68 L188 70 C193 70 193 76 188 76 L22 80 Z" fill="#C27428" stroke="#4A3735" strokeWidth="3" strokeLinejoin="round" />
+              {/* 上のおはし（ぱくぱく動く！） */}
+              <path
+                d={pinching ? 'M22 36 L188 56 C193 57 192 63 187 62 L22 48 Z' : 'M22 24 L188 40 C193 41 192 47 187 46 L22 36 Z'}
+                fill="#E39B4B"
+                stroke="#4A3735"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                className="chop-top"
+              />
+              {/* お箸をやさしく持つかわいい子どもの手 */}
+              <path
+                d="M16 42 C34 26 68 24 84 40 C92 48 86 68 72 78 C54 90 26 88 16 74 Z"
+                fill="#FFD9B8"
+                stroke="#4A3735"
+                strokeWidth="3.5"
+                strokeLinejoin="round"
+              />
+              {/* 親指・人差し指の丸み */}
+              <ellipse cx="76" cy="40" rx="18" ry="9" transform="rotate(8 76 40)" fill="#FFE3C9" stroke="#4A3735" strokeWidth="3" />
+              <ellipse cx="64" cy="60" rx="16" ry="8" transform="rotate(-8 64 60)" fill="#FFD9B8" stroke="#4A3735" strokeWidth="3" />
             </svg>
             {fedFood && pinching && (
               <div className="chopstick-food-bite">
