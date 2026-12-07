@@ -1,0 +1,19 @@
+{
+  "name": "TKあそびまなび — TKチルドレンズファーム",
+  "short_name": "TKあそびまなび",
+  "description": "5歳児（年長）向け 考える力がそだつ家庭用・保育園自習用学習アプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFDF5",
+  "theme_color": "#4BB6F0",
+  "lang": "ja",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%234BB6F0'/%3E%3Ccircle cx='96' cy='102' r='56' fill='%23FFFDF7' stroke='%23E84C3D' stroke-width='8'/%3E%3Ccircle cx='78' cy='96' r='6' fill='%232D3142'/%3E%3Ccircle cx='114' cy='96' r='6' fill='%232D3142'/%3E%3Cpath d='M86 112 Q96 122 106 112' fill='none' stroke='%23E84C3D' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M96 46 L82 26 L100 34 L112 22 L106 46 Z' fill='%23FF6B6B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

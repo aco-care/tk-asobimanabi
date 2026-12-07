@@ -1,0 +1,144 @@
+{
+  "appTitle": "TKあそびまなび",
+  "supervisedBy": "TKチルドレンズファーム",
+  "targetAge": "5才（年長）",
+  "dailyGoal": {
+    "targetQuestions": 5,
+    "equivalentPages": "テキストブック約2ページ分",
+    "estimatedMinutes": "約5〜8分"
+  },
+  "terms": [
+    {
+      "id": "zenki",
+      "label": "前期（4〜8月）",
+      "status": "準備中・構成対応済",
+      "focus": "ひらがな・カタカナ清音・10までのたし算ひき算・かずの合成と分解・基本的な季節"
+    },
+    {
+      "id": "kouki",
+      "label": "後期（9〜3月）",
+      "status": "9月テキスト全収録",
+      "focus": "カタカナ濁音/半濁音/拗音/長音・助詞と助動詞・続いた計算・繰り上がる足し算・小学校入試思考問題・月の満ち欠け"
+    },
+    {
+      "id": "nenkan",
+      "label": "年間・総合（入試対応）",
+      "status": "総合チャレンジ収録",
+      "focus": "分野横断の思考力・推理力・空間認識（3D）・言語表現・粘り強さの定着"
+    }
+  ],
+  "domains": [
+    {
+      "id": "shape3d",
+      "name": "3Dかたち・つみき",
+      "shortName": "3Dかたち",
+      "emoji": "🧊",
+      "color": "#4BB6F0",
+      "colorDark": "#2187C4",
+      "bgSoft": "#E8F6FE",
+      "pages": "p.30, p.32",
+      "term": "後期（9月）",
+      "isExam": true,
+      "description": "てんかいずの おりたたみと つみきの うえから みたず",
+      "parentTip": "立体の奥に隠れた面やブロックを頭の中で回転させて想像する力は、小学校入試の最重要単元です。"
+    },
+    {
+      "id": "writing",
+      "name": "かく れんしゅう",
+      "shortName": "かいてみよう",
+      "emoji": "✏️",
+      "color": "#FF8A3D",
+      "colorDark": "#D45D14",
+      "bgSoft": "#FFF2E6",
+      "pages": "p.3〜p.9, p.13, p.31",
+      "term": "後期（9月）",
+      "isExam": true,
+      "description": "カタカナだくおん・じょし「は・へ・を」・てんずけい",
+      "parentTip": "正しい書き順と筆圧リズムを「なぞる→じぶんでかく」の2段階で楽しく身につけます。"
+    },
+    {
+      "id": "katakana",
+      "name": "カタカナのことば",
+      "shortName": "カタカナ",
+      "emoji": "🔤",
+      "color": "#FF6B8B",
+      "colorDark": "#D13B5E",
+      "bgSoft": "#FFEBF0",
+      "pages": "p.10〜p.12",
+      "term": "後期（9月）",
+      "isExam": false,
+      "description": "つまるおと・のびるおと・まちがいなおし",
+      "parentTip": "「シイソオ→シーソー」「サツカア→サッカー」など、耳で聞く音と表記の違いに気づく練習です。"
+    },
+    {
+      "id": "particles",
+      "name": "じょし・ことば",
+      "shortName": "じょし",
+      "emoji": "💬",
+      "color": "#48C774",
+      "colorDark": "#24944B",
+      "bgSoft": "#E7F9ED",
+      "pages": "p.13〜p.19",
+      "term": "後期（9月）",
+      "isExam": false,
+      "description": "「は・へ・を」「が・に」「で・の」「れる・られる」など",
+      "parentTip": "助詞の「は」は「わ」と発音するなど、正しい音声と表記を結びつけて文の力を育てます。"
+    },
+    {
+      "id": "calc_chain",
+      "name": "つづいた けいさん",
+      "shortName": "つづいた計算",
+      "emoji": "🍎",
+      "color": "#FFB830",
+      "colorDark": "#C98508",
+      "bgSoft": "#FFF8E1",
+      "pages": "p.20〜p.23",
+      "term": "後期（9月）",
+      "isExam": false,
+      "description": "3つの かずの たしざん・ひきざん",
+      "parentTip": "左から順に計算する集中力と、足して10になる組み合わせを見つける感覚を養います。"
+    },
+    {
+      "id": "calc_carry",
+      "name": "くりあがる たしざん",
+      "shortName": "くりあがり",
+      "emoji": "🥚",
+      "color": "#F56A4D",
+      "colorDark": "#BF3E22",
+      "bgSoft": "#FFEDE9",
+      "pages": "p.24〜p.26",
+      "term": "後期（9月）",
+      "isExam": false,
+      "description": "10のかたまりを つくって たしざん",
+      "parentTip": "「4+8は 4+6+2」のように10のまとまり（さくらんぼ計算）で考えると暗算力が飛躍的に伸びます。"
+    },
+    {
+      "id": "exam_logic",
+      "name": "にゅうし しこう",
+      "shortName": "にゅうし問題",
+      "emoji": "🧩",
+      "color": "#39B5A8",
+      "colorDark": "#1B8378",
+      "bgSoft": "#E5F8F6",
+      "pages": "p.27〜p.29, p.33〜p.34",
+      "term": "後期（9月）",
+      "isExam": true,
+      "description": "きまり・かがみ・かさねずけい・とうおん・きせつ",
+      "parentTip": "規則性・鏡映像・重ね図形・頭音一致・季節など、小学校入試の頻出思考問題を網羅しています。"
+    },
+    {
+      "id": "science_moon",
+      "name": "つきの みちかけ",
+      "shortName": "おつきさま",
+      "emoji": "🌙",
+      "color": "#5C7CFA",
+      "colorDark": "#364FC7",
+      "bgSoft": "#EDF2FF",
+      "pages": "p.35",
+      "term": "後期（9月）",
+      "isExam": false,
+      "description": "しんげつ・みかづき・じょうげん・まんげつ・かげん",
+      "parentTip": "カード学習と連動した理科的感覚・観察力を育む単元です。夜空の観察とあわせて楽しめます。"
+    }
+  ]
+}
