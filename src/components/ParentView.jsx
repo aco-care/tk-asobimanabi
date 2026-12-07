@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import curriculum from '../data/curriculum.json';
 import questions from '../data/questions.json';
 import { computeDomainStats } from '../utils/storage';
-import { sfx } from '../utils/speech';
+import { sfx, speak, getAudioDiagnostics } from '../utils/speech';
 
 /**
  * 保護者向け 傾向確認・声かけガイド画面
@@ -278,6 +278,42 @@ export default function ParentView({
             <pre className="json-preview">
 {JSON.stringify(questions[0], null, 2)}
             </pre>
+            <div className="policy-box">
+              <strong>🔊 おと・音声読み上げチェック（端末診断）</strong>
+              <p className="panel-lead" style={{ marginTop: 6, marginBottom: 10 }}>
+                一部スマホで音が出ない場合、下のボタンで「効果音」と「読み上げ音声」を別々にテストできます。
+              </p>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => sfx.correct()}
+                >
+                  🔔 効果音をテスト再生
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ background: '#4BB6F0', boxShadow: '0 4px 0 #2187C4' }}
+                  onClick={() => speak('こんにちは！りんごは あかい です。', 'こんにちわ！りんごわ あかい です。')}
+                >
+                  🗣️ 読み上げをテスト再生
+                </button>
+              </div>
+              {(() => {
+                const d = getAudioDiagnostics();
+                return (
+                  <ul style={{ fontSize: 12.5 }}>
+                    <li>ブラウザ環境：{d.isInAppWebView ? '⚠️ アプリ内ブラウザ（Chromeで開き直してください）' : d.isSamsungBrowser ? 'Samsung Internet（Chrome推奨）' : '標準ブラウザ'}</li>
+                    <li>日本語音声データ：{d.jaVoicesCount > 0 ? `✅ ${d.jaVoicesCount}件検出（${d.jaVoiceNames.join(' / ')}）` : '⚠️ 0件（端末のテキスト読み上げ設定をご確認ください）'}</li>
+                    <li>効果音エンジン（Web Audio）：{d.audioCtxState}</li>
+                    {d.lastSpeechError && <li>直近の音声エラー：{d.lastSpeechError}</li>}
+                    <li>Galaxy等で読み上げが出ない場合：端末の「設定 → 一般管理 → テキスト読み上げ → 優先エンジン」を「Googleの音声認識と音声合成」にし、LINE内ブラウザではなく Chrome で開いてください。</li>
+                  </ul>
+                );
+              })()}
+            </div>
+
             <div className="policy-box">
               <strong>プライバシー・ポリシー準拠状況</strong>
               <ul>
