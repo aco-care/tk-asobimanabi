@@ -28,6 +28,15 @@ jobs:
           cache: npm
       - run: npm ci || npm install
       - run: npm run build
+      - name: Build 2yo app (app-2yo/)
+        working-directory: app-2yo
+        run: |
+          npm ci || npm install
+          npm run build
+      - name: Publish 2yo app under /app-2yo/
+        run: |
+          mkdir -p dist/app-2yo
+          cp -r app-2yo/dist/* dist/app-2yo/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

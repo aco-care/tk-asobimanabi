@@ -1,0 +1,104 @@
+{
+  "appTitle": "TKあそびまなび 2さい",
+  "supervisedBy": "TKチルドレンズファーム",
+  "targetAge": "2才・後期（9月）",
+  "dailyGoal": {
+    "targetPlays": 3,
+    "equivalentPages": "テキスト約1〜2ページ分",
+    "estimatedMinutes": "約5〜10分"
+  },
+  "ageGoalsFromBook": [
+    "数や量を理解する",
+    "形・容積を知る",
+    "ひらがな50音を読めるようにする",
+    "語彙力を増やす",
+    "季節感を身につける",
+    "正座や正しいおはしの持ち方を身につける"
+  ],
+  "activities": [
+    {
+      "id": "shape_roll",
+      "category": "プリント学習",
+      "name": "ころがる のは どっち？",
+      "shortName": "ころころ かたち",
+      "emoji": "🍉",
+      "pages": "p.32〜p.35",
+      "status": "ready",
+      "color": "#FF9457",
+      "colorDark": "#D96626",
+      "bgSoft": "#FFF2E6",
+      "childDesc": "さわると ころころ！どっちが ころがるかな？",
+      "parentNote": "スイカ・ボール・びん・缶詰など身近なもの（p.32〜33）から、まる・しかく・さんかく・円柱・円すい（p.34〜35）まで、『丸い面があると転がる』『角や平らな面は止まる』を感覚で体験します。"
+    },
+    {
+      "id": "hiragana_ha_ma",
+      "category": "プリント学習",
+      "name": "は行・ま行 の ことば",
+      "shortName": "は・ま ことば",
+      "emoji": "🌷",
+      "pages": "p.4〜p.20",
+      "status": "coming_soon",
+      "color": "#FF758F",
+      "colorDark": "#D14362",
+      "bgSoft": "#FFEBF0",
+      "childDesc": "はな・ふうせん・みかん・もも！おとを きいて あそぼう",
+      "parentNote": "はな・はさみ・ふえ・へび・ほし・まる・みかん・もも等、声に出して何度も耳から親しみ、絵とことばをつなぎます。"
+    },
+    {
+      "id": "counting_words",
+      "category": "プリント学習",
+      "name": "いろんな かぞえかた",
+      "shortName": "かぞえかた",
+      "emoji": "🐰",
+      "pages": "p.27〜p.31",
+      "status": "coming_soon",
+      "color": "#48C78E",
+      "colorDark": "#1F9660",
+      "bgSoft": "#E6FAF1",
+      "childDesc": "うさぎ いちわ、さかな いっぴき、ブロッコリー ひとかぶ！",
+      "parentNote": "ひとかぶ・いっとう・いっちょう・いちわ・いっぴき・いってき等、日本語ならではの豊かな数え方にリズムよく触れます。"
+    },
+    {
+      "id": "trace_4_5",
+      "category": "プリント学習",
+      "name": "4 と 5 を なぞろう",
+      "shortName": "ゆびなぞり",
+      "emoji": "🌈",
+      "pages": "p.21〜p.26",
+      "status": "coming_soon",
+      "color": "#58B4F5",
+      "colorDark": "#2482C7",
+      "bgSoft": "#E8F6FF",
+      "childDesc": "おっきな 4 と 5 を ゆびで くるん♪ となぞろう",
+      "parentNote": "複雑な筆記はまだ求めず、太い道を指で楽しくなぞる感覚あそびとして数字の4・5に親しみます。"
+    },
+    {
+      "id": "vehicle_cards",
+      "category": "カード学習",
+      "name": "のりもの カード",
+      "shortName": "のりもの",
+      "emoji": "🚒",
+      "pages": "9月カード学習",
+      "status": "coming_soon",
+      "color": "#FFB830",
+      "colorDark": "#C98508",
+      "bgSoft": "#FFF8E1",
+      "childDesc": "ぶっぶー！ぴーぽー！すきな のりもの さわってみよう",
+      "parentNote": "パトカー・しょうぼうしゃ・しんかんせんなど、2歳児が大好きな乗り物の名前と音で語彙を広げます。"
+    },
+    {
+      "id": "chopsticks_life",
+      "category": "体験学習",
+      "name": "おはし の つかいかた",
+      "shortName": "おはし体験",
+      "emoji": "🥢",
+      "pages": "9月体験学習",
+      "status": "coming_soon",
+      "color": "#9B7BF7",
+      "colorDark": "#6E4ED1",
+      "bgSoft": "#F3EEFF",
+      "childDesc": "おうちで いっしょに おはしに チャレンジ！",
+      "parentNote": "毎日のごはんの時間に、楽しく少しずつおはしの持ち方に慣れるための親子チャレンジです。"
+    }
+  ]
+}

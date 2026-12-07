@@ -1,0 +1,20 @@
+{
+  "name": "TKあそびまなび 2さい（後期・9月）",
+  "short_name": "あそび2さい",
+  "description": "TKチルドレンズファーム 2歳児向け さわって楽しむ感覚・体験あそびアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF9F0",
+  "theme_color": "#FFB56B",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23FFE4C4'/%3E%3Ccircle cx='96' cy='104' r='56' fill='%23FFFDF7' stroke='%23E85D4A' stroke-width='8'/%3E%3Ccircle cx='78' cy='98' r='6.5' fill='%2333292A'/%3E%3Ccircle cx='114' cy='98' r='6.5' fill='%2333292A'/%3E%3Cpath d='M85 114 Q96 126 107 114' fill='none' stroke='%23E85D4A' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M96 48 L80 26 L98 35 L114 22 L106 48 Z' fill='%23FF6B6B'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

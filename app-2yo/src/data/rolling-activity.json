@@ -1,0 +1,415 @@
+{
+  "activityId": "shape_roll",
+  "title": "ころがる のは どっち？",
+  "subtitle": "かたちあそび（テキスト p.32〜p.35）",
+  "modes": [
+    {
+      "id": "everyday",
+      "label": "🍉 みぢかな もの",
+      "shortLabel": "みぢかな もの",
+      "pages": "p.32〜33",
+      "emoji": "🍉",
+      "desc": "スイカや ボール！ころころ するのは どっちかな？"
+    },
+    {
+      "id": "shapes",
+      "label": "🔵 いろんな かたち",
+      "shortLabel": "かたち",
+      "pages": "p.34〜35",
+      "emoji": "🔵",
+      "desc": "まる・しかく・つつ！ころがる かたちを みつけよう！"
+    },
+    {
+      "id": "playground",
+      "label": "🌈 じゆうに ころころ",
+      "shortLabel": "じゆうあそび",
+      "pages": "おさらい広場",
+      "emoji": "🌈",
+      "desc": "すきな ものを ぽんぽん さわって ころがして あそぼう！"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "roll-watermelon",
+      "mode": "everyday",
+      "pageRef": "p.32・p.33",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "きった スイカと、まるい スイカ！ころころ ころがる のは どっちかな？さわって みよう！",
+      "parentHint": "「まるい スイカは ころころ するね！きった スイカは たいらだから ぺたっ って とまるね」と実物や絵本でも比べてみましょう。",
+      "choices": [
+        {
+          "id": "watermelon_cut",
+          "illustration": "watermelon_cut",
+          "label": "きった スイカ",
+          "speechLabel": "きった スイカ",
+          "rolls": false,
+          "reactionDisplay": "ぺたっ！きった スイカは ころがらないね〜！もう ひとつも さわって みよう！",
+          "reactionSpeech": "ぺたっ！きった スイカわ、たいらだから ころがらないねー！もう ひとつも さわって みよう！"
+        },
+        {
+          "id": "watermelon_whole",
+          "illustration": "watermelon_whole",
+          "label": "まるい スイカ",
+          "speechLabel": "まるい スイカ",
+          "rolls": true,
+          "rollStyle": "sphere",
+          "reactionDisplay": "わぁーい！ころころ〜！まるい スイカ、ころがったね！すごいねー！",
+          "reactionSpeech": "わぁーい！ころころー！まるい スイカ、ころがったね！すごいねー！",
+          "repeatSpeech": "もういっかい ころころ〜！まるい スイカ、たのしいね！"
+        }
+      ]
+    },
+    {
+      "id": "roll-baseball",
+      "mode": "everyday",
+      "pageRef": "p.32・p.33",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "やきゅうボールと、グローブ！ころころ ころがる のは どっちかな？",
+      "parentHint": "おうちにあるボールやぬいぐるみで「ボールは ころころ、グローブは ぽてっ」と声に出して遊ぶと形の感覚がぐんと育ちます。",
+      "choices": [
+        {
+          "id": "baseball",
+          "illustration": "baseball",
+          "label": "やきゅう ボール",
+          "speechLabel": "やきゅう ボール",
+          "rolls": true,
+          "rollStyle": "sphere",
+          "reactionDisplay": "ころころころ〜！ボールが げんきに ころがったよ！やったねー！",
+          "reactionSpeech": "ころころころー！やきゅう ボールが げんきに ころがったよ！やったねー！",
+          "repeatSpeech": "ぴょん！ころころ〜！ボール じょうずだねー！"
+        },
+        {
+          "id": "glove",
+          "illustration": "glove",
+          "label": "グローブ",
+          "speechLabel": "グローブ",
+          "rolls": false,
+          "reactionDisplay": "ぽてっ！グローブは ボールを つかむんだね〜！もう ひとつ さわって みよう！",
+          "reactionSpeech": "ぽてっ！グローブわ ころがらないねー！ボールお つかむんだね！もう ひとつ さわって みよう！"
+        }
+      ]
+    },
+    {
+      "id": "roll-soccer",
+      "mode": "everyday",
+      "pageRef": "p.32・p.33",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "サッカーボールと、くつ！ころころ ころがる のは どっちかな？",
+      "parentHint": "「くつは ぺたっと たつから あるけるんだね！ボールは まるいから ころころ いくね」と日常の道具と結びつけてみましょう。",
+      "choices": [
+        {
+          "id": "soccer_ball",
+          "illustration": "soccer_ball",
+          "label": "サッカー ボール",
+          "speechLabel": "サッカー ボール",
+          "rolls": true,
+          "rollStyle": "sphere",
+          "reactionDisplay": "ころころ〜！サッカーボールが ころがったよ！すごーい！",
+          "reactionSpeech": "ころころー！サッカーボールが ころがったよ！すごーい！",
+          "repeatSpeech": "シュート！ころころころ〜！たのしいね！"
+        },
+        {
+          "id": "sneaker",
+          "illustration": "sneaker",
+          "label": "くつ",
+          "speechLabel": "くつ",
+          "rolls": false,
+          "reactionDisplay": "とんとん！くつは ぺたっと とまるね〜！もう ひとつも さわって みよう！",
+          "reactionSpeech": "とんとん！くつわ ぺたっと とまるねー！もう ひとつも さわって みよう！"
+        }
+      ]
+    },
+    {
+      "id": "roll-bottle",
+      "mode": "everyday",
+      "pageRef": "p.32・p.33",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "びんと、ぎゅうにゅうパック！ころころ ころがる のは どっちかな？",
+      "parentHint": "細長いびんやペットボトルは横に倒すと転がるけれど、四角い牛乳パックは角があって止まる発見を楽しんでみましょう。",
+      "choices": [
+        {
+          "id": "bottle",
+          "illustration": "bottle",
+          "label": "びん",
+          "speechLabel": "びん",
+          "rolls": true,
+          "rollStyle": "cylinder",
+          "reactionDisplay": "ころころ〜！まるい びんが ごろごろ ころがったよ！みつけたね！",
+          "reactionSpeech": "ころころー！まるい びんが ごろごろ ころがったよ！よく みつけたね！",
+          "repeatSpeech": "ごろごろ〜！びんが ころがって おもしろいね！"
+        },
+        {
+          "id": "milk_carton",
+          "illustration": "milk_carton",
+          "label": "ぎゅうにゅう",
+          "speechLabel": "ぎゅうにゅう パック",
+          "rolls": false,
+          "reactionDisplay": "ごとん！ぎゅうにゅうパックは しかくいから ころがらないね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ごとん！ぎゅうにゅうパックわ しかくいから ころがらないねー！もう ひとつ さわってみよう！"
+        }
+      ]
+    },
+    {
+      "id": "roll-can",
+      "mode": "everyday",
+      "pageRef": "p.32",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "まないたと、かんづめ！ころころ ころがる のは どっちかな？",
+      "parentHint": "お台所にある缶詰やラップの芯など「筒（円柱）」の仲間に触れて転がしてみると、図形への興味が自然に育ちます。",
+      "choices": [
+        {
+          "id": "cutting_board",
+          "illustration": "cutting_board",
+          "label": "まないた",
+          "speechLabel": "まないた",
+          "rolls": false,
+          "reactionDisplay": "ぺたーん！まないたは たいらだね〜！もう ひとつも さわって みよう！",
+          "reactionSpeech": "ぺたーん！まないたわ たいらだから ころがらないねー！もう ひとつも さわって みよう！"
+        },
+        {
+          "id": "tomato_can",
+          "illustration": "tomato_can",
+          "label": "かんづめ",
+          "speechLabel": "かんづめ",
+          "rolls": true,
+          "rollStyle": "cylinder",
+          "reactionDisplay": "ごろごろ〜！かんづめが ころがったね！わぁー じょうずだねー！",
+          "reactionSpeech": "ごろごろー！かんづめが ころがったね！わぁー じょうずだねー！",
+          "repeatSpeech": "もういっかい ごろごろ〜！かんづめ ころがったよ！"
+        }
+      ]
+    },
+    {
+      "id": "roll-pencil",
+      "mode": "everyday",
+      "pageRef": "p.32・p.33",
+      "promptDisplay": "ころころ ころがる のは どっちかな？",
+      "promptSpeech": "さんかくじょうぎと、えんぴつ！ころころ ころがる のは どっちかな？",
+      "parentHint": "クレヨンや丸い鉛筆が机の上でコロコロ転がる体験は2歳児にとって身近な発見です。「まるいから ころがるんだね」と声をかけてみましょう。",
+      "choices": [
+        {
+          "id": "triangle_ruler",
+          "illustration": "triangle_ruler",
+          "label": "じょうぎ",
+          "speechLabel": "さんかく じょうぎ",
+          "rolls": false,
+          "reactionDisplay": "ぺたっ！さんかくじょうぎは とんがって たいらだね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ぺたっ！さんかく じょうぎわ たいらだから ころがらないねー！もう ひとつ さわってみよう！"
+        },
+        {
+          "id": "pencil",
+          "illustration": "pencil",
+          "label": "えんぴつ",
+          "speechLabel": "えんぴつ",
+          "rolls": true,
+          "rollStyle": "cylinder",
+          "reactionDisplay": "ころころ〜！まるい えんぴつが ころがったよ！やったねー！",
+          "reactionSpeech": "ころころー！まるい えんぴつが ころがったよ！やったねー！",
+          "repeatSpeech": "ころころころ〜！えんぴつ おもしろいね！"
+        }
+      ]
+    },
+    {
+      "id": "roll-circle-square",
+      "mode": "shapes",
+      "pageRef": "p.34・p.35",
+      "promptDisplay": "ころころ ころがる かたちは どっちかな？",
+      "promptSpeech": "しかくと、まる！ころころ ころがる かたちわ どっちかな？",
+      "parentHint": "「まるは つるつる まるいから ころがるよ」「しかくは かどが 4つ あるね」と指でなぞりながらお話ししてみましょう。",
+      "choices": [
+        {
+          "id": "square",
+          "illustration": "square",
+          "label": "しかく",
+          "speechLabel": "しかく",
+          "rolls": false,
+          "reactionDisplay": "ごとん！しかくは かどが あって ころがらないね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ごとん！しかくわ かどが あって ころがらないねー！もう ひとつ さわってみよう！"
+        },
+        {
+          "id": "circle",
+          "illustration": "circle",
+          "label": "まる",
+          "speechLabel": "まる",
+          "rolls": true,
+          "rollStyle": "circle",
+          "reactionDisplay": "くるくる ころころ〜！まるが ころがったよ！すごーい！",
+          "reactionSpeech": "くるくる ころころー！まるが ころがったよ！すごーい！",
+          "repeatSpeech": "くるくる〜！まるは どんどん ころがるね！"
+        }
+      ]
+    },
+    {
+      "id": "roll-circle-triangle",
+      "mode": "shapes",
+      "pageRef": "p.34・p.35",
+      "promptDisplay": "ころころ ころがる かたちは どっちかな？",
+      "promptSpeech": "さんかくと、まる！ころころ ころがる かたちわ どっちかな？",
+      "parentHint": "三角形の「とんがり（かど）」と円の「まるみ」の違いに気づく大切なステップです。",
+      "choices": [
+        {
+          "id": "triangle",
+          "illustration": "triangle",
+          "label": "さんかく",
+          "speechLabel": "さんかく",
+          "rolls": false,
+          "reactionDisplay": "ぺたっ！さんかくは とんがり が あって とまるね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ぺたっ！さんかくわ とんがりが あって とまるねー！もう ひとつ さわってみよう！"
+        },
+        {
+          "id": "circle_2",
+          "illustration": "circle",
+          "label": "まる",
+          "speechLabel": "まる",
+          "rolls": true,
+          "rollStyle": "circle",
+          "reactionDisplay": "わぁーい！まるが ころころ ころがったね！よく わかったねー！",
+          "reactionSpeech": "わぁーい！まるが ころころ ころがったね！よく わかったねー！",
+          "repeatSpeech": "ころころ〜！まる だーいすきだね！"
+        }
+      ]
+    },
+    {
+      "id": "roll-cylinder-cube",
+      "mode": "shapes",
+      "pageRef": "p.34・p.35",
+      "promptDisplay": "ころころ ころがる つみきは どっちかな？",
+      "promptSpeech": "しかくい はこと、まるい つつ！ころころ ころがる のわ どっちかな？",
+      "parentHint": "積み木の立方体と円柱を実際に机の上で転がしてあげると、2歳でも立体図形の感覚が楽しく定着します。",
+      "choices": [
+        {
+          "id": "cube",
+          "illustration": "cube",
+          "label": "しかくの はこ",
+          "speechLabel": "しかくい はこ",
+          "rolls": false,
+          "reactionDisplay": "ごとん！しかくい はこは しっかり たつね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ごとん！しかくい はこわ しっかり たって ころがらないねー！もう ひとつ さわってみよう！"
+        },
+        {
+          "id": "cylinder",
+          "illustration": "cylinder",
+          "label": "まるい つつ",
+          "speechLabel": "まるい つつ",
+          "rolls": true,
+          "rollStyle": "cylinder",
+          "reactionDisplay": "ごろごろ〜！まるい つつ（えんちゅう）が ころがったよ！すごーい！",
+          "reactionSpeech": "ごろごろー！まるい つつが ころがったよ！すごーい！",
+          "repeatSpeech": "ごろごろ〜！まるい つつ、ころころ たのしいね！"
+        }
+      ]
+    },
+    {
+      "id": "roll-cone-prism",
+      "mode": "shapes",
+      "pageRef": "p.34・p.35",
+      "promptDisplay": "ころころ ころがる つみきは どっちかな？",
+      "promptSpeech": "とんがり ぼうしと、さんかくの はこ！ころころ ころがる のわ どっちかな？",
+      "parentHint": "円すい（とんがり帽子）は底が丸いのでくるくる転がります。お誕生日帽子や紙コップでも一緒に試してみてくださいね。",
+      "choices": [
+        {
+          "id": "cone",
+          "illustration": "cone",
+          "label": "とんがり",
+          "speechLabel": "とんがり ぼうし",
+          "rolls": true,
+          "rollStyle": "cone",
+          "reactionDisplay": "くるくる ころころ〜！とんがり（えんすい）が ころがったよ！やったねー！",
+          "reactionSpeech": "くるくる ころころー！とんがり ぼうしが ころがったよ！やったねー！",
+          "repeatSpeech": "くるくる〜！とんがり ぼうし、おもしろいね！"
+        },
+        {
+          "id": "triangular_prism",
+          "illustration": "triangular_prism",
+          "label": "さんかく はこ",
+          "speechLabel": "さんかくの はこ",
+          "rolls": false,
+          "reactionDisplay": "ごとん！さんかくの はこは たいらな めんが あって とまるね〜！もう ひとつ さわってみよう！",
+          "reactionSpeech": "ごとん！さんかくの はこわ ころがらないねー！もう ひとつ さわってみよう！"
+        }
+      ]
+    }
+  ],
+  "playgroundItems": [
+    {
+      "id": "watermelon_whole",
+      "illustration": "watermelon_whole",
+      "label": "スイカ",
+      "speech": "まるい スイカ！ころころころ〜！",
+      "rollStyle": "sphere",
+      "rolls": true
+    },
+    {
+      "id": "baseball",
+      "illustration": "baseball",
+      "label": "ボール",
+      "speech": "やきゅう ボール！ころころ〜！",
+      "rollStyle": "sphere",
+      "rolls": true
+    },
+    {
+      "id": "soccer_ball",
+      "illustration": "soccer_ball",
+      "label": "サッカー",
+      "speech": "サッカー ボール！ころころ〜！",
+      "rollStyle": "sphere",
+      "rolls": true
+    },
+    {
+      "id": "bottle",
+      "illustration": "bottle",
+      "label": "びん",
+      "speech": "まるい びん！ごろごろ〜！",
+      "rollStyle": "cylinder",
+      "rolls": true
+    },
+    {
+      "id": "tomato_can",
+      "illustration": "tomato_can",
+      "label": "かんづめ",
+      "speech": "トマトの かんづめ！ごろごろ〜！",
+      "rollStyle": "cylinder",
+      "rolls": true
+    },
+    {
+      "id": "pencil",
+      "illustration": "pencil",
+      "label": "えんぴつ",
+      "speech": "まるい えんぴつ！ころころ〜！",
+      "rollStyle": "cylinder",
+      "rolls": true
+    },
+    {
+      "id": "circle",
+      "illustration": "circle",
+      "label": "まる",
+      "speech": "まる！くるくる ころころ〜！",
+      "rollStyle": "circle",
+      "rolls": true
+    },
+    {
+      "id": "cylinder",
+      "illustration": "cylinder",
+      "label": "つつ",
+      "speech": "まるい つつ！ごろごろ〜！",
+      "rollStyle": "cylinder",
+      "rolls": true
+    },
+    {
+      "id": "cone",
+      "illustration": "cone",
+      "label": "とんがり",
+      "speech": "とんがり ぼうし！くるくる〜！",
+      "rollStyle": "cone",
+      "rolls": true
+    },
+    {
+      "id": "milk_carton",
+      "illustration": "milk_carton",
+      "label": "ぎゅうにゅう",
+      "speech": "ぎゅうにゅう パック！ごとん！ころがらないね〜！",
+      "rollStyle": "none",
+      "rolls": false
+    }
+  ]
+}
