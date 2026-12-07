@@ -2,11 +2,150 @@ import React, { useEffect, useRef, useState } from 'react';
 import { sfx } from '../utils/speech';
 
 /**
- * 書く練習プロトタイプ
- * 1) TraceWritingBoard: カタカナ濁音・半濁音（p.3〜9）・助詞「は・へ・を」（p.13）
- *    「なぞってみよう」⇔「じぶんで かいてみよう！」の2ステップ＋書き順アニメガイド！
- * 2) DotGridBoard: 小学校入試 点図形（p.31）のマグネットスナップ描画！
+ * 書く練習コンポーネント（ズレゼロの点線お手本＋動く赤い点＋鏡文字チェック付き厳密採点）
+ * 1) TraceWritingBoard: カタカナ濁音・半濁音（p.3〜9）・助詞「は」（p.13）
+ * 2) DotGridBoard: 小学校入試 点図形（p.31）
  */
+
+const CANVAS_SIZE = 280;
+
+function toCanvasPts(normStroke) {
+  return normStroke.map(([x, y]) => [(x / 100) * CANVAS_SIZE, (y / 100) * CANVAS_SIZE]);
+}
+
+function polylineLength(pts) {
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) {
+    len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  }
+  return len;
+}
+
+function resamplePolyline(pts, count = 18) {
+  if (!pts || pts.length === 0) return [];
+  if (pts.length === 1) return Array.from({ length: count }, () => [...pts[0]]);
+  const total = polylineLength(pts);
+  if (total < 1e-3) return Array.from({ length: count }, () => [...pts[0]]);
+
+  const out = [pts[0]];
+  const step = total / (count - 1);
+  let acc = 0;
+  let idx = 1;
+  let prev = pts[0];
+
+  while (out.length < count && idx < pts.length) {
+    const cur = pts[idx];
+    const seg = Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
+    if (acc + seg >= step) {
+      const remain = step - acc;
+      const t = seg > 0 ? remain / seg : 0;
+      const nx = prev[0] + (cur[0] - prev[0]) * t;
+      const ny = prev[1] + (cur[1] - prev[1]) * t;
+      out.push([nx, ny]);
+      prev = [nx, ny];
+      acc = 0;
+    } else {
+      acc += seg;
+      prev = cur;
+      idx++;
+    }
+  }
+  while (out.length < count) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/** 2本のストローク間の双方向平均距離（順方向重視） */
+function strokeError(userPts, modelPts) {
+  const u = resamplePolyline(userPts, 16);
+  const m = resamplePolyline(modelPts, 16);
+  // 順番対応の平均距離（向きも含めてチェック！）
+  let orderedDist = 0;
+  for (let i = 0; i < u.length; i++) {
+    orderedDist += Math.hypot(u[i][0] - m[i][0], u[i][1] - m[i][1]);
+  }
+  orderedDist /= u.length;
+
+  // 双方向最近傍距離（形の重なりチェック）
+  let uToM = 0;
+  for (const [ux, uy] of u) {
+    let best = Infinity;
+    for (const [mx, my] of m) {
+      const d = Math.hypot(ux - mx, uy - my);
+      if (d < best) best = d;
+    }
+    uToM += best;
+  }
+  uToM /= u.length;
+
+  let mToU = 0;
+  for (const [mx, my] of m) {
+    let best = Infinity;
+    for (const [ux, uy] of u) {
+      const d = Math.hypot(ux - mx, uy - my);
+      if (d < best) best = d;
+    }
+    mToU += best;
+  }
+  mToU /= m.length;
+
+  // 重心位置のズレも加味（鏡文字・左右ズレを確実に検出）
+  const avgU = u.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / u.length);
+  const avgM = m.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map((v) => v / m.length);
+  const centroidDist = Math.hypot(avgU[0] - avgM[0], avgU[1] - avgM[1]);
+
+  return {
+    combined: uToM * 0.4 + mToU * 0.4 + centroidDist * 0.2,
+    orderedDist,
+    uToM,
+    mToU,
+  };
+}
+
+/** モデル画群とユーザー画群の最適1対1マッチング誤差を計算 */
+function totalTemplateError(userStrokes, modelStrokes) {
+  const used = new Set();
+  let sumErr = 0;
+  let maxStrokeErr = 0;
+
+  for (const m of modelStrokes) {
+    let bestErr = Infinity;
+    let bestIdx = -1;
+    for (let i = 0; i < userStrokes.length; i++) {
+      if (used.has(i)) continue;
+      const res = strokeError(userStrokes[i], m);
+      // 向きが大きく逆すぎる場合（例：横線を逆向きに引く等）に軽いペナルティ
+      const score = res.combined + Math.max(0, res.orderedDist - 42) * 0.25;
+      if (score < bestErr) {
+        bestErr = score;
+        bestIdx = i;
+      }
+    }
+    if (bestIdx >= 0) {
+      used.add(bestIdx);
+      sumErr += bestErr;
+      maxStrokeErr = Math.max(maxStrokeErr, bestErr);
+    } else {
+      sumErr += 120;
+      maxStrokeErr = 120;
+    }
+  }
+
+  // 余分な落書き・はみ出しペナルティ（全ユーザー点がモデルのどれかに近いか）
+  const allModelPts = modelStrokes.flatMap((m) => resamplePolyline(m, 14));
+  const allUserPts = userStrokes.flatMap((u) => resamplePolyline(u, 14));
+  let onTrack = 0;
+  for (const [ux, uy] of allUserPts) {
+    const near = allModelPts.some(([mx, my]) => Math.hypot(ux - mx, uy - my) <= 28);
+    if (near) onTrack++;
+  }
+  const precision = allUserPts.length ? onTrack / allUserPts.length : 0;
+
+  return {
+    avgErr: sumErr / Math.max(1, modelStrokes.length),
+    maxStrokeErr,
+    precision,
+  };
+}
 
 export function TraceWritingBoard({ question, onComplete }) {
   const canvasRef = useRef(null);
@@ -19,7 +158,6 @@ export function TraceWritingBoard({ question, onComplete }) {
 
   const strokes = question.strokes || [];
 
-  // 問題が変わったらリセット
   useEffect(() => {
     setPracticeStep('trace');
     setStrokePoints([]);
@@ -27,31 +165,31 @@ export function TraceWritingBoard({ question, onComplete }) {
     setDone(false);
   }, [question.id]);
 
-  // 書き順お手本ドットアニメーション
+  // 動く赤い点（お手本ストロークに100%一致して滑らかに移動）
   useEffect(() => {
     let raf;
     const start = performance.now();
+    const secPerStroke = 1.65;
     const tick = (now) => {
-      const elapsed = ((now - start) / 1000) % (Math.max(1, strokes.length) * 1.4);
-      setAnimPhase(elapsed / 1.4);
+      const elapsed = ((now - start) / 1000) % (Math.max(1, strokes.length) * secPerStroke);
+      setAnimPhase(elapsed / secPerStroke);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [strokes.length]);
 
-  // Canvas 描画
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const size = 280;
+    const size = CANVAS_SIZE;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
     canvas.height = size * dpr;
     ctx.scale(dpr, dpr);
 
-    // やさしい原稿用紙マス
+    // やさしいマス目背景
     ctx.fillStyle = '#FFFDF7';
     ctx.fillRect(0, 0, size, size);
 
@@ -66,75 +204,77 @@ export function TraceWritingBoard({ question, onComplete }) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // うすいお手本文字（なぞりステップはくっきり、じぶんステップはうっすら）
-    ctx.save();
-    ctx.font = '800 186px "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = practiceStep === 'trace' ? 'rgba(75, 182, 240, 0.22)' : 'rgba(203, 213, 225, 0.24)';
-    ctx.fillText(question.targetChar || '', size / 2, size / 2 + 6);
-    ctx.restore();
+    // フォント描画は使わず、お手本ストロークそのものを「点（ドット列）」で描画→ズレ0px！
+    const canvasStrokes = strokes.map(toCanvasPts);
 
-    // 書き順ガイド線＆番号（なぞりステップ時）
-    if (practiceStep === 'trace') {
-      strokes.forEach((pts, idx) => {
-        if (pts.length < 2) return;
-        ctx.save();
-        ctx.strokeStyle = 'rgba(75, 182, 240, 0.55)';
-        ctx.lineWidth = 6;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.setLineDash([8, 8]);
+    canvasStrokes.forEach((pts, idx) => {
+      const len = polylineLength(pts);
+      const dotCount = Math.max(3, Math.round(len / 13));
+      const dots = resamplePolyline(pts, dotCount);
+
+      // 薄い見本ドット
+      ctx.save();
+      ctx.fillStyle =
+        practiceStep === 'trace'
+          ? 'rgba(56, 163, 223, 0.42)'
+          : 'rgba(148, 163, 184, 0.22)';
+      const dotR = practiceStep === 'trace' ? 5.2 : 3.2;
+      dots.forEach(([dx, dy]) => {
         ctx.beginPath();
-        pts.forEach(([x, y], pi) => {
-          const px = (x / 100) * size;
-          const py = (y / 100) * size;
-          if (pi === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
-        ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.arc(dx, dy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
 
-        // 書き順番号バッジ ① ② ③
+      // 書き順番号バッジ ① ② ③（なぞりステップ時）
+      if (practiceStep === 'trace' && pts.length > 0) {
         const [sx, sy] = pts[0];
+        ctx.save();
         ctx.fillStyle = '#FF8A3D';
         ctx.beginPath();
-        ctx.arc((sx / 100) * size, (sy / 100) * size, 11, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 11.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 13px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(idx + 1), (sx / 100) * size, (sy / 100) * size + 0.5);
-        ctx.restore();
-      });
-
-      // アニメーションするお手本えんぴつガイド
-      const sIdx = Math.floor(animPhase) % Math.max(1, strokes.length);
-      const localT = animPhase - Math.floor(animPhase);
-      const curStroke = strokes[sIdx];
-      if (curStroke && curStroke.length >= 2) {
-        const segFloat = localT * (curStroke.length - 1);
-        const segI = Math.min(curStroke.length - 2, Math.floor(segFloat));
-        const frac = segFloat - segI;
-        const gx = curStroke[segI][0] + (curStroke[segI + 1][0] - curStroke[segI][0]) * frac;
-        const gy = curStroke[segI][1] + (curStroke[segI + 1][1] - curStroke[segI][1]) * frac;
-        ctx.save();
-        ctx.fillStyle = '#FF5A4E';
-        ctx.beginPath();
-        ctx.arc((gx / 100) * size, (gy / 100) * size, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
+        ctx.fillText(String(idx + 1), sx, sy + 0.5);
         ctx.restore();
       }
+    });
+
+    // 動く赤いガイド点（なぞりステップ時・正確に同じドット軌道上を移動！）
+    if (practiceStep === 'trace' && canvasStrokes.length > 0) {
+      const sIdx = Math.floor(animPhase) % canvasStrokes.length;
+      const localT = animPhase - Math.floor(animPhase);
+      const dense = resamplePolyline(canvasStrokes[sIdx], 40);
+      const posIdx = Math.min(dense.length - 1, Math.floor(localT * dense.length));
+      const [gx, gy] = dense[posIdx];
+
+      ctx.save();
+      // 外側のやわらかい赤リング
+      ctx.fillStyle = 'rgba(255, 90, 78, 0.25)';
+      ctx.beginPath();
+      ctx.arc(gx, gy, 14, 0, Math.PI * 2);
+      ctx.fill();
+      // 中心のくっきり赤い点
+      ctx.fillStyle = '#FF3B30';
+      ctx.beginPath();
+      ctx.arc(gx, gy, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
     }
 
     // 子どもが描いたクレヨン風の太い線
     ctx.save();
-    ctx.strokeStyle = '#2D3142';
-    ctx.lineWidth = 14;
+    ctx.strokeStyle = '#253047';
+    ctx.lineWidth = 13;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (const path of strokePoints) {
@@ -147,12 +287,12 @@ export function TraceWritingBoard({ question, onComplete }) {
       ctx.stroke();
     }
     ctx.restore();
-  }, [strokePoints, practiceStep, animPhase, question, strokes]);
+  }, [strokePoints, practiceStep, animPhase, strokes]);
 
   const getLocalPos = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
-    const scaleX = 280 / rect.width;
-    const scaleY = 280 / rect.height;
+    const scaleX = CANVAS_SIZE / rect.width;
+    const scaleY = CANVAS_SIZE / rect.height;
     return [(e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY];
   };
 
@@ -188,38 +328,51 @@ export function TraceWritingBoard({ question, onComplete }) {
   };
 
   const evaluateDrawing = () => {
-    const allPts = strokePoints.flat();
-    if (allPts.length < 12) {
+    // 意味のある長さの画だけを抽出（誤タップの1ドットを除外）
+    const validUser = strokePoints.filter((s) => s.length >= 2 && polylineLength(s) >= 8);
+    const modelStrokes = strokes.map(toCanvasPts);
+
+    if (validUser.length < modelStrokes.length) {
       sfx.tryAgain();
-      setFeedback('もじを ゆっくり なぞって かいてみよう！');
+      setFeedback(
+        `まだ せんが たりないよ！ぜんぶで ${modelStrokes.length}かく かいてみよう！`
+      );
       return;
     }
 
-    // お手本ストローク上のサンプル点との距離をチェック（5歳児にやさしい判定）
-    const samples = [];
-    for (const s of strokes) {
-      for (let i = 0; i < s.length - 1; i++) {
-        for (let k = 0; k <= 4; k++) {
-          const t = k / 4;
-          samples.push([
-            ((s[i][0] + (s[i + 1][0] - s[i][0]) * t) / 100) * 280,
-            ((s[i][1] + (s[i + 1][1] - s[i][1]) * t) / 100) * 280,
-          ]);
-        }
-      }
+    if (validUser.length > modelStrokes.length + 2) {
+      sfx.tryAgain();
+      setFeedback('せんが すこし おおいみたい！けしゴムで けして きれいに かいてみよう！');
+      return;
     }
 
-    let covered = 0;
-    for (const [sx, sy] of samples) {
-      const hit = allPts.some(([px, py]) => Math.hypot(px - sx, py - sy) < 40);
-      if (hit) covered++;
-    }
-    const ratio = samples.length ? covered / samples.length : 1;
+    // 通常のモデルと左右反転（鏡文字）モデルの両方で評価！
+    const realScore = totalTemplateError(validUser, modelStrokes);
+    const mirroredModel = modelStrokes.map((s) => s.map(([x, y]) => [CANVAS_SIZE - x, y]));
+    const mirrorScore = totalTemplateError(validUser, mirroredModel);
 
-    if (ratio >= 0.52) {
+    // 鏡文字チェック（左右反転モデルの方が圧倒的に近い場合は即NG＋わかりやすく指摘！）
+    if (mirrorScore.avgErr + 8 < realScore.avgErr) {
+      sfx.tryAgain();
+      setFeedback(
+        'あっ！ひだりと みぎが はんたい（かがみもじ）に なっているよ！あかい てんの ばしょを みて かいてみよう！'
+      );
+      return;
+    }
+
+    const maxAvgErr = practiceStep === 'trace' ? 24 : 30;
+    const maxSingleErr = practiceStep === 'trace' ? 35 : 44;
+    const minPrecision = practiceStep === 'trace' ? 0.76 : 0.66;
+
+    const passed =
+      realScore.avgErr <= maxAvgErr &&
+      realScore.maxStrokeErr <= maxSingleErr &&
+      realScore.precision >= minPrecision;
+
+    if (passed) {
       if (practiceStep === 'trace') {
         sfx.stamp();
-        setFeedback('とっても じょうず！つぎは「じぶんで かいてみよう！」に チャレンジ！');
+        setFeedback('とっても じょうず！つぎは「② じぶんで かいてみよう！」に チャレンジ！');
         setPracticeStep('free');
         setStrokePoints([]);
       } else {
@@ -228,7 +381,11 @@ export function TraceWritingBoard({ question, onComplete }) {
       }
     } else {
       sfx.tryAgain();
-      setFeedback('おしい！もうすこし せんを ぜんぶ つなげて かいてみよう！');
+      setFeedback(
+        practiceStep === 'trace'
+          ? 'おしい！あおい てんと あかい てんの うえを ゆっくり なぞってみよう！'
+          : 'おしい！かたちや ばしょを もういちど たしかめて かいてみよう！'
+      );
     }
   };
 
@@ -238,16 +395,16 @@ export function TraceWritingBoard({ question, onComplete }) {
         <button
           type="button"
           className={`pill-btn ${practiceStep === 'trace' ? 'active' : ''}`}
-          onClick={() => { sfx.tap(); setPracticeStep('trace'); setStrokePoints([]); }}
+          onClick={() => { sfx.tap(); setPracticeStep('trace'); setStrokePoints([]); setFeedback(''); }}
         >
-          ① なぞって れんしゅう
+          ① てんを なぞろう
         </button>
         <button
           type="button"
           className={`pill-btn ${practiceStep === 'free' ? 'active' : ''}`}
-          onClick={() => { sfx.tap(); setPracticeStep('free'); setStrokePoints([]); }}
+          onClick={() => { sfx.tap(); setPracticeStep('free'); setStrokePoints([]); setFeedback(''); }}
         >
-          ② じぶんで かいてみよう！
+          ② じぶんで かこう！
         </button>
       </div>
 
@@ -271,7 +428,7 @@ export function TraceWritingBoard({ question, onComplete }) {
           🧽 けしゴム
         </button>
         <button type="button" className="btn-primary" onClick={evaluateDrawing} disabled={done}>
-          {practiceStep === 'trace' ? '✨ なぞれたよ！つぎへ' : '💮 かけたよ！こたえあわせ'}
+          {practiceStep === 'trace' ? '✨ なぞれたよ！採点する' : '💮 かけたよ！こたえあわせ'}
         </button>
       </div>
     </div>
@@ -308,7 +465,7 @@ export function DotGridBoard({ question, onComplete }) {
     }
     const id = normEdge(activeDot, key);
     setEdges((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
-    setActiveDot(key); // 続けて描きやすく！
+    setActiveDot(key);
   };
 
   const checkAnswer = () => {

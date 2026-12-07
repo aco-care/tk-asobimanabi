@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import curriculum from './data/curriculum.json';
 import questions from './data/questions.json';
 import Mascot from './components/Mascot';
+import PhraseText from './components/PhraseText';
 import QuestionStage from './components/QuestionStage';
 import ParentView from './components/ParentView';
 import {
@@ -32,17 +33,58 @@ const PIYOTAMA_GREETINGS = [
 ];
 
 /**
- * 「きょうのまなび」（テキスト約2ページ分＝5問）をバランスよく構成する
+ * 単元ごとのサブ切替タブ定義（おかわりを待たずに点図形・鏡映像・3D積み木等へ1タップ！）
  */
+const DOMAIN_SUBTABS = {
+  shape3d: [
+    { id: 'all', label: '🌟 ぜんぶ（交互）', filter: () => true },
+    { id: 'net3d', label: '📦 てんかいず（5もん）', filter: (q) => q.type === 'net3d' },
+    { id: 'blocks3d', label: '🧱 つみき うえから（4もん）', filter: (q) => q.type === 'blocks3d' },
+  ],
+  writing: [
+    { id: 'trace', label: '✏️ もじなぞり（ガ・は・パ）', filter: (q) => q.type === 'trace' },
+    { id: 'dotgrid', label: '📐 てんずけい（せんを かこう！）', filter: (q) => q.type === 'dotgrid' },
+  ],
+  exam_spatial: [
+    { id: 'mirror', label: '🪞 かがみに うつすと', filter: (q) => q.type === 'mirror' },
+    { id: 'overlap', label: '🔷 かさねずけい', filter: (q) => q.type === 'overlap' },
+    { id: 'pattern', label: '🔁 きまりを みつけて', filter: (q) => q.type === 'pattern' },
+  ],
+  exam_logic: [
+    { id: 'initial_sound', label: '🐒 おなじ おと', filter: (q) => q.type === 'initial_sound' },
+    { id: 'season_multi', label: '🎐 おなじ きせつ', filter: (q) => q.type === 'season_multi' },
+  ],
+};
+
 function buildDailyMission(extraOffset = 0) {
   const picks = [
     questions.filter((q) => q.domain === 'shape3d'),
     questions.filter((q) => q.domain === 'writing'),
-    questions.filter((q) => q.domain === 'particles' || q.domain === 'katakana'),
+    questions.filter((q) => q.domain === 'exam_spatial'),
     questions.filter((q) => q.domain === 'calc_carry' || q.domain === 'calc_chain'),
-    questions.filter((q) => q.domain === 'exam_logic' || q.domain === 'science_moon'),
+    questions.filter((q) => q.domain === 'particles' || q.domain === 'katakana' || q.domain === 'exam_logic' || q.domain === 'science_moon'),
   ];
   return picks.map((pool, i) => pool[(extraOffset + i) % pool.length]).filter(Boolean);
+}
+
+function buildDomainQuestions(domainId, subTabId = null) {
+  let pool = questions.filter((q) => q.domain === domainId);
+  const tabs = DOMAIN_SUBTABS[domainId];
+  if (tabs && subTabId) {
+    const found = tabs.find((t) => t.id === subTabId);
+    if (found) pool = pool.filter(found.filter);
+  }
+  if (domainId === 'shape3d' && (!subTabId || subTabId === 'all')) {
+    const blocks = pool.filter((q) => q.type === 'blocks3d');
+    const nets = pool.filter((q) => q.type === 'net3d');
+    const mixed = [];
+    for (let i = 0; i < Math.max(blocks.length, nets.length); i++) {
+      if (nets[i]) mixed.push(nets[i]);
+      if (blocks[i]) mixed.push(blocks[i]);
+    }
+    pool = mixed;
+  }
+  return pool.slice(0, 6);
 }
 
 export default function App() {
@@ -53,10 +95,11 @@ export default function App() {
   const [homeMood, setHomeMood] = useState('idle');
   const [homeSpeaking, setHomeSpeaking] = useState(false);
 
-  // 学習セッション状態
   const [activeSession, setActiveSession] = useState({
     title: 'きょうのまなび',
     isDaily: true,
+    domainId: null,
+    subTabId: null,
     questions: [],
     extraRound: 0,
   });
@@ -64,7 +107,6 @@ export default function App() {
 
   const dailyDone = Math.min(progress.todayCompletedCount, progress.todayTarget);
   const dailyComplete = progress.todayCompletedCount >= progress.todayTarget;
-
   const currentGreeting = PIYOTAMA_GREETINGS[greetingIdx];
 
   const handleMascotTap = () => {
@@ -95,49 +137,56 @@ export default function App() {
     setActiveSession({
       title: extraRound === 0 ? 'きょうのまなび' : `おかわりチャレンジ ${extraRound}`,
       isDaily: extraRound === 0,
+      domainId: null,
+      subTabId: null,
       questions: list,
       extraRound,
     });
     setScreen('play');
   };
 
-  const startDomain = (domainId) => {
+  const startDomain = (domainId, preferredSubTab = null) => {
     sfx.tap();
     const dom = curriculum.domains.find((d) => d.id === domainId);
-    let pool = questions.filter((q) => q.domain === domainId);
-    if (domainId === 'shape3d') {
-      const blocks = pool.filter((q) => q.type === 'blocks3d');
-      const nets = pool.filter((q) => q.type === 'net3d');
-      const mixed = [];
-      for (let i = 0; i < Math.max(blocks.length, nets.length); i++) {
-        if (nets[i]) mixed.push(nets[i]);
-        if (blocks[i]) mixed.push(blocks[i]);
-      }
-      pool = mixed;
-    }
+    const tabs = DOMAIN_SUBTABS[domainId];
+    const subTabId = preferredSubTab || (tabs ? tabs[0].id : null);
+    const list = buildDomainQuestions(domainId, subTabId);
     setActiveSession({
       title: dom ? `${dom.emoji} ${dom.shortName}` : 'れんしゅう',
       isDaily: false,
-      questions: pool.slice(0, 5),
+      domainId,
+      subTabId,
+      questions: list,
       extraRound: 0,
     });
     setScreen('play');
   };
 
+  const switchSubTab = (subTabId) => {
+    if (!activeSession.domainId) return;
+    const list = buildDomainQuestions(activeSession.domainId, subTabId);
+    setActiveSession((prev) => ({
+      ...prev,
+      subTabId,
+      questions: list,
+    }));
+  };
+
   const startExamMix = () => {
     sfx.tap();
     const exams = questions.filter((q) => q.isExam);
-    // 3D展開図・3D積み木・規則性・重ね図形・季節からバランスよく5問
     const picked = [
       exams.find((q) => q.type === 'net3d'),
       exams.find((q) => q.type === 'blocks3d'),
-      exams.find((q) => q.type === 'overlap'),
       exams.find((q) => q.type === 'mirror'),
-      exams.find((q) => q.type === 'season_multi'),
+      exams.find((q) => q.type === 'dotgrid'),
+      exams.find((q) => q.type === 'initial_sound'),
     ].filter(Boolean);
     setActiveSession({
       title: '🎯 にゅうし そうごうチャレンジ',
       isDaily: false,
+      domainId: null,
+      subTabId: null,
       questions: picked,
       extraRound: 0,
     });
@@ -168,7 +217,6 @@ export default function App() {
       {/* === 1. ホーム画面（キャラクター主役・リストなし！） === */}
       {screen === 'home' && (
         <div className="home-screen">
-          {/* やさしい空と雲の背景装飾 */}
           <div className="sky-decor" aria-hidden="true">
             <div className="cloud c1" />
             <div className="cloud c2" />
@@ -176,7 +224,6 @@ export default function App() {
             <div className="meadow-hill" />
           </div>
 
-          {/* 上部バー */}
           <header className="home-topbar">
             <div className="brand-pill">
               <span className="brand-leaf">🌱</span>
@@ -210,7 +257,6 @@ export default function App() {
             </div>
           </header>
 
-          {/* 中央主役：ピヨたま ＋「きょうのまなび」カード */}
           <main className="home-hero">
             <div className="hero-mascot-col">
               <Mascot
@@ -220,18 +266,19 @@ export default function App() {
                 speech={currentGreeting.display}
                 onClick={handleMascotTap}
               />
-              <span className="tap-mascot-hint">👆 ピヨたまに タッチしてみてね！</span>
+              <span className="tap-mascot-hint">
+                <PhraseText text="👆 ピヨたまに タッチしてみてね！" />
+              </span>
             </div>
 
             <section className="daily-mission-card" aria-label="きょうのまなび">
               <div className="daily-card-head">
-                <span className="daily-tag">☀️ きょうの めやす（テキスト約2ページ分）</span>
+                <span className="daily-tag">☀️ きょうの めやす（約2ページ分）</span>
                 <span className="streak-tag">🔥 {progress.streakDays}にち れんぞく！</span>
               </div>
 
               <h1 className="daily-title">きょうの まなび</h1>
 
-              {/* 5つのお花進捗ビジュアル */}
               <div className="daily-flower-track">
                 {Array.from({ length: progress.todayTarget }).map((_, i) => (
                   <div key={i} className={`big-flower-slot ${i < dailyDone ? 'bloomed' : ''}`}>
@@ -242,9 +289,13 @@ export default function App() {
               </div>
 
               <p className="daily-sub-note">
-                {dailyComplete
-                  ? 'きょうの 5もん クリアずみ！おかわりチャレンジも できるよ！'
-                  : `あと ${progress.todayTarget - dailyDone}もん で はなまるスタンプ！`}
+                <PhraseText
+                  text={
+                    dailyComplete
+                      ? 'きょうの 5もん クリアずみ！おかわりチャレンジも できるよ！'
+                      : `あと ${progress.todayTarget - dailyDone}もん で はなまるスタンプ！`
+                  }
+                />
               </p>
 
               <button
@@ -253,38 +304,45 @@ export default function App() {
                 onClick={() => startDaily(dailyComplete ? 1 : 0)}
               >
                 <span className="btn-start-icon">{dailyComplete ? '🔥' : '🚀'}</span>
-                <span>{dailyComplete ? 'おかわり チャレンジを する！' : 'きょうの まなびを はじめる！'}</span>
+                <PhraseText text={dailyComplete ? 'おかわり チャレンジを する！' : 'きょうの まなびを はじめる！'} />
               </button>
             </section>
           </main>
 
-          {/* 下部：わくわく3大あそびアイランド（長いリストなし！） */}
-          <section className="home-islands" aria-label="あそびまなびエリア">
+          {/* 下部：4つのわくわくあそびアイランド（点図形・鏡映像にもすぐ行ける！） */}
+          <section className="home-islands cols-4" aria-label="あそびまなびエリア">
             <button type="button" className="island-card island-3d" onClick={() => startDomain('shape3d')}>
-              <div className="island-badge">✨ 紙ではできない3D！</div>
+              <div className="island-badge">✨ 3Dたいけん</div>
               <div className="island-emoji">🧊</div>
-              <div className="island-title">3Dかたちランド</div>
-              <div className="island-desc">てんかいず＆つみきを ぐるぐる！</div>
+              <div className="island-title">3Dかたち</div>
+              <div className="island-desc"><PhraseText text="てんかいず・つみき" /></div>
             </button>
 
             <button type="button" className="island-card island-write" onClick={() => startDomain('writing')}>
-              <div className="island-badge">✏️ ゆびで なぞろう</div>
+              <div className="island-badge">✏️ かく練習</div>
               <div className="island-emoji">🖍️</div>
-              <div className="island-title">かいてみよう広場</div>
-              <div className="island-desc">カタカナ・はへを・てんずけい</div>
+              <div className="island-title">かく広場</div>
+              <div className="island-desc"><PhraseText text="もじなぞり・てんずけい" /></div>
+            </button>
+
+            <button type="button" className="island-card island-mirror" onClick={() => startDomain('exam_spatial')}>
+              <div className="island-badge">🎯 にゅうし図形</div>
+              <div className="island-emoji">🪞</div>
+              <div className="island-title">かがみ・図形</div>
+              <div className="island-desc"><PhraseText text="かがみ・かさね・きまり" /></div>
             </button>
 
             <button type="button" className="island-card island-map" onClick={() => { sfx.tap(); setScreen('map'); }}>
-              <div className="island-badge">📚 9月テキスト全単元</div>
+              <div className="island-badge">📚 全9単元</div>
               <div className="island-emoji">🗺️</div>
               <div className="island-title">たんけんマップ</div>
-              <div className="island-desc">8つの島＋にゅうし総合問題</div>
+              <div className="island-desc"><PhraseText text="9月テキスト ぜんぶ！" /></div>
             </button>
           </section>
         </div>
       )}
 
-      {/* === 2. 9月テキスト たんけんマップ（絵地図スタイルで全単元へ！） === */}
+      {/* === 2. 9月テキスト たんけんマップ === */}
       {screen === 'map' && (
         <div className="map-screen">
           <header className="stage-topbar">
@@ -293,7 +351,7 @@ export default function App() {
             </button>
             <div className="map-title-wrap">
               <strong>🗺️ 9月テキスト たんけんマップ</strong>
-              <span>すきな しまを タッチして あそぼう！（全{questions.length}もん）</span>
+              <span><PhraseText text={`すきな しまを タッチして あそぼう！（全${questions.length}もん）`} /></span>
             </div>
             <button type="button" className="btn-exam-shortcut" onClick={startExamMix}>
               🎯 にゅうし総合
@@ -315,7 +373,7 @@ export default function App() {
                 </div>
                 <div className="tile-emoji">{d.emoji}</div>
                 <div className="tile-name">{d.name}</div>
-                <div className="tile-desc">{d.description}</div>
+                <div className="tile-desc"><PhraseText text={d.description} /></div>
                 <div className="tile-count">{domainQuestionCounts[d.id] || 0}もん</div>
               </button>
             ))}
@@ -323,19 +381,22 @@ export default function App() {
         </div>
       )}
 
-      {/* === 3. 学習ステージ（1問ずつ大きく！） === */}
+      {/* === 3. 学習ステージ === */}
       {screen === 'play' && (
         <QuestionStage
           questions={activeSession.questions}
           sessionTitle={activeSession.title}
           isDailyMission={activeSession.isDaily}
+          subTabs={activeSession.domainId ? DOMAIN_SUBTABS[activeSession.domainId] : null}
+          activeSubTab={activeSession.subTabId}
+          onSelectSubTab={switchSubTab}
           onRecordAttempt={handleRecordAttempt}
           onFinishSession={handleFinishSession}
           onGoHome={() => setScreen('home')}
         />
       )}
 
-      {/* === 4. クリアごほうび画面（＋ペースの早い子向け「おかわりチャレンジ」！） === */}
+      {/* === 4. クリアごほうび画面 === */}
       {screen === 'celebrate' && (
         <div className="celebrate-screen">
           <div className="celebrate-card">
@@ -344,7 +405,7 @@ export default function App() {
             <div className="hanamaru-stamp">💮 はなまる！</div>
             <h1>{activeSession.title} クリア！</h1>
             <p className="celebrate-sub">
-              {lastResult.total}もん チャレンジしたよ！あつめた ほしは <strong>⭐ {progress.totalStars}こ</strong> になったよ！
+              <PhraseText text={`${lastResult.total}もん チャレンジしたよ！あつめた ほしは ⭐ ${progress.totalStars}こ に なったよ！`} />
             </p>
             <div className="stamp-collection">
               {(progress.stamps || ['🌟', '🌸', '💮']).slice(-6).map((st, i) => (
@@ -371,7 +432,7 @@ export default function App() {
         </div>
       )}
 
-      {/* === 5. 保護者向け 傾向確認画面（ペアレンタルゲート付き） === */}
+      {/* === 5. 保護者向け 傾向確認画面 === */}
       {screen === 'parent' && (
         <ParentView
           progress={progress}

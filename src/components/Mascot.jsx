@@ -1,4 +1,5 @@
 import React from 'react';
+import PhraseText from './PhraseText';
 
 /**
  * TKあそびまなび 主役キャラクター「ピヨたま」
@@ -19,7 +20,7 @@ export default function Mascot({
     <div className={`mascot-wrap ${className}`} style={{ '--mascot-size': `${size}px` }}>
       {speech && (
         <div className={`mascot-bubble mood-${effectiveMood}`} role="status" aria-live="polite">
-          <span>{speech}</span>
+          <PhraseText text={speech} />
         </div>
       )}
       <button

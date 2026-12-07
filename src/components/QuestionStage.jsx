@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Mascot from './Mascot';
+import PhraseText from './PhraseText';
 import Scene3DBlocks from './Scene3DBlocks';
 import Scene3DNet from './Scene3DNet';
 import { TraceWritingBoard, DotGridBoard } from './WritingCanvas';
@@ -16,12 +17,18 @@ import { speak, stopSpeaking, sfx } from '../utils/speech';
 
 /**
  * 1問ずつ大きく表示し、キャラクター「ピヨたま」と一緒に楽しく進める学習ステージ。
- * リスト表示は一切使わず、子どもが直感的にタッチしたくなる設計です。
+ * - 全ブラウザで自然な文節改行（PhraseText）
+ * - 3D展開図は解答前100%閉じた立体から開始（key={q.id}＋同期リセット）
+ * - 頭音一致・季節問題はテキストブック準拠で解答前の文字読みを非表示
+ * - 単元内サブ切替（例：もじなぞり⇔てんずけい、てんかいず⇔つみき）でいつでも好きな練習へ1タップ移動
  */
 export default function QuestionStage({
   questions,
   sessionTitle,
   isDailyMission = false,
+  subTabs = null,
+  activeSubTab = null,
+  onSelectSubTab = null,
   onRecordAttempt,
   onFinishSession,
   onGoHome,
@@ -38,9 +45,19 @@ export default function QuestionStage({
   const [mirrorFlipped, setMirrorFlipped] = useState(false);
   const [sessionCorrectCount, setSessionCorrectCount] = useState(0);
 
+  // 問題セットが切り替わったら同期リセット
+  useEffect(() => {
+    setIdx(0);
+    setStatus('answering');
+    setSelectedIds([]);
+    setCarryGrouped(false);
+    setOverlapMerged(false);
+    setMirrorFlipped(false);
+  }, [questions]);
+
   const q = questions[idx];
 
-  // 新しい問題に切り替わったら状態をリセットして自動音声読み上げ！
+  // 新しい問題に切り替わったら自動音声読み上げ
   useEffect(() => {
     if (!q) return;
     setStatus('answering');
@@ -91,19 +108,18 @@ export default function QuestionStage({
     setSessionCorrectCount((c) => c + 1);
     onRecordAttempt({ question: q, correct: true });
 
-    const praises = [
-      'すごーい！だいせいかい！✨',
-      'やったね！ばっちり できたよ！🌟',
-      'さすが！きらきら せいかい！💮',
-    ];
-    const msg = customSpeech || praises[idx % praises.length];
+    let defaultMsg = ['すごーい！だいせいかい！✨', 'やったね！ばっちり できたよ！🌟', 'さすが！きらきら せいかい！💮'][idx % 3];
+    if (q.type === 'initial_sound') {
+      const ansChoice = q.choices.find((c) => c.id === q.answerId);
+      defaultMsg = `だいせいかい！「${q.targetItem.name}」と「${ansChoice?.name}」、どちらも「${q.targetItem.initial}」だね！✨`;
+    }
+    const msg = customSpeech || defaultMsg;
     setMascotSpeech(msg);
     speak(msg, customSpeech || null, {
       onStart: () => setIsSpeaking(true),
       onEnd: () => setIsSpeaking(false),
     });
 
-    // 紙ではできない答え合わせアニメーションを自動トリガー！
     if (q.type === 'calc_carry') setCarryGrouped(true);
     if (q.type === 'overlap') setOverlapMerged(true);
     if (q.type === 'mirror') setMirrorFlipped(true);
@@ -153,10 +169,20 @@ export default function QuestionStage({
     }
   };
 
-  const handleNext = () => {
+  const goToIndex = (nextIdx) => {
     sfx.tap();
+    // 重要：次問題へ移る瞬間に status を同期リセットして 3D展開図が一瞬でも開くのを防止！
+    setStatus('answering');
+    setSelectedIds([]);
+    setCarryGrouped(false);
+    setOverlapMerged(false);
+    setMirrorFlipped(false);
+    setIdx(nextIdx);
+  };
+
+  const handleNext = () => {
     if (idx + 1 < questions.length) {
-      setIdx(idx + 1);
+      goToIndex(idx + 1);
     } else {
       sfx.fanfare();
       onFinishSession({ total: questions.length, correct: sessionCorrectCount });
@@ -177,12 +203,16 @@ export default function QuestionStage({
           <span className="meter-title">{isDailyMission ? 'きょうのまなび' : sessionTitle}</span>
           <div className="flower-dots">
             {questions.map((item, i) => (
-              <span
+              <button
                 key={item.id}
+                type="button"
                 className={`flower-dot ${i < idx ? 'done' : i === idx ? (isRevealed ? 'bloom' : 'current') : ''}`}
+                onClick={() => !isDailyMission && goToIndex(i)}
+                disabled={isDailyMission}
+                title={!isDailyMission ? `${i + 1}もんめへ` : undefined}
               >
                 {i < idx || (i === idx && isRevealed) ? '🌸' : i === idx ? '🌱' : '⚪'}
-              </span>
+              </button>
             ))}
           </div>
         </div>
@@ -193,6 +223,24 @@ export default function QuestionStage({
         </div>
       </header>
 
+      {/* 単元内サブ切替（例：てんかいず⇔つみき、もじなぞり⇔てんずけい、かがみ⇔かさね⇔きまり） */}
+      {subTabs && subTabs.length > 1 && (
+        <div className="subtab-bar" role="tablist">
+          {subTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === tab.id}
+              className={`subtab-pill ${activeSubTab === tab.id ? 'active' : ''}`}
+              onClick={() => { sfx.tap(); onSelectSubTab?.(tab.id); }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* メイン：キャラクター＋問題文＋音声ボタン */}
       <section className="stage-prompt-row">
         <Mascot
@@ -202,7 +250,9 @@ export default function QuestionStage({
           onClick={askHint}
         />
         <div className="prompt-card">
-          <p className="prompt-text">{q.promptDisplay}</p>
+          <p className="prompt-text">
+            <PhraseText text={q.promptDisplay} />
+          </p>
           <div className="prompt-voice-row">
             <button type="button" className="voice-btn" onClick={replayVoice}>
               🔊 もういちど きく
@@ -221,7 +271,9 @@ export default function QuestionStage({
             )}
           </div>
           {mascotSpeech && mascotSpeech !== q.promptDisplay && (
-            <div className={`inline-feedback ${status}`}>{mascotSpeech}</div>
+            <div className={`inline-feedback ${status}`}>
+              <PhraseText text={mascotSpeech} />
+            </div>
           )}
         </div>
       </section>
@@ -231,17 +283,17 @@ export default function QuestionStage({
         {/* === 1. 3D展開図 (p.30) === */}
         {q.type === 'net3d' && (
           <div className="q-layout-stack">
-            <Scene3DNet solidType={q.solidType} revealed={isRevealed} />
+            <Scene3DNet key={q.id} solidType={q.solidType} revealed={isRevealed} />
             <div className="choices-grid cols-3">
-              {q.choices.map((c) => (
+              {q.choices.map((c, ci) => (
                 <button
                   key={c.id}
                   type="button"
                   className={`choice-card ${selectedIds.includes(c.id) ? (c.id === q.answerId ? 'is-correct' : 'is-wrong') : ''}`}
                   onClick={() => handleSingleChoice(c.id)}
                 >
+                  <span className="choice-num-badge">{ci + 1}</span>
                   <Net2DPreview kind={c.netKind} size={108} />
-                  <span className="choice-caption">{c.label}</span>
                 </button>
               ))}
             </div>
@@ -251,7 +303,7 @@ export default function QuestionStage({
         {/* === 2. 3D積み木 上から見た図 (p.32) === */}
         {q.type === 'blocks3d' && (
           <div className="q-layout-stack">
-            <Scene3DBlocks blocks={q.blocks} examMode={examMode} revealed={isRevealed} />
+            <Scene3DBlocks key={q.id} blocks={q.blocks} examMode={examMode} revealed={isRevealed} />
             <div className="choices-grid cols-3">
               {q.choices.map((c, ci) => (
                 <button
@@ -271,6 +323,7 @@ export default function QuestionStage({
         {/* === 3. 書く練習（カタカナ・助詞） === */}
         {q.type === 'trace' && (
           <TraceWritingBoard
+            key={q.id}
             question={q}
             onComplete={(ok) => (ok ? handleCorrect('とっても じょうずに かけたね！はなまる！💮') : handleWrong())}
           />
@@ -279,6 +332,7 @@ export default function QuestionStage({
         {/* === 4. 書く練習（点図形 p.31） === */}
         {q.type === 'dotgrid' && (
           <DotGridBoard
+            key={q.id}
             question={q}
             onComplete={(ok) =>
               ok
@@ -404,7 +458,6 @@ export default function QuestionStage({
                 </span>
               </div>
 
-              {/* 10のたまごパック可視化（紙ではできないアニメーション体験！） */}
               <div className="ten-frame-demo">
                 <div className={`ten-pack ${carryGrouped ? 'full-glow' : ''}`}>
                   <div className="pack-label">10の たまごパック</div>
@@ -490,13 +543,13 @@ export default function QuestionStage({
               <div className="mirror-pair">
                 <div className="mirror-box">
                   <span className="mini-tag">もとの え</span>
-                  <MirrorSceneSVG transform="none" size={146} />
+                  <MirrorSceneSVG scene={q.scene} transform="none" size={146} />
                 </div>
                 <div className="mirror-divider">🪞<span>かがみ</span></div>
                 <div className={`mirror-box mirror-preview ${mirrorFlipped ? 'flipped-show' : ''}`}>
                   <span className="mini-tag">かがみの なか</span>
                   {mirrorFlipped ? (
-                    <MirrorSceneSVG transform="flipX" size={146} />
+                    <MirrorSceneSVG scene={q.scene} transform="flipX" size={146} />
                   ) : (
                     <div className="mirror-mystery-box">？</div>
                   )}
@@ -516,7 +569,7 @@ export default function QuestionStage({
                   className={`choice-card ${selectedIds.includes(c.id) ? (c.id === q.answerId ? 'is-correct' : 'is-wrong') : ''}`}
                   onClick={() => handleSingleChoice(c.id)}
                 >
-                  <MirrorSceneSVG transform={c.transform} size={126} />
+                  <MirrorSceneSVG scene={q.scene} transform={c.transform} size={126} />
                   <span className="choice-caption">{c.label}</span>
                 </button>
               ))}
@@ -559,13 +612,15 @@ export default function QuestionStage({
           </div>
         )}
 
-        {/* === 12. 頭音一致 (p.33) === */}
+        {/* === 12. 頭音一致 (p.33)：テキストブック準拠で解答前は読みを表示しない！ === */}
         {q.type === 'initial_sound' && (
           <div className="q-layout-stack">
             <div className="visual-hero-card">
               <div className="target-badge-box">
-                <ItemIllustration name={q.targetItem.id} size={98} />
-                <div className="target-word-pill">{q.targetItem.name}</div>
+                <ItemIllustration name={q.targetItem.id} size={112} />
+                {isRevealed && (
+                  <div className="target-word-pill">{q.targetItem.name}（「{q.targetItem.initial}」）</div>
+                )}
               </div>
             </div>
             <div className="choices-grid cols-2">
@@ -573,24 +628,27 @@ export default function QuestionStage({
                 <button
                   key={c.id}
                   type="button"
+                  aria-label={isRevealed ? c.name : 'えの せんたくし'}
                   className={`choice-card ${selectedIds.includes(c.id) ? (c.id === q.answerId ? 'is-correct' : 'is-wrong') : ''}`}
                   onClick={() => handleSingleChoice(c.id)}
                 >
-                  <ItemIllustration name={c.id} size={82} />
-                  <span className="choice-caption">{c.name}</span>
+                  <ItemIllustration name={c.id} size={94} />
+                  {isRevealed && <span className="choice-caption">{c.name}</span>}
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* === 13. 季節の仲間分け 2つ選ぶ (p.34) === */}
+        {/* === 13. 季節の仲間分け 2つ選ぶ (p.34)：テキストブック準拠で絵だけ表示→正解後に名前表示 === */}
         {q.type === 'season_multi' && (
           <div className="q-layout-stack">
             <div className="visual-hero-card">
               <div className="target-badge-box">
-                <ItemIllustration name={q.targetItem.id} size={96} />
-                <div className="target-word-pill">{q.targetItem.name} と おなじ きせつを 2つ！</div>
+                <ItemIllustration name={q.targetItem.id} size={108} />
+                {isRevealed && (
+                  <div className="target-word-pill">{q.targetItem.name}（{q.targetSeason}）</div>
+                )}
               </div>
             </div>
             <div className="choices-grid cols-2">
@@ -601,12 +659,13 @@ export default function QuestionStage({
                   <button
                     key={c.id}
                     type="button"
+                    aria-label={isRevealed ? c.name : 'きせつの え'}
                     className={`choice-card ${isRight ? 'is-correct' : isPicked ? 'is-selected' : ''}`}
                     onClick={() => handleMultiChoice(c.id)}
                   >
                     {isPicked && <span className="check-ribbon">⭕</span>}
-                    <ItemIllustration name={c.id} size={82} />
-                    <span className="choice-caption">{c.name}</span>
+                    <ItemIllustration name={c.id} size={90} />
+                    {isRevealed && <span className="choice-caption">{c.name}</span>}
                   </button>
                 );
               })}
@@ -645,7 +704,7 @@ export default function QuestionStage({
         )}
       </main>
 
-      {/* 正解オーバーレイバー（大きな「つぎへ」ボタン＋紙吹雪） */}
+      {/* 正解オーバーレイバー */}
       {isRevealed && (
         <div className="next-action-bar">
           <div className="confetti-burst" aria-hidden="true">🎉 ✨ 🌸 ⭐ 🎊</div>

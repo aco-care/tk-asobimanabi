@@ -365,12 +365,12 @@ function buildFoldingRig(solidType) {
 
 export default function Scene3DNet({ solidType = 'cube', revealed = false }) {
   const mountRef = useRef(null);
-  const foldRef = useRef(1.0); // 最初は立体(1.0)で見せて、スライダーで展開(0.0)できる！
+  const foldRef = useRef(1.0); // 必ず閉じた立体(1.0)からスタート！
   const targetFoldRef = useRef(1.0);
   const [foldUi, setFoldUi] = useState(100);
   const [autoFoldState, setAutoFoldState] = useState('folded');
 
-  // 問題切替時は「立体(100%)」へ即スナップ。正解表示時は滑らかに「ひらいて展開図を確認！」演出
+  // 問題切替時は必ず100%閉じた立体(1.0)へ即リセット
   useEffect(() => {
     foldRef.current = 1.0;
     targetFoldRef.current = 1.0;
@@ -378,13 +378,19 @@ export default function Scene3DNet({ solidType = 'cube', revealed = false }) {
     setAutoFoldState('folded');
   }, [solidType]);
 
+  // 正解後(revealed=true)に初めてパタッと開いて答え合わせ！
   useEffect(() => {
     if (revealed) {
       targetFoldRef.current = 0.0;
       setFoldUi(0);
       setAutoFoldState('open');
+    } else {
+      foldRef.current = 1.0;
+      targetFoldRef.current = 1.0;
+      setFoldUi(100);
+      setAutoFoldState('folded');
     }
-  }, [revealed]);
+  }, [revealed, solidType]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -409,6 +415,9 @@ export default function Scene3DNet({ solidType = 'cube', revealed = false }) {
     scene.add(dir);
 
     const { root, updateFold } = buildFoldingRig(solidType);
+    // 最初の1フレーム目から確実に閉じた立体を描画する
+    foldRef.current = 1.0;
+    updateFold(1.0);
     scene.add(root);
 
     let theta = 0.55;
@@ -451,7 +460,7 @@ export default function Scene3DNet({ solidType = 'cube', revealed = false }) {
       updateFold(foldRef.current);
 
       if (!dragging) {
-        theta += 0.004; // ゆっくり自動回転して立体感を伝える
+        theta += 0.004;
       }
       const radius = baseRadius + (1 - foldRef.current) * 1.45;
       camera.position.set(
@@ -508,22 +517,30 @@ export default function Scene3DNet({ solidType = 'cube', revealed = false }) {
     <div className="scene3d-shell">
       <div ref={mountRef} className="scene3d-canvas-wrap" aria-label="3Dてんかいずビューア" />
       <div className="scene3d-controls net-controls">
-        <button type="button" className="pill-btn active" onClick={toggleFold}>
-          {autoFoldState === 'folded' ? '📂 パタッと ひらく！' : '📦 くるっと くみたてる！'}
-        </button>
-        <label className="fold-slider-wrap">
-          <span>ひらく</span>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={foldUi}
-            onChange={handleSlider}
-            className="fold-slider"
-            aria-label="おりたたみスライダー"
-          />
-          <span>くみたて</span>
-        </label>
+        {revealed ? (
+          <>
+            <button type="button" className="pill-btn active" onClick={toggleFold}>
+              {autoFoldState === 'folded' ? '📂 パタッと ひらく！' : '📦 くるっと くみたてる！'}
+            </button>
+            <label className="fold-slider-wrap">
+              <span>ひらく</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={foldUi}
+                onChange={handleSlider}
+                className="fold-slider"
+                aria-label="おりたたみスライダー"
+              />
+              <span>くみたて</span>
+            </label>
+          </>
+        ) : (
+          <span className="scene3d-tip">
+            👆 ゆびで ぐるぐる まわして かんがえよう！（こたえあわせの あとに パタッと ひらけるよ✨）
+          </span>
+        )}
       </div>
     </div>
   );

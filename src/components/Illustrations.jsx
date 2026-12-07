@@ -91,14 +91,14 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
   );
 }
 
-/** 2. 展開図の2D選択肢イラスト（p.30準拠の5種類） */
+/** 2. 展開図の2D選択肢イラスト（p.30準拠＋入試レベルのひっかけ展開図） */
 export function Net2DPreview({ kind, size = 110 }) {
   const stroke = '#2D3142';
   return (
     <svg viewBox="0 0 120 100" width={size} height={(size * 100) / 120}>
       {kind === 'cube_stairs' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#E0F2FE">
-          {/* 階段型立方体展開図（p.30右端準拠） */}
+          {/* 正解：階段型立方体展開図（6枚） */}
           <rect x="46" y="10" width="22" height="20" />
           <rect x="68" y="10" width="22" height="20" fill="#BAE6FD" />
           <rect x="46" y="30" width="22" height="20" />
@@ -107,36 +107,103 @@ export function Net2DPreview({ kind, size = 110 }) {
           <rect x="24" y="70" width="22" height="20" fill="#BAE6FD" />
         </g>
       )}
+      {kind === 'cube_bad_2x3' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#E0F2FE">
+          {/* ひっかけ：同じ6枚だが2×3の塊（立方体にならない） */}
+          <rect x="27" y="25" width="22" height="24" />
+          <rect x="49" y="25" width="22" height="24" fill="#BAE6FD" />
+          <rect x="71" y="25" width="22" height="24" />
+          <rect x="27" y="49" width="22" height="24" fill="#BAE6FD" />
+          <rect x="49" y="49" width="22" height="24" />
+          <rect x="71" y="49" width="22" height="24" fill="#BAE6FD" />
+        </g>
+      )}
+      {kind === 'cube_bad_line' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#E0F2FE">
+          {/* ひっかけ：同じ6枚だが横4枚＋片側に2枚（ふたが重なり反対が空く） */}
+          <rect x="16" y="52" width="22" height="22" />
+          <rect x="38" y="52" width="22" height="22" />
+          <rect x="60" y="52" width="22" height="22" />
+          <rect x="82" y="52" width="22" height="22" />
+          <rect x="38" y="30" width="22" height="22" fill="#BAE6FD" />
+          <rect x="60" y="30" width="22" height="22" fill="#BAE6FD" />
+        </g>
+      )}
       {kind === 'tetra' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#FEF3C7">
-          {/* 正三角形4枚（p.30中央右準拠） */}
+          {/* 正解：正三角形4枚（p.30準拠） */}
           <polygon points="60,88 18,16 102,16" />
           <polygon points="60,16 39,52 81,52" fill="#FDE68A" strokeDasharray="4 3" />
         </g>
       )}
+      {kind === 'tetra_bad_3' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#FEF3C7">
+          {/* ひっかけ：三角形が3枚しかない（1面足りない） */}
+          <polygon points="60,20 39,56 81,56" fill="#FDE68A" />
+          <polygon points="39,56 18,20 60,20" />
+          <polygon points="81,56 60,20 102,20" />
+        </g>
+      )}
+      {kind === 'tetra_bad_sq' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#FEF3C7">
+          {/* ひっかけ：底面が四角形（四角錐） */}
+          <rect x="44" y="36" width="32" height="32" fill="#FDE68A" />
+          <polygon points="44,36 76,36 60,10" />
+          <polygon points="44,68 76,68 60,94" />
+          <polygon points="44,36 44,68 18,52" />
+          <polygon points="76,36 76,68 102,52" />
+        </g>
+      )}
       {kind === 'prism' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#DCFCE7">
-          {/* 四角柱の十字展開図（p.30中央準拠） */}
+          {/* 正解：四角柱の十字展開図（長方形4枚＋正方形2枚） */}
           <rect x="47" y="8" width="26" height="20" />
           <rect x="47" y="28" width="26" height="20" fill="#BBF7D0" />
-          <rect x="21" y="28" width="26" height="20" fill="#A7F3D0" />
-          <rect x="73" y="28" width="26" height="20" fill="#A7F3D0" />
+          <rect x="27" y="28" width="20" height="20" fill="#FDE68A" />
+          <rect x="73" y="28" width="20" height="20" fill="#FDE68A" />
           <rect x="47" y="48" width="26" height="20" />
-          <rect x="47" y="68" width="26" height="22" />
+          <rect x="47" y="68" width="26" height="20" />
+        </g>
+      )}
+      {kind === 'prism_bad_onecap' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#DCFCE7">
+          {/* ひっかけ：ふた2枚が同じ側についている */}
+          <rect x="47" y="8" width="26" height="20" />
+          <rect x="47" y="28" width="26" height="20" fill="#BBF7D0" />
+          <rect x="73" y="28" width="20" height="20" fill="#FDE68A" />
+          <rect x="73" y="48" width="20" height="20" fill="#FDE68A" />
+          <rect x="47" y="48" width="26" height="20" />
+          <rect x="47" y="68" width="26" height="20" />
         </g>
       )}
       {kind === 'cylinder' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#FFE4E6">
-          {/* 円柱の展開図（p.30左端準拠） */}
+          {/* 正解：円柱の展開図（左右に丸1つずつ） */}
           <rect x="46" y="14" width="28" height="72" rx="1" />
-          <circle cx="29" cy="30" r="15" fill="#FECDD3" />
-          <circle cx="91" cy="30" r="15" fill="#FECDD3" />
+          <circle cx="31" cy="34" r="14" fill="#FECDD3" />
+          <circle cx="89" cy="64" r="14" fill="#FECDD3" />
+        </g>
+      )}
+      {kind === 'cylinder_bad_same' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#FFE4E6">
+          {/* ひっかけ：丸が2つとも同じ側についている */}
+          <rect x="34" y="14" width="28" height="72" rx="1" />
+          <circle cx="77" cy="30" r="14" fill="#FECDD3" />
+          <circle cx="77" cy="68" r="14" fill="#FECDD3" />
         </g>
       )}
       {kind === 'cone' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#F3E8FF">
-          {/* 円錐の展開図（p.30左から2番目準拠） */}
+          {/* 正解：円錐の展開図（扇形1つ＋円1つ） */}
           <circle cx="60" cy="27" r="16" fill="#E9D5FF" />
+          <path d="M60 44 L18 72 Q60 94 102 72 Z" fill="#DDD6FE" />
+        </g>
+      )}
+      {kind === 'cone_bad_two' && (
+        <g stroke={stroke} strokeWidth="2.2" fill="#F3E8FF">
+          {/* ひっかけ：円が2つ付いている */}
+          <circle cx="42" cy="25" r="14" fill="#E9D5FF" />
+          <circle cx="78" cy="25" r="14" fill="#E9D5FF" />
           <path d="M60 44 L18 72 Q60 94 102 72 Z" fill="#DDD6FE" />
         </g>
       )}
@@ -221,8 +288,8 @@ export function OverlapCardSVG({ layers = [], size = 96 }) {
   );
 }
 
-/** 4. 鏡映像シーン（p.28準拠：おとこのこ＋わんちゃん＋まど＋とけい） */
-export function MirrorSceneSVG({ transform = 'none', size = 140 }) {
+/** 4. 鏡映像シーン（p.28準拠：おとこのこといぬ / うさぎとにんぎょう） */
+export function MirrorSceneSVG({ scene = 'boy_dog', transform = 'none', size = 140 }) {
   const tf =
     transform === 'flipX'
       ? 'translate(160, 0) scale(-1, 1)'
@@ -232,35 +299,59 @@ export function MirrorSceneSVG({ transform = 'none', size = 140 }) {
   return (
     <svg viewBox="0 0 160 110" width={size} height={(size * 110) / 160} style={{ borderRadius: 12, background: '#FFFDF7' }}>
       <g transform={tf}>
-        {/* まど（左側） */}
-        <rect x="10" y="14" width="38" height="34" rx="4" fill="#BAE6FD" stroke="#2D3142" strokeWidth="2.5" />
-        <line x1="29" y1="14" x2="29" y2="48" stroke="#2D3142" strokeWidth="2" />
-        <line x1="10" y1="31" x2="48" y2="31" stroke="#2D3142" strokeWidth="2" />
-        {/* おとこのこ（中央・右手を挙げている） */}
-        <circle cx="76" cy="36" r="14" fill="#FFE0BD" stroke="#2D3142" strokeWidth="2.5" />
-        <path d="M62 32 Q76 16 90 32" fill="#4A3728" />
-        <circle cx="72" cy="36" r="2" fill="#2D3142" />
-        <circle cx="81" cy="36" r="2" fill="#2D3142" />
-        <path d="M72 42 Q76 46 80 42" fill="none" stroke="#E04338" strokeWidth="2" strokeLinecap="round" />
-        <rect x="64" y="51" width="24" height="30" rx="6" fill="#4BB6F0" stroke="#2D3142" strokeWidth="2.5" />
-        {/* 右手を高く挙げる */}
-        <path d="M88 58 L104 42" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
-        {/* 左手は下げる */}
-        <path d="M64 58 L52 72" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
-        {/* 足 */}
-        <line x1="70" y1="81" x2="66" y2="98" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
-        <line x1="82" y1="81" x2="86" y2="98" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
-        {/* わんちゃん（右側・鏡に近い！） */}
-        <ellipse cx="126" cy="84" rx="14" ry="11" fill="#FBBF24" stroke="#2D3142" strokeWidth="2.5" />
-        <circle cx="122" cy="68" r="10" fill="#FBBF24" stroke="#2D3142" strokeWidth="2.5" />
-        <ellipse cx="114" cy="67" rx="4" ry="7" fill="#D97706" stroke="#2D3142" strokeWidth="2" />
-        <circle cx="120" cy="66" r="1.8" fill="#2D3142" />
-        <circle cx="126" cy="66" r="1.8" fill="#2D3142" />
-        <path d="M140 80 Q148 74 146 68" fill="none" stroke="#2D3142" strokeWidth="3" strokeLinecap="round" />
-        {/* 時計（右上） */}
-        <circle cx="136" cy="28" r="13" fill="#FFFFFF" stroke="#E04338" strokeWidth="2.5" />
-        <line x1="136" y1="28" x2="136" y2="20" stroke="#2D3142" strokeWidth="2.2" strokeLinecap="round" />
-        <line x1="136" y1="28" x2="143" y2="30" stroke="#2D3142" strokeWidth="2.2" strokeLinecap="round" />
+        {scene === 'bunny_doll' ? (
+          <>
+            {/* うさぎ（左側） */}
+            <ellipse cx="36" cy="24" rx="6" ry="16" fill="#FFFFFF" stroke="#2D3142" strokeWidth="2.5" transform="rotate(-12 36 24)" />
+            <ellipse cx="50" cy="24" rx="6" ry="16" fill="#FFFFFF" stroke="#2D3142" strokeWidth="2.5" transform="rotate(10 50 24)" />
+            <circle cx="44" cy="48" r="16" fill="#FFFFFF" stroke="#2D3142" strokeWidth="2.5" />
+            <circle cx="39" cy="46" r="2.2" fill="#2D3142" />
+            <circle cx="49" cy="46" r="2.2" fill="#2D3142" />
+            <circle cx="44" cy="52" r="2.5" fill="#FF6B8B" />
+            <ellipse cx="44" cy="78" rx="18" ry="18" fill="#FFE4E6" stroke="#2D3142" strokeWidth="2.5" />
+            {/* ボール（中央下） */}
+            <circle cx="80" cy="84" r="12" fill="#FFB830" stroke="#2D3142" strokeWidth="2.5" />
+            <path d="M68 84 Q80 76 92 84" fill="none" stroke="#FFFFFF" strokeWidth="2.5" />
+            {/* 赤い帽子の人形（右側・鏡に近い！） */}
+            <polygon points="122,12 104,34 140,34" fill="#FF5A4E" stroke="#2D3142" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="122" cy="46" r="13" fill="#FFE0BD" stroke="#2D3142" strokeWidth="2.5" />
+            <circle cx="118" cy="45" r="2" fill="#2D3142" />
+            <circle cx="126" cy="45" r="2" fill="#2D3142" />
+            <path d="M118 52 Q122 55 126 52" fill="none" stroke="#E04338" strokeWidth="2" />
+            <polygon points="110,60 134,60 142,94 102,94" fill="#48C774" stroke="#2D3142" strokeWidth="2.5" strokeLinejoin="round" />
+            {/* 右側に伸ばした手 */}
+            <path d="M134 66 L148 56" stroke="#2D3142" strokeWidth="4" strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            {/* まど（左側） */}
+            <rect x="10" y="14" width="38" height="34" rx="4" fill="#BAE6FD" stroke="#2D3142" strokeWidth="2.5" />
+            <line x1="29" y1="14" x2="29" y2="48" stroke="#2D3142" strokeWidth="2" />
+            <line x1="10" y1="31" x2="48" y2="31" stroke="#2D3142" strokeWidth="2" />
+            {/* おとこのこ（中央・右手を挙げている） */}
+            <circle cx="76" cy="36" r="14" fill="#FFE0BD" stroke="#2D3142" strokeWidth="2.5" />
+            <path d="M62 32 Q76 16 90 32" fill="#4A3728" />
+            <circle cx="72" cy="36" r="2" fill="#2D3142" />
+            <circle cx="81" cy="36" r="2" fill="#2D3142" />
+            <path d="M72 42 Q76 46 80 42" fill="none" stroke="#E04338" strokeWidth="2" strokeLinecap="round" />
+            <rect x="64" y="51" width="24" height="30" rx="6" fill="#4BB6F0" stroke="#2D3142" strokeWidth="2.5" />
+            <path d="M88 58 L104 42" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M64 58 L52 72" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
+            <line x1="70" y1="81" x2="66" y2="98" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
+            <line x1="82" y1="81" x2="86" y2="98" stroke="#2D3142" strokeWidth="4.5" strokeLinecap="round" />
+            {/* わんちゃん（右側・鏡に近い！） */}
+            <ellipse cx="126" cy="84" rx="14" ry="11" fill="#FBBF24" stroke="#2D3142" strokeWidth="2.5" />
+            <circle cx="122" cy="68" r="10" fill="#FBBF24" stroke="#2D3142" strokeWidth="2.5" />
+            <ellipse cx="114" cy="67" rx="4" ry="7" fill="#D97706" stroke="#2D3142" strokeWidth="2" />
+            <circle cx="120" cy="66" r="1.8" fill="#2D3142" />
+            <circle cx="126" cy="66" r="1.8" fill="#2D3142" />
+            <path d="M140 80 Q148 74 146 68" fill="none" stroke="#2D3142" strokeWidth="3" strokeLinecap="round" />
+            {/* 時計（右上） */}
+            <circle cx="136" cy="28" r="13" fill="#FFFFFF" stroke="#E04338" strokeWidth="2.5" />
+            <line x1="136" y1="28" x2="136" y2="20" stroke="#2D3142" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="136" y1="28" x2="143" y2="30" stroke="#2D3142" strokeWidth="2.2" strokeLinecap="round" />
+          </>
+        )}
       </g>
     </svg>
   );

@@ -510,7 +510,54 @@ button {
   font-size: 26px;
 }
 
-/* Home Bottom 3 Adventure Islands */
+/* 日本語の途中改行・1文字ぶら下がり防止（全ブラウザ対応） */
+.jp-phrase-wrap {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.jp-chunk {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 単元内サブ切替バー */
+.subtab-bar {
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.subtab-pill {
+  background: #FFFFFF;
+  border: 2.5px solid #CBD5E1;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 900;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #CBD5E1;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.subtab-pill.active {
+  background: #FF8A3D;
+  border-color: #D45D14;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #D45D14;
+}
+
+.subtab-pill:active {
+  transform: translateY(2px);
+}
+
+/* Home Bottom Adventure Islands */
 .home-islands {
   position: relative;
   z-index: 2;
@@ -519,14 +566,18 @@ button {
   margin: 8px auto 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 14px;
+}
+
+.home-islands.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .island-card {
   position: relative;
   background: #FFFFFF;
-  border-radius: 26px;
-  padding: 18px 16px 18px;
+  border-radius: 24px;
+  padding: 16px 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -553,6 +604,11 @@ button {
   box-shadow: 0 7px 0 #E07024, 0 12px 24px rgba(224, 112, 36, 0.16);
 }
 
+.island-mirror {
+  border: 3.5px solid #5EEAD4;
+  box-shadow: 0 7px 0 #1B8378, 0 12px 24px rgba(27, 131, 120, 0.16);
+}
+
 .island-map {
   border: 3.5px solid #86EFAC;
   box-shadow: 0 7px 0 #269B52, 0 12px 24px rgba(38, 155, 82, 0.16);
@@ -565,26 +621,28 @@ button {
   border-radius: 999px;
   background: #F1F5F9;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .island-3d .island-badge { background: #E0F2FE; color: #0369A1; }
 .island-write .island-badge { background: #FFEDD5; color: #C2410C; }
+.island-mirror .island-badge { background: #CCFBF1; color: #0F766E; }
 .island-map .island-badge { background: #DCFCE7; color: #15803D; }
 
 .island-emoji {
-  font-size: 40px;
+  font-size: 38px;
   line-height: 1.15;
   margin-top: 2px;
 }
 
 .island-title {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 900;
   color: var(--ink);
 }
 
 .island-desc {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -2086,8 +2144,9 @@ button {
     gap: 16px;
   }
 
-  .home-islands {
-    grid-template-columns: 1fr;
+  .home-islands,
+  .home-islands.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .stage-prompt-row {
@@ -2111,6 +2170,15 @@ button {
   .equation-big {
     font-size: 30px;
   }
+}
+
+button.flower-dot {
+  padding: 0;
+  line-height: 1;
+}
+
+button.flower-dot:disabled {
+  cursor: default;
 }
 
 @media (max-width: 520px) {
