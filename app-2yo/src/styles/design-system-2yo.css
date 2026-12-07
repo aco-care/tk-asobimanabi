@@ -2428,11 +2428,20 @@ button {
   background: #FFFFFF;
   border: 4.5px solid #9CD4FA;
   border-radius: 30px;
-  padding: 8px;
-  display: grid;
-  place-items: center;
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
   touch-action: none;
   box-shadow: var(--shadow-soft);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.trace-board.demo {
+  border-color: #FFD166;
+  background: #FFFDF5;
 }
 
 .trace-board.done {
@@ -2440,18 +2449,81 @@ button {
   background: #FFF9FB;
 }
 
+.trace-board-bar {
+  flex-shrink: 0;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trace-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #FFF0BF;
+  border: 2.5px solid #FFB830;
+  color: #9A5B00;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  animation: gentleStartPulse 1.4s ease-in-out infinite;
+}
+
+.trace-demo-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #FFF6E0;
+  border: 2.5px solid #FFD166;
+  color: #8A5200;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #F0C05A;
+  transition: transform 0.12s ease;
+}
+
+.trace-demo-replay-btn:active {
+  transform: translateY(2px);
+}
+
 .trace-svg {
+  flex: 1;
+  min-height: 0;
+  margin: auto 0;
   width: 100%;
   height: 100%;
-  max-width: 340px;
-  max-height: 320px;
+  max-width: 330px;
+  max-height: 300px;
   touch-action: none;
+}
+
+.trace-svg.demo-locked {
+  pointer-events: none;
+}
+
+.trace-demo-sparkles {
+  animation: gentleStartPulse 0.7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .trace-guide-dot {
   animation: gentleStartPulse 1.3s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.stage2-after-actions button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* === 単元5：のりもの カード === */
