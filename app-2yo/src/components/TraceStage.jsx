@@ -89,9 +89,20 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const svgRef = useRef(null);
+  const hitPointsRef = useRef([]);
+  const strokeLockRef = useRef(false);
+  const finishTimerRef = useRef(null);
+
   const cfg = TRACE_NUMS[numKey];
   const currentStroke = cfg.strokes[strokeIdx];
   const isAllDone = completedStrokes.length >= cfg.strokes.length;
+
+  const clearFinishTimer = () => {
+    if (finishTimerRef.current) {
+      clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = null;
+    }
+  };
 
   const say = (display, speechText, moodDuring = 'talking', moodAfter = 'idle') => {
     setMascotSpeech(display);
@@ -106,6 +117,9 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
   };
 
   const resetTrace = (targetNum = numKey) => {
+    clearFinishTimer();
+    strokeLockRef.current = false;
+    hitPointsRef.current = [];
     setStrokeIdx(0);
     setHitPoints([]);
     setCompletedStrokes([]);
@@ -117,7 +131,10 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
 
   useEffect(() => {
     resetTrace(numKey);
-    return () => stopSpeaking();
+    return () => {
+      clearFinishTimer();
+      stopSpeaking();
+    };
   }, [numKey]);
 
   const toggleMute = () => {
@@ -137,57 +154,90 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
   };
 
   const checkTouch = (pt) => {
-    if (!pt || isAllDone || !currentStroke) return;
+    if (!pt || isAllDone || !currentStroke || strokeLockRef.current) return;
     const [x, y] = pt;
-    setTrail((prev) => [...prev.slice(-90), pt]);
+    setTrail((prev) => [...prev.slice(-110), pt]);
 
     const cps = currentStroke.checkpoints;
-    const nextHits = [...hitPoints];
+    const lastIdx = cps.length - 1;
+    const nextHits = [...hitPointsRef.current];
     let changed = false;
 
-    cps.forEach(([cx, cy], idx) => {
-      if (!nextHits.includes(idx)) {
-        const dist = Math.hypot(x - cx, y - cy);
-        // 2歳児の指でもおおらかに反応する広い当たり判定（46px）
-        if (dist <= 46) {
-          nextHits.push(idx);
+    // 書き順どおりに先頭から順番に通過させる（最後の点にしっかり届くまで終わらない）
+    while (nextHits.length < cps.length) {
+      const targetIdx = nextHits.length;
+      const isFinalPoint = targetIdx === lastIdx;
+      const [cx, cy] = cps[targetIdx];
+      const dist = Math.hypot(x - cx, y - cy);
+
+      // 途中点は2歳児の指にやさしい28px、最後の点は早すぎ終了を防ぐため20px
+      const hitRadius = isFinalPoint ? 20 : 28;
+
+      if (dist <= hitRadius) {
+        nextHits.push(targetIdx);
+        changed = true;
+        sfx.chime(nextHits.length);
+        continue;
+      }
+
+      // 素早く指を動かしたときの1点飛び救済（ただし最後の点は飛び越し不可）
+      if (!isFinalPoint && targetIdx + 1 < lastIdx) {
+        const [nx, ny] = cps[targetIdx + 1];
+        if (Math.hypot(x - nx, y - ny) <= 24) {
+          nextHits.push(targetIdx, targetIdx + 1);
           changed = true;
           sfx.chime(nextHits.length);
+          continue;
         }
       }
-    });
+      break;
+    }
 
     if (changed) {
+      hitPointsRef.current = nextHits;
       setHitPoints(nextHits);
-      // 75%以上のポイントを通過したら1画クリア！
-      if (nextHits.length >= Math.ceil(cps.length * 0.78)) {
-        const nextCompleted = [...completedStrokes, strokeIdx];
-        setCompletedStrokes(nextCompleted);
-        setHitPoints([]);
-        setTrail([]);
+
+      // 最後の点まで全部なぞり終えたときだけ1画クリア！
+      if (nextHits.length >= cps.length) {
+        strokeLockRef.current = true;
         setIsDrawing(false);
 
-        if (strokeIdx + 1 < cfg.strokes.length) {
-          setStrokeIdx(strokeIdx + 1);
-          sfx.praise();
-          say('じょうず！つぎは「2」を なぞろう！', cfg.speechStroke2, 'happy', 'idle');
-        } else {
-          sfx.fanfare();
-          onRecordDiscovery({
-            itemId: `trace_${numKey}`,
-            label: `すうじ「${numKey}」なぞり`,
-            rolls: true,
-            mode: 'trace',
-            pageRef: numKey === '4' ? 'p.21〜23' : 'p.24〜26',
-          });
-          say(`「${numKey}」なぞれたね！すごーい！`, cfg.speechDone, 'happy', 'happy');
-        }
+        const finishedIdx = strokeIdx;
+        const activeNum = numKey;
+        const activeCfg = cfg;
+
+        clearFinishTimer();
+        // 最後の点まで線が引かれた様子を一瞬見せてからオレンジ確定へ
+        finishTimerRef.current = setTimeout(() => {
+          finishTimerRef.current = null;
+          hitPointsRef.current = [];
+          setCompletedStrokes((prev) => (prev.includes(finishedIdx) ? prev : [...prev, finishedIdx]));
+          setHitPoints([]);
+          setTrail([]);
+          strokeLockRef.current = false;
+
+          if (finishedIdx + 1 < activeCfg.strokes.length) {
+            setStrokeIdx(finishedIdx + 1);
+            sfx.praise();
+            say('じょうず！つぎは「2」を なぞろう！', activeCfg.speechStroke2, 'happy', 'idle');
+          } else {
+            sfx.fanfare();
+            onRecordDiscovery({
+              itemId: `trace_${activeNum}`,
+              label: `すうじ「${activeNum}」なぞり`,
+              rolls: true,
+              mode: 'trace',
+              pageRef: activeNum === '4' ? 'p.21〜23' : 'p.24〜26',
+            });
+            say(`「${activeNum}」なぞれたね！すごーい！`, activeCfg.speechDone, 'happy', 'happy');
+          }
+        }, 180);
       }
     }
   };
 
   const handlePointerDown = (e) => {
-    if (isAllDone) return;
+    if (isAllDone || strokeLockRef.current) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setIsDrawing(true);
     setTrail([]);
@@ -195,7 +245,7 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
   };
 
   const handlePointerMove = (e) => {
-    if (!isDrawing || isAllDone) return;
+    if (!isDrawing || isAllDone || strokeLockRef.current) return;
     checkTouch(getSvgCoords(e));
   };
 
@@ -203,8 +253,8 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
     setIsDrawing(false);
   };
 
-  const nextCheckPt = !isAllDone && currentStroke
-    ? currentStroke.checkpoints.find((_, idx) => !hitPoints.includes(idx)) || currentStroke.checkpoints[0]
+  const nextCheckPt = !isAllDone && currentStroke && hitPoints.length < currentStroke.checkpoints.length
+    ? currentStroke.checkpoints[hitPoints.length]
     : null;
 
   return (
@@ -311,6 +361,22 @@ export default function TraceStage({ onRecordDiscovery, onCompleteSession, onGoH
                 opacity="0.72"
               />
             )}
+
+            {/* 現在の画のゴール位置（ここまでなぞる目印） */}
+            {!isAllDone && currentStroke && hitPoints.length < currentStroke.checkpoints.length - 1 && (() => {
+              const [gx, gy] = currentStroke.checkpoints[currentStroke.checkpoints.length - 1];
+              return (
+                <circle
+                  cx={gx}
+                  cy={gy}
+                  r="11"
+                  fill="#FFF7FA"
+                  stroke="#FF9BB0"
+                  strokeWidth="3"
+                  strokeDasharray="4 3"
+                />
+              );
+            })()}
 
             {/* 通過したお花マーク */}
             {!isAllDone && currentStroke && hitPoints.map((idx) => {

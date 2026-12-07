@@ -333,13 +333,6 @@ export default function App() {
       {/* === 3. おしまい・はなまる お祝い画面 === */}
       {screen === 'celebrate' && (
         <div className="celebrate2-screen">
-          <div className="bubbles2-bg" aria-hidden="true">
-            <span className="bub b1"><Icon2yo name="flower" size={44} /></span>
-            <span className="bub b2"><Icon2yo name="sparkle" size={38} /></span>
-            <span className="bub b3"><Icon2yo name="flower" size={42} /></span>
-            <span className="bub b4"><Icon2yo name="sparkle" size={36} /></span>
-          </div>
-
           <div className="celebrate2-card">
             <Mascot2yo
               mood="celebrate"
