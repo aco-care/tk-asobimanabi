@@ -8,7 +8,6 @@ import WordPlayStage from './components/WordPlayStage';
 import CountingStage from './components/CountingStage';
 import TraceStage from './components/TraceStage';
 import VehicleStage from './components/VehicleStage';
-import ChopsticksStage from './components/ChopsticksStage';
 import ParentReflection from './components/ParentReflection';
 import {
   loadProgress2yo,
@@ -44,7 +43,6 @@ const NEXT_ACTIVITY_ORDER = [
   'counting_words',
   'trace_4_5',
   'vehicle_cards',
-  'chopsticks_life',
 ];
 
 export default function App() {
@@ -245,11 +243,11 @@ export default function App() {
             </section>
           </main>
 
-          {/* 9月テキスト 全6単元（すべてプレイ可能・統一SVGアイコン） */}
+          {/* 9月テキスト 全5単元（すべてプレイ可能・統一SVGアイコン） */}
           <section className="home2-section" aria-label="9月テキスト ぜんぶの あそび">
             <div className="section2-heading">
               <Icon2yo name="book" size={20} />
-              <span>9月テキストの あそび（ぜんぶ 6つ）</span>
+              <span>9月テキストの あそび（ぜんぶ 5つ）</span>
             </div>
             <div className="units2-grid">
               {curriculum.activities.map((act) => (
@@ -281,7 +279,7 @@ export default function App() {
         </div>
       )}
 
-      {/* === 2. 各あそび体験ステージ（全6単元すべて稼働！） === */}
+      {/* === 2. 各あそび体験ステージ（全5単元すべて稼働！） === */}
       {screen === 'play' && activeActivityId === 'shape_roll' && (
         <RollingStage
           initialMode={rollingStartMode}
@@ -317,14 +315,6 @@ export default function App() {
 
       {screen === 'play' && activeActivityId === 'vehicle_cards' && (
         <VehicleStage
-          onRecordDiscovery={handleRecordDiscovery}
-          onCompleteSession={handleCompleteSession}
-          onGoHome={() => setScreen('home')}
-        />
-      )}
-
-      {screen === 'play' && activeActivityId === 'chopsticks_life' && (
-        <ChopsticksStage
           onRecordDiscovery={handleRecordDiscovery}
           onCompleteSession={handleCompleteSession}
           onGoHome={() => setScreen('home')}

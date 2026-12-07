@@ -286,19 +286,18 @@ export default function ParentReflection({
     }
     map.trace_4 = { kind: 'icon', label: 'すうじ「4」なぞり', illustration: 'trace_45', unitId: 'trace_4_5' };
     map.trace_5 = { kind: 'icon', label: 'すうじ「5」なぞり', illustration: 'trace_45', unitId: 'trace_4_5' };
-    map.chop_onigiri = { kind: 'art', label: 'おはし（おにぎり）', illustration: 'onigiri', unitId: 'chopsticks_life' };
-    map.chop_mini_tomato = { kind: 'art', label: 'おはし（トマト）', illustration: 'mini_tomato', unitId: 'chopsticks_life' };
-    map.chop_broccoli = { kind: 'art', label: 'おはし（ブロッコリー）', illustration: 'broccoli', unitId: 'chopsticks_life' };
     return map;
   }, []);
 
-  // 6単元バランス集計（interestCounts + unitCompletions）
+  // 5単元バランス集計（interestCounts + unitCompletions、旧chop_*記録は除外）
   const unitStats = useMemo(() => {
     const countsByUnit = Object.fromEntries(UNIT_ORDER.map((id) => [id, 0]));
     for (const [itemId, cnt] of Object.entries(progress.interestCounts || {})) {
-      if (cnt > 0) {
+      if (cnt > 0 && !itemId.startsWith('chop_')) {
         const uid = resolveUnitId({ itemId });
-        countsByUnit[uid] = (countsByUnit[uid] || 0) + cnt;
+        if (countsByUnit[uid] !== undefined) {
+          countsByUnit[uid] += cnt;
+        }
       }
     }
     const completions = progress.unitCompletions || {};
@@ -319,11 +318,11 @@ export default function ParentReflection({
   );
   const maxUnitTouches = useMemo(() => Math.max(1, ...unitStats.map((u) => u.touches)), [unitStats]);
 
-  // 興味ランキング TOP5（純粋な横棒グラフ用・反復文章なし）
+  // 興味ランキング TOP5（純粋な横棒グラフ用・反復文章なし・旧chop_*記録は除外）
   const topInterests = useMemo(() => {
     const counts = progress.interestCounts || {};
     return Object.entries(counts)
-      .filter(([, count]) => count > 0)
+      .filter(([id, count]) => count > 0 && !id.startsWith('chop_'))
       .sort((a, b) => b[1] - a[1])
       .slice(0, 5)
       .map(([id, count]) => {
@@ -451,7 +450,12 @@ export default function ParentReflection({
   const dailyDone = Math.min(progress.todayPlays || 0, progress.todayTarget || 3);
   const dailyTarget = progress.todayTarget || 3;
   const dailyComplete = dailyDone >= dailyTarget;
-  const allLogs = progress.recentDiscoveries || [];
+  const allLogs = (progress.recentDiscoveries || []).filter(
+    (d) =>
+      d.activityId !== 'chopsticks_life' &&
+      d.mode !== 'chopsticks' &&
+      !(typeof d.itemId === 'string' && d.itemId.startsWith('chop_'))
+  );
   const visibleLogs = showAllLogs ? allLogs.slice(0, 20) : allLogs.slice(0, 5);
 
   return (
@@ -530,7 +534,7 @@ export default function ParentReflection({
                   <span className="p2-metric-lbl">体験単元</span>
                   <strong className="p2-metric-val">
                     {exploredUnitsCount}
-                    <small>/6</small>
+                    <small>/5</small>
                   </strong>
                 </div>
               </div>
@@ -545,15 +549,15 @@ export default function ParentReflection({
             </div>
           </section>
 
-          {/* B. 6単元バランス グラフ（左：6角形レーダー / 右：単元別ミニ横棒） */}
-          <section className="p2-card" aria-label="6単元バランス グラフ">
+          {/* B. 5単元バランス グラフ（左：5角形レーダー / 右：単元別ミニ横棒） */}
+          <section className="p2-card" aria-label="5単元バランス グラフ">
             <div className="p2-card-head">
               <h2>
                 <Icon2yo name="chart" size={18} />
-                <span>6単元バランス</span>
+                <span>5単元バランス</span>
               </h2>
               <span className="p2-pill-stat">
-                {exploredUnitsCount}/6単元 · 計{totalTouches}回
+                {exploredUnitsCount}/5単元 · 計{totalTouches}回
               </span>
             </div>
 
@@ -719,10 +723,10 @@ export default function ParentReflection({
                 </article>
                 <article className="p2-tip-item">
                   <div className="p2-tip-head">
-                    <Icon2yo name="chopsticks" size={18} />
-                    <strong>9月の体験学習：おはしの持ち方</strong>
+                    <Icon2yo name="counting" size={18} />
+                    <strong>日常で「いちわ・いっぴき」と楽しく数えよう</strong>
                   </div>
-                  <p>まずはごはんの最初のひと口だけ楽しく挑戦し、持てたことをたっぷり褒めてあげましょう。</p>
+                  <p>お散歩や絵本を見ながら「うさぎ いちわ」「さかな いっぴき」と声に出して繰り返すと自然に耳になじみます。</p>
                 </article>
               </div>
             )}
@@ -755,7 +759,7 @@ export default function ParentReflection({
             <div className="p2-card-head">
               <h2>
                 <Icon2yo name="book" size={18} />
-                <span>2歳児・後期（9月）全6単元</span>
+                <span>2歳児・後期（9月）全5単元</span>
               </h2>
               <span className="p2-pill-stat">p.2〜p.35準拠</span>
             </div>

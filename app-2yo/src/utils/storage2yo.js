@@ -48,14 +48,6 @@ export const UNIT_META = {
     bgSoft: '#FFF8E6',
     defaultPageRef: '9月カード',
   },
-  chopsticks_life: {
-    id: 'chopsticks_life',
-    shortName: 'おはし',
-    fullShort: 'おはし体験',
-    color: '#9B7BF7',
-    bgSoft: '#F4F0FF',
-    defaultPageRef: '9月体験',
-  },
 };
 
 export const UNIT_ORDER = [
@@ -64,10 +56,9 @@ export const UNIT_ORDER = [
   'counting_words',
   'trace_4_5',
   'vehicle_cards',
-  'chopsticks_life',
 ];
 
-/** itemId / mode / activityId から6単元IDを決定的に解決（既存データ完全互換） */
+/** itemId / mode / activityId から5単元IDを決定的に解決（既存データ完全互換） */
 export function resolveUnitId({ activityId, mode, itemId } = {}) {
   if (activityId && UNIT_META[activityId]) return activityId;
 
@@ -76,7 +67,6 @@ export function resolveUnitId({ activityId, mode, itemId } = {}) {
     if (mode === 'counting') return 'counting_words';
     if (mode === 'trace') return 'trace_4_5';
     if (mode === 'vehicles') return 'vehicle_cards';
-    if (mode === 'chopsticks') return 'chopsticks_life';
     if (mode === 'everyday' || mode === 'shapes' || mode === 'playground') return 'shape_roll';
   }
 
@@ -85,7 +75,6 @@ export function resolveUnitId({ activityId, mode, itemId } = {}) {
     if (itemId.startsWith('count_')) return 'counting_words';
     if (itemId.startsWith('trace_')) return 'trace_4_5';
     if (itemId.startsWith('veh_')) return 'vehicle_cards';
-    if (itemId.startsWith('chop_')) return 'chopsticks_life';
   }
 
   return 'shape_roll';
@@ -106,7 +95,6 @@ const DEFAULT_DEMO_STATE = {
     counting_words: 1,
     trace_4_5: 1,
     vehicle_cards: 2,
-    chopsticks_life: 0,
   },
   interestCounts: {
     watermelon_whole: 5,
@@ -117,14 +105,13 @@ const DEFAULT_DEMO_STATE = {
     count_usagi: 4,
     count_ushi: 2,
     trace_4: 3,
-    veh_patrol: 6,
+    veh_patrol_car: 6,
     veh_shinkansen: 4,
-    chop_onigiri: 2,
   },
   recentDiscoveries: [
     {
       id: 'demo-1',
-      itemId: 'veh_patrol',
+      itemId: 'veh_patrol_car',
       activityId: 'vehicle_cards',
       label: 'パトカー',
       rolls: true,
@@ -221,7 +208,6 @@ function classifyAction(unitId, { rolls, isRepeat, mode }) {
   if (unitId === 'counting_words') return { action: 'counted', note: 'かぞえ' };
   if (unitId === 'trace_4_5') return { action: 'traced', note: 'なぞり完了' };
   if (unitId === 'vehicle_cards') return { action: 'touched', note: 'カード' };
-  if (unitId === 'chopsticks_life') return { action: 'practiced', note: 'おはし' };
   return { action: 'touched', note: 'たいけん' };
 }
 
