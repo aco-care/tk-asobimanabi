@@ -113,6 +113,7 @@ export default function App() {
     setLastSession(sessionInfo);
     setProgress((prev) =>
       recordSessionComplete(prev, {
+        activityId: sessionInfo.activityId || 'shape_roll',
         modeLabel: sessionInfo.modeLabel,
         sticker: sessionInfo.icon || 'flower',
       })

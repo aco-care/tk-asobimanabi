@@ -226,9 +226,10 @@ export default function RollingStage({
     } else {
       const modeObj = rollingData.modes.find((m) => m.id === mode);
       onCompleteSession({
+        activityId: 'shape_roll',
         mode,
-        modeLabel: modeObj ? `${modeObj.emoji} ${modeObj.shortLabel}` : 'ころころ かたち',
-        sticker: mode === 'shapes' ? '🔵' : '🍉',
+        modeLabel: modeObj ? modeObj.shortLabel : 'ころころ かたち',
+        sticker: 'shape_roll',
         roundsCount: rounds.length,
       });
     }

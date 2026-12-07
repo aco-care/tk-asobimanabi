@@ -202,6 +202,56 @@ export default function Icon2yo({ name, size = 28, className = '' }) {
           <path d="M54 16 L33 20 L33 52 L54 48 Z" fill="#E8F6FF" stroke={stroke} strokeWidth="3.6" strokeLinejoin="round" />
         </g>
       )}
+
+      {name === 'shield' && (
+        <g>
+          <path d="M32 8 L52 16 V32 C52 45 43 53 32 58 C21 53 12 45 12 32 V16 Z" fill="#E7F9EC" stroke={stroke} strokeWidth="3.8" strokeLinejoin="round" />
+          <path d="M23 32 L29 38 L42 25" fill="none" stroke="#38B261" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+
+      {name === 'clock' && (
+        <g>
+          <circle cx="32" cy="32" r="22" fill="#FFF7EB" stroke={stroke} strokeWidth="3.8" />
+          <path d="M32 19 V32 L41 37" fill="none" stroke="#FF823A" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="32" r="3" fill={stroke} />
+        </g>
+      )}
+
+      {name === 'warning' && (
+        <g>
+          <path d="M32 10 L55 52 H9 Z" fill="#FFE8A3" stroke={stroke} strokeWidth="3.8" strokeLinejoin="round" />
+          <line x1="32" y1="25" x2="32" y2="39" stroke="#D14362" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="32" cy="46" r="3" fill="#D14362" />
+        </g>
+      )}
+
+      {name === 'bulb' && (
+        <g>
+          <path d="M32 10 C21 10 14 18 14 27 C14 34 18 39 23 42 V48 H41 V42 C46 39 50 34 50 27 C50 18 43 10 32 10 Z" fill="#FFE899" stroke={stroke} strokeWidth="3.6" strokeLinejoin="round" />
+          <line x1="25" y1="54" x2="39" y2="54" stroke={stroke} strokeWidth="4" strokeLinecap="round" />
+          <path d="M26 24 C27 19 31 17 35 18" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
+        </g>
+      )}
+
+      {name === 'chevron' && (
+        <path d="M20 26 L32 38 L44 26" fill="none" stroke={stroke} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+
+      {name === 'check' && (
+        <g>
+          <circle cx="32" cy="32" r="22" fill="#48C78E" stroke={stroke} strokeWidth="3.4" />
+          <path d="M21 33 L29 41 L44 24" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+
+      {name === 'chart' && (
+        <g>
+          <rect x="12" y="34" width="10" height="20" rx="3.5" fill="#58B4F5" stroke={stroke} strokeWidth="3.2" />
+          <rect x="27" y="22" width="10" height="32" rx="3.5" fill="#FF9457" stroke={stroke} strokeWidth="3.2" />
+          <rect x="42" y="12" width="10" height="42" rx="3.5" fill="#FF758F" stroke={stroke} strokeWidth="3.2" />
+        </g>
+      )}
     </svg>
   );
 }
