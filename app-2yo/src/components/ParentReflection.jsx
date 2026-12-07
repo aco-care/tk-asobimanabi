@@ -232,6 +232,7 @@ function UnitRadarChart({ unitStats }) {
 export default function ParentReflection({
   progress,
   onClose,
+  onSaveP36Memo,
   onResetProgress,
   onRestoreDemo,
 }) {
@@ -250,11 +251,21 @@ export default function ParentReflection({
   const [tipsOpen, setTipsOpen] = useState(false);
   const [diag, setDiag] = useState(null);
 
+  // === 2b. テキストp.36「後期のふりかえり・次のもくひょう」記入状態 ===
+  const [p36Reflection, setP36Reflection] = useState(() => progress.p36Reflection || '');
+  const [p36NextGoal, setP36NextGoal] = useState(() => progress.p36NextGoal || '');
+  const [p36Saved, setP36Saved] = useState(false);
+
   // === 3. 2段階リセット保護モーダル状態 ===
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [resetProblem, setResetProblem] = useState(() => generateResetChallenge());
   const [resetInput, setResetInput] = useState('');
   const [resetError, setResetError] = useState('');
+
+  useEffect(() => {
+    setP36Reflection(progress.p36Reflection || '');
+    setP36NextGoal(progress.p36NextGoal || '');
+  }, [progress.p36Reflection, progress.p36NextGoal]);
 
   useEffect(() => {
     if (cooldownSec <= 0) return undefined;
@@ -732,6 +743,59 @@ export default function ParentReflection({
             )}
           </section>
 
+          {/* E2. テキスト p.36「後期のふりかえり・次のもくひょう」記入欄 */}
+          <section className="p2-card p2-p36-card" aria-label="テキストp.36 ふりかえりと次のもくひょう">
+            <div className="p2-card-head">
+              <h2>
+                <Icon2yo name="book" size={18} />
+                <span>後期のふりかえり・次のもくひょう</span>
+              </h2>
+              <span className="p2-pill-stat">テキスト p.36</span>
+            </div>
+            <div className="p2-p36-fields">
+              <label className="p2-p36-label">
+                <span>◆ ふりかえり（感想・難しかったこと）</span>
+                <textarea
+                  rows={2}
+                  value={p36Reflection}
+                  onChange={(e) => {
+                    setP36Reflection(e.target.value);
+                    setP36Saved(false);
+                  }}
+                  placeholder="例：スイカや円すいを何度も転がして喜んでいました。"
+                />
+              </label>
+              <label className="p2-p36-label">
+                <span>◆ 次のもくひょう（次に身につけたいこと）</span>
+                <textarea
+                  rows={2}
+                  value={p36NextGoal}
+                  onChange={(e) => {
+                    setP36NextGoal(e.target.value);
+                    setP36Saved(false);
+                  }}
+                  placeholder="例：は行・ま行の絵とことばを声に出して一緒に読む。"
+                />
+              </label>
+              <div className="p2-p36-actions">
+                <span className="p2-p36-status">
+                  {p36Saved ? 'この端末に保存しました' : '先生・保護者の方とご記入ください'}
+                </span>
+                <button
+                  type="button"
+                  className="btn2-primary p2-p36-save"
+                  onClick={() => {
+                    sfx.tap();
+                    onSaveP36Memo?.({ reflection: p36Reflection, nextGoal: p36NextGoal });
+                    setP36Saved(true);
+                  }}
+                >
+                  メモを保存
+                </button>
+              </div>
+            </div>
+          </section>
+
           {/* F. データ管理フッター（リセットは2段階モーダル必須） */}
           <div className="p2-util-footer">
             <button
@@ -761,7 +825,7 @@ export default function ParentReflection({
                 <Icon2yo name="book" size={18} />
                 <span>2歳児・後期（9月）全5単元</span>
               </h2>
-              <span className="p2-pill-stat">p.2〜p.35準拠</span>
+              <span className="p2-pill-stat">p.2〜p.36準拠</span>
             </div>
             <div className="goal2-chips">
               {curriculum.ageGoalsFromBook.map((g, i) => (

@@ -431,5 +431,67 @@
       "rollStyle": "none",
       "rolls": false
     }
-  ]
+  ],
+  "textbookPages": {
+    "everyday": [
+      {
+        "page": "p.32",
+        "questions": [
+          { "roundId": "roll-pencil", "flip": false },
+          { "roundId": "roll-bottle", "flip": false },
+          { "roundId": "roll-soccer", "flip": false },
+          { "roundId": "roll-baseball", "flip": false },
+          { "roundId": "roll-pencil", "flip": false },
+          { "roundId": "roll-watermelon", "flip": true },
+          { "roundId": "roll-watermelon", "flip": false },
+          { "roundId": "roll-can", "flip": false },
+          { "roundId": "roll-baseball", "flip": true }
+        ]
+      },
+      {
+        "page": "p.33",
+        "questions": [
+          { "roundId": "roll-baseball", "flip": false },
+          { "roundId": "roll-pencil", "flip": false },
+          { "roundId": "roll-bottle", "flip": true },
+          { "roundId": "roll-baseball", "flip": true },
+          { "roundId": "roll-bottle", "flip": false },
+          { "roundId": "roll-soccer", "flip": false },
+          { "roundId": "roll-watermelon", "flip": false },
+          { "roundId": "roll-pencil", "flip": true },
+          { "roundId": "roll-watermelon", "flip": true }
+        ]
+      }
+    ],
+    "shapes": [
+      {
+        "page": "p.34",
+        "questions": [
+          { "roundId": "roll-cylinder-cube", "flip": false },
+          { "roundId": "roll-circle-triangle", "flip": false },
+          { "roundId": "roll-cone-prism", "flip": false },
+          { "roundId": "roll-circle-square", "flip": false },
+          { "roundId": "roll-cylinder-cube", "flip": true },
+          { "roundId": "roll-cone-prism", "flip": true },
+          { "roundId": "roll-circle-square", "flip": true },
+          { "roundId": "roll-cylinder-cube", "flip": false },
+          { "roundId": "roll-circle-triangle", "flip": true }
+        ]
+      },
+      {
+        "page": "p.35",
+        "questions": [
+          { "roundId": "roll-cone-prism", "flip": false },
+          { "roundId": "roll-cylinder-cube", "flip": true },
+          { "roundId": "roll-circle-triangle", "flip": true },
+          { "roundId": "roll-circle-square", "flip": true },
+          { "roundId": "roll-cylinder-cube", "flip": false },
+          { "roundId": "roll-cone-prism", "flip": true },
+          { "roundId": "roll-circle-triangle", "flip": false },
+          { "roundId": "roll-circle-square", "flip": false },
+          { "roundId": "roll-cone-prism", "flip": false }
+        ]
+      }
+    ]
+  }
 }

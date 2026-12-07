@@ -25,12 +25,10 @@ export default function RollingStage({
   onGoHome,
 }) {
   const [mode, setMode] = useState(initialMode); // 'everyday' | 'shapes' | 'playground'
+  const [pageIdx, setPageIdx] = useState(0); // 0: p.32/p.34, 1: p.33/p.35
   const [roundIdx, setRoundIdx] = useState(0);
   const [mutedUi, setMutedUi] = useState(() => isMuted());
 
-  // ラウンド内状態：
-  // activePreview = いま最後に触ったアイテム（転がる／転がらない関係なく常に3Dステージへ表示！）
-  // hasFoundRoller = このラウンドで転がるものを見つけたか（「つぎへ」解放フラグ）
   const [ploppedIds, setPloppedIds] = useState([]);
   const [plopAnimId, setPlopAnimId] = useState(null);
   const [activePreview, setActivePreview] = useState(null);
@@ -50,10 +48,39 @@ export default function RollingStage({
   const nudgeTimerRef = useRef(null);
   const lockTapRef = useRef(false);
 
-  const rounds = useMemo(
-    () => rollingData.rounds.filter((r) => r.mode === mode),
+  const roundMap = useMemo(() => {
+    const m = {};
+    for (const r of rollingData.rounds) m[r.id] = r;
+    return m;
+  }, []);
+
+  const pagesForMode = useMemo(
+    () => (mode === 'playground' ? [] : rollingData.textbookPages?.[mode] || []),
     [mode]
   );
+
+  const currentPageObj = pagesForMode[pageIdx] || pagesForMode[0] || null;
+
+  // テキスト原典（p.32/33/34/35 各9問・左右配置も完全一致）のラウンド列を生成
+  const rounds = useMemo(() => {
+    if (mode === 'playground' || !currentPageObj) return [];
+    return currentPageObj.questions
+      .map((q, qIdx) => {
+        const base = roundMap[q.roundId];
+        if (!base) return null;
+        const choices = q.flip ? [base.choices[1], base.choices[0]] : [base.choices[0], base.choices[1]];
+        const promptSpeech = `${choices[0].speechLabel}と、${choices[1].speechLabel}！ころころ転がるのは、どっちかな？`;
+        return {
+          ...base,
+          instanceId: `${currentPageObj.page}-q${qIdx + 1}-${q.roundId}`,
+          pageRef: currentPageObj.page,
+          choices,
+          promptSpeech,
+        };
+      })
+      .filter(Boolean);
+  }, [mode, currentPageObj, roundMap]);
+
   const currentRound = mode === 'playground' ? null : rounds[roundIdx] || rounds[0];
 
   const say = (display, speechText, moodDuring = 'talking', moodAfter = 'idle') => {
@@ -99,14 +126,22 @@ export default function RollingStage({
       if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
       stopSpeaking();
     };
-  }, [mode, roundIdx]);
+  }, [mode, pageIdx, roundIdx]);
 
   const handleModeSwitch = (nextMode) => {
     sfx.tap();
     stopSpeaking();
     setMode(nextMode);
+    setPageIdx(0);
     setRoundIdx(0);
     setPgActiveItem(null);
+  };
+
+  const handlePageSwitch = (nextPageIdx) => {
+    sfx.tap();
+    stopSpeaking();
+    setPageIdx(nextPageIdx);
+    setRoundIdx(0);
   };
 
   const toggleMute = () => {
@@ -223,6 +258,13 @@ export default function RollingStage({
     stopSpeaking();
     if (roundIdx + 1 < rounds.length) {
       setRoundIdx((i) => i + 1);
+    } else if (pageIdx + 1 < pagesForMode.length) {
+      setPageIdx((p) => p + 1);
+      setRoundIdx(0);
+    } else if (mode === 'everyday') {
+      setMode('shapes');
+      setPageIdx(0);
+      setRoundIdx(0);
     } else {
       const modeObj = rollingData.modes.find((m) => m.id === mode);
       onCompleteSession({
@@ -234,6 +276,15 @@ export default function RollingStage({
       });
     }
   };
+
+  const nextActionLabel =
+    roundIdx + 1 < rounds.length
+      ? 'つぎへ'
+      : pageIdx + 1 < pagesForMode.length
+        ? `${pagesForMode[pageIdx + 1].page} へ`
+        : mode === 'everyday'
+          ? 'かたち（p.34）へ'
+          : 'はなまるへ';
 
   const handlePlaygroundTap = (item) => {
     setPgActiveItem(item);
@@ -298,27 +349,41 @@ export default function RollingStage({
         </button>
       </header>
 
-      {/* 2行目：ピヨたま声かけ ＋ お花プログレス */}
+      {/* 2行目：ピヨたま声かけ ＋ ページ切替＆お花プログレス（全9問） */}
       <section className="stage2-mascot-strip">
         <Mascot2yo
           mood={mascotMood}
-          size={64}
+          size={58}
           compact
           isSpeaking={isSpeaking}
           speech={mascotSpeech}
           onClick={handleMascotTap}
         />
         {mode !== 'playground' && currentRound && (
-          <div className="round2-mini-dots" aria-label={`${roundIdx + 1}ばんめ / ぜんぶで ${rounds.length}こ`}>
-            {rounds.map((r, i) => {
-              const done = i < roundIdx || (i === roundIdx && hasFoundRoller);
-              const active = i === roundIdx;
-              return (
-                <span key={r.id} className="mini-dot-icon">
-                  <Icon2yo name={done ? 'flower' : active ? 'bud' : 'sprout'} size={20} />
-                </span>
-              );
-            })}
+          <div className="rolling-progress-row">
+            <div className="word-page-pills">
+              {pagesForMode.map((pg, idx) => (
+                <button
+                  key={pg.page}
+                  type="button"
+                  className={`page-pill-mini ${pageIdx === idx ? 'active' : ''}`}
+                  onClick={() => handlePageSwitch(idx)}
+                >
+                  {pg.page}
+                </button>
+              ))}
+            </div>
+            <div className="round2-mini-dots" aria-label={`${roundIdx + 1}ばんめ / ぜんぶで ${rounds.length}こ`}>
+              {rounds.map((r, i) => {
+                const done = i < roundIdx || (i === roundIdx && hasFoundRoller);
+                const active = i === roundIdx;
+                return (
+                  <span key={r.instanceId} className="mini-dot-icon">
+                    <Icon2yo name={done ? 'flower' : active ? 'bud' : 'sprout'} size={16} />
+                  </span>
+                );
+              })}
+            </div>
           </div>
         )}
       </section>
@@ -336,7 +401,7 @@ export default function RollingStage({
 
               return (
                 <button
-                  key={choice.id}
+                  key={`${currentRound.instanceId}-${choice.id}`}
                   type="button"
                   className={[
                     'choice2-card',
@@ -355,7 +420,11 @@ export default function RollingStage({
                     <span className="choice2-reaction-pill pill-plop">ぺたっ！</span>
                   )}
                   {isRollerFound && (
-                    <span className="choice2-reaction-pill pill-roll">ころころ！</span>
+                    <>
+                      <span className="choice2-reaction-pill pill-roll">ころころ！</span>
+                      {/* テキスト「ころがる ほうに まるを つけましょう」の赤い大きな ○ スタンプ */}
+                      <span className="choice2-red-circle" aria-hidden="true" />
+                    </>
                   )}
                   <div className="choice2-illu-wrap">
                     <Item3DThumb kind={choice.illustration} size={hasFoundRoller ? 62 : 124} alt={choice.label} />
@@ -402,8 +471,8 @@ export default function RollingStage({
                 onClick={handleNext}
                 disabled={!nextReady}
               >
-                <span>{roundIdx + 1 < rounds.length ? 'つぎへ' : 'はなまるへ'}</span>
-                <Icon2yo name={roundIdx + 1 < rounds.length ? 'next' : 'hanamaru'} size={20} />
+                <span>{nextActionLabel}</span>
+                <Icon2yo name={nextActionLabel === 'はなまるへ' ? 'hanamaru' : 'next'} size={20} />
               </button>
             </div>
           )}

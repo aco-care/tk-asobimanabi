@@ -1,45 +1,128 @@
 {
+  "gojuonColumns": [
+    { "rowName": "あ行", "chars": ["あ", "い", "う", "え", "お"] },
+    { "rowName": "か行", "chars": ["か", "き", "く", "け", "こ"] },
+    { "rowName": "さ行", "chars": ["さ", "し", "す", "せ", "そ"] },
+    { "rowName": "た行", "chars": ["た", "ち", "つ", "て", "と"] },
+    { "rowName": "な行", "chars": ["な", "に", "ぬ", "ね", "の"] },
+    { "rowName": "は行", "highlight": true, "chars": ["は", "ひ", "ふ", "へ", "ほ"] },
+    { "rowName": "ま行", "highlight": true, "chars": ["ま", "み", "む", "め", "も"] },
+    { "rowName": "や行", "chars": ["や", "", "ゆ", "", "よ"] },
+    { "rowName": "ら行", "chars": ["ら", "り", "る", "れ", "ろ"] },
+    { "rowName": "わ行", "chars": ["わ", "", "を", "", "ん"] }
+  ],
   "haRow": [
-    { "id": "hana", "kana": "は", "word": "はな", "speech": "は、花！きれいな花だね！", "page": "p.5・8" },
-    { "id": "hasami", "kana": "は", "word": "はさみ", "speech": "は、ハサミ！ちょきちょき！", "page": "p.5・10" },
-    { "id": "hako", "kana": "は", "word": "はこ", "speech": "は、箱！プレゼントの箱だね！", "page": "p.5・9" },
-    { "id": "hiza", "kana": "ひ", "word": "ひざ", "speech": "ひ、膝！みんなの膝はどこかな？", "page": "p.5・10" },
-    { "id": "hiji", "kana": "ひ", "word": "ひじ", "speech": "ひ、肘！うでの肘だよ！", "page": "p.5・9" },
-    { "id": "hi", "kana": "ひ", "word": "ひ", "speech": "ひ、火！あたたかい火だね！", "page": "p.5・8" },
-    { "id": "fue", "kana": "ふ", "word": "ふえ", "speech": "ふ、笛！ぴーっと鳴る笛だよ！", "page": "p.6・8" },
-    { "id": "fuyu", "kana": "ふ", "word": "ふゆ", "speech": "ふ、冬！ゆきだるまの冬だね！", "page": "p.6・9" },
+    { "id": "hana", "kana": "は", "word": "はな", "speech": "は、花！きれいな花だね！", "page": "p.5" },
+    { "id": "hasami", "kana": "は", "word": "はさみ", "speech": "は、ハサミ！ちょきちょき！", "page": "p.5" },
+    { "id": "hako", "kana": "は", "word": "はこ", "speech": "は、箱！プレゼントの箱だね！", "page": "p.5" },
+    { "id": "hiza", "kana": "ひ", "word": "ひざ", "speech": "ひ、膝！みんなの膝はどこかな？", "page": "p.5" },
+    { "id": "hiji", "kana": "ひ", "word": "ひじ", "speech": "ひ、肘！うでの肘だよ！", "page": "p.5" },
+    { "id": "hi", "kana": "ひ", "word": "ひ", "speech": "ひ、火！あたたかい火だね！", "page": "p.5" },
+
+    { "id": "fue", "kana": "ふ", "word": "ふえ", "speech": "ふ、笛！ぴーっと鳴る笛だよ！", "page": "p.6" },
+    { "id": "fuyu", "kana": "ふ", "word": "ふゆ", "speech": "ふ、冬！ゆきだるまの冬だね！", "page": "p.6" },
     { "id": "fuusen", "kana": "ふ", "word": "ふうせん", "speech": "ふ、風船！ふわふわ風船だね！", "page": "p.6" },
-    { "id": "futatsu", "kana": "ふ", "word": "ふたつ", "speech": "ふ、二つ！ぴーすで二つだよ！", "page": "p.7・10" },
-    { "id": "hebi", "kana": "へ", "word": "へび", "speech": "へ、蛇！にょろにょろ蛇さん！", "page": "p.6・8" },
+    { "id": "hebi", "kana": "へ", "word": "へび", "speech": "へ、蛇！にょろにょろ蛇さん！", "page": "p.6" },
     { "id": "hechima", "kana": "へ", "word": "へちま", "speech": "へ、ヘチマ！みどりのヘチマだよ！", "page": "p.6" },
     { "id": "heta", "kana": "へ", "word": "へた", "speech": "へ、ヘタ！トマトのヘタだよ！", "page": "p.6" },
-    { "id": "heya", "kana": "へ", "word": "へや", "speech": "へ、部屋！おうちの部屋だね！", "page": "p.9" },
-    { "id": "hei", "kana": "へ", "word": "へい", "speech": "へ、塀！れんがの塀だよ！", "page": "p.7・10" },
-    { "id": "hoshi", "kana": "ほ", "word": "ほし", "speech": "ほ、星！きらきらお星さま！", "page": "p.7・8" },
+
+    { "id": "hoshi", "kana": "ほ", "word": "ほし", "speech": "ほ、星！きらきらお星さま！", "page": "p.7" },
     { "id": "houseki", "kana": "ほ", "word": "ほうせき", "speech": "ほ、宝石！ぴかぴか宝石だね！", "page": "p.7" },
-    { "id": "hon", "kana": "ほ", "word": "ほん", "speech": "ほ、本！たのしい絵本だね！", "page": "p.7・9" },
-    { "id": "houki", "kana": "ほ", "word": "ほうき", "speech": "ほ、ほうき！おそうじほうきだよ！", "page": "p.7・10" }
+    { "id": "hon", "kana": "ほ", "word": "ほん", "speech": "ほ、本！たのしい絵本だね！", "page": "p.7" },
+    { "id": "futatsu", "kana": "ふ", "word": "ふたつ", "speech": "ふ、二つ！ぴーすで二つだよ！", "page": "p.7" },
+    { "id": "hei", "kana": "へ", "word": "へい", "speech": "へ、塀！れんがの塀だよ！", "page": "p.7" },
+    { "id": "houki", "kana": "ほ", "word": "ほうき", "speech": "ほ、ほうき！おそうじほうきだよ！", "page": "p.7" },
+
+    { "id": "heya", "kana": "へ", "word": "へや", "speech": "へ、部屋！おうちの部屋だね！", "page": "p.9", "cardHidden": true }
   ],
   "maRow": [
-    { "id": "maru", "kana": "ま", "word": "まる", "speech": "ま、丸！まんまるの丸だよ！", "page": "p.13・17" },
-    { "id": "mame", "kana": "ま", "word": "まめ", "speech": "ま、豆！ころころお豆さん！", "page": "p.13・16" },
-    { "id": "machi", "kana": "ま", "word": "まち", "speech": "ま、町！おうちがいっぱいの町だよ！", "page": "p.13・18" },
-    { "id": "matsumushi", "kana": "ま", "word": "まつむし", "speech": "ま、松虫！ちんちろりんって鳴くよ！", "page": "p.15" },
-    { "id": "mizu", "kana": "み", "word": "みず", "speech": "み、水！きらきらお水だね！", "page": "p.13・17" },
-    { "id": "michi", "kana": "み", "word": "みち", "speech": "み、道！まっすぐな道だよ！", "page": "p.13・16" },
-    { "id": "mikan", "kana": "み", "word": "みかん", "speech": "み、みかん！あまいみかんだね！", "page": "p.13・18" },
-    { "id": "mushi", "kana": "む", "word": "むし", "speech": "む、虫！てんとう虫さんだよ！", "page": "p.14・17" },
-    { "id": "mugi", "kana": "む", "word": "むぎ", "speech": "む、麦！ぱんのもとになる麦だよ！", "page": "p.14・16" },
+    { "id": "maru", "kana": "ま", "word": "まる", "speech": "ま、丸！まんまるの丸だよ！", "page": "p.13" },
+    { "id": "mame", "kana": "ま", "word": "まめ", "speech": "ま、豆！ころころお豆さん！", "page": "p.13" },
+    { "id": "machi", "kana": "ま", "word": "まち", "speech": "ま、町！おうちがいっぱいの町だよ！", "page": "p.13" },
+    { "id": "mizu", "kana": "み", "word": "みず", "speech": "み、水！きらきらお水だね！", "page": "p.13" },
+    { "id": "michi", "kana": "み", "word": "みち", "speech": "み、道！まっすぐな道だよ！", "page": "p.13" },
+    { "id": "mikan", "kana": "み", "word": "みかん", "speech": "み、みかん！あまいみかんだね！", "page": "p.13" },
+
+    { "id": "mushi", "kana": "む", "word": "むし", "speech": "む、虫！てんとう虫さんだよ！", "page": "p.14" },
+    { "id": "mugi", "kana": "む", "word": "むぎ", "speech": "む、麦！ぱんのもとになる麦だよ！", "page": "p.14" },
     { "id": "muki", "kana": "む", "word": "むき", "speech": "む、向き！ゆびさす向きだよ！", "page": "p.14" },
-    { "id": "mutsugorou", "kana": "む", "word": "むつごろう", "speech": "む、ムツゴロウ！かわいいお魚だよ！", "page": "p.15・18" },
     { "id": "me", "kana": "め", "word": "め", "speech": "め、目！ぱちぱちお目めだね！", "page": "p.14" },
-    { "id": "meiro", "kana": "め", "word": "めいろ", "speech": "め、迷路！ぐるぐる迷路だよ！", "page": "p.14・17" },
-    { "id": "megane", "kana": "め", "word": "めがね", "speech": "め、眼鏡！おしゃれな眼鏡だね！", "page": "p.14・16" },
-    { "id": "medaka", "kana": "め", "word": "めだか", "speech": "め、メダカ！すいすい泳ぐメダカだよ！", "page": "p.15・18" },
-    { "id": "momo", "kana": "も", "word": "もも", "speech": "も、桃！あまくてピンクの桃だね！", "page": "p.15・17" },
-    { "id": "mochi", "kana": "も", "word": "もち", "speech": "も、餅！もちもち鏡餅だよ！", "page": "p.15・16" },
-    { "id": "momiji", "kana": "も", "word": "もみじ", "speech": "も、紅葉！あきの赤い紅葉だね！", "page": "p.15・18" }
+    { "id": "meiro", "kana": "め", "word": "めいろ", "speech": "め、迷路！ぐるぐる迷路だよ！", "page": "p.14" },
+    { "id": "megane", "kana": "め", "word": "めがね", "speech": "め、眼鏡！おしゃれな眼鏡だね！", "page": "p.14" },
+
+    { "id": "momo", "kana": "も", "word": "もも", "speech": "も、桃！あまくてピンクの桃だね！", "page": "p.15" },
+    { "id": "mochi", "kana": "も", "word": "もち", "speech": "も、餅！もちもち鏡餅だよ！", "page": "p.15" },
+    { "id": "momiji", "kana": "も", "word": "もみじ", "speech": "も、紅葉！あきの赤い紅葉だね！", "page": "p.15" },
+    { "id": "matsumushi", "kana": "ま", "word": "まつむし", "speech": "ま、松虫！ちんちろりんって鳴くよ！", "page": "p.15" },
+    { "id": "medaka", "kana": "め", "word": "めだか", "speech": "め、メダカ！すいすい泳ぐメダカだよ！", "page": "p.15" },
+    { "id": "mutsugorou", "kana": "む", "word": "むつごろう", "speech": "む、ムツゴロウ！かわいいお魚だよ！", "page": "p.15" }
   ],
+  "wordMatchPages": {
+    "ha": [
+      {
+        "page": "p.8",
+        "rightWords": ["hana", "hi", "fue", "hebi", "hoshi"],
+        "leftPics": ["fue", "hana", "hoshi", "hi", "hebi"]
+      },
+      {
+        "page": "p.9",
+        "rightWords": ["hako", "hiji", "fuyu", "heya", "hon"],
+        "leftPics": ["hon", "fuyu", "hiji", "hako", "heya"]
+      },
+      {
+        "page": "p.10",
+        "rightWords": ["hasami", "hiza", "futatsu", "hei", "houki"],
+        "leftPics": ["futatsu", "hiza", "houki", "hasami", "hei"]
+      }
+    ],
+    "ma": [
+      {
+        "page": "p.16",
+        "rightWords": ["mame", "michi", "mugi", "megane", "mochi"],
+        "leftPics": ["mugi", "mochi", "megane", "mame", "michi"]
+      },
+      {
+        "page": "p.17",
+        "rightWords": ["maru", "mizu", "mushi", "meiro", "momo"],
+        "leftPics": ["mushi", "maru", "meiro", "mizu", "momo"]
+      },
+      {
+        "page": "p.18",
+        "rightWords": ["machi", "mikan", "mutsugorou", "medaka", "momiji"],
+        "leftPics": ["machi", "mikan", "mutsugorou", "medaka", "momiji"]
+      }
+    ]
+  },
+  "kanaMatchPages": {
+    "ha": [
+      {
+        "page": "p.11",
+        "right": ["は", "ひ", "ふ", "へ", "ほ"],
+        "mid": ["へ", "は", "ふ", "ほ", "ひ"],
+        "left": ["ほ", "は", "ひ", "ふ", "へ"]
+      },
+      {
+        "page": "p.12",
+        "right": ["は", "ひ", "ふ", "へ", "ほ"],
+        "mid": ["ほ", "ふ", "ひ", "へ", "は"],
+        "left": ["へ", "は", "ふ", "ひ", "ほ"]
+      }
+    ],
+    "ma": [
+      {
+        "page": "p.19",
+        "right": ["ま", "み", "む", "め", "も"],
+        "mid": ["ま", "み", "も", "め", "む"],
+        "left": ["み", "ま", "め", "む", "も"]
+      },
+      {
+        "page": "p.20",
+        "right": ["ま", "み", "む", "め", "も"],
+        "mid": ["み", "も", "む", "ま", "め"],
+        "left": ["め", "み", "む", "も", "ま"]
+      }
+    ]
+  },
   "haChars": ["は", "ひ", "ふ", "へ", "ほ"],
   "maChars": ["ま", "み", "む", "め", "も"]
 }

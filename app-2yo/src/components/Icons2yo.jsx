@@ -172,8 +172,19 @@ export default function Icon2yo({ name, size = 28, className = '' }) {
 
       {name === 'trace_45' && (
         <g>
-          <rect x="10" y="10" width="44" height="44" rx="14" fill="#E8F6FF" stroke="#58B4F5" strokeWidth="4" />
-          <text x="32" y="42" textAnchor="middle" fill="#2482C7" fontSize="29" fontWeight="900" fontFamily="sans-serif">45</text>
+          <rect x="8" y="8" width="48" height="48" rx="14" fill="#E8F6FF" stroke="#58B4F5" strokeWidth="3.6" />
+          {/* 太い点線のなぞり道（4の形） */}
+          <path d="M32 16 L18 37 H38" fill="none" stroke="#FF9457" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 0" opacity="0.35" />
+          <path d="M32 16 L18 37 H38" fill="none" stroke="#2482C7" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 5" />
+          <line x1="32" y1="26" x2="32" y2="48" stroke="#2482C7" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="5 5" />
+          {/* かわいいクレヨン */}
+          <g transform="translate(36 22) rotate(32)">
+            <rect x="0" y="6" width="11" height="22" rx="3" fill="#FF758F" stroke={stroke} strokeWidth="2.8" />
+            <polygon points="0,6 11,6 5.5,-3" fill="#FFD166" stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" />
+            <line x1="2" y1="14" x2="9" y2="14" stroke="#FFFFFF" strokeWidth="2.5" />
+          </g>
+          {/* きらきら星 */}
+          <path d="M16 17 L18 13 L20 17 L24 19 L20 21 L18 25 L16 21 L12 19 Z" fill="#FFD166" stroke="#D97706" strokeWidth="1.4" />
         </g>
       )}
 

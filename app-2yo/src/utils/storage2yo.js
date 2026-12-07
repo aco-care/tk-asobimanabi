@@ -289,6 +289,17 @@ export function recordSessionComplete(
   return next;
 }
 
+export function saveP36Memo(currentState, { reflection = '', nextGoal = '' }) {
+  const next = {
+    ...currentState,
+    p36Reflection: reflection,
+    p36NextGoal: nextGoal,
+    p36UpdatedAt: Date.now(),
+  };
+  saveProgress2yo(next);
+  return next;
+}
+
 export function resetProgress2yo() {
   const fresh = {
     todayPlays: 0,
@@ -302,6 +313,8 @@ export function resetProgress2yo() {
     unitCompletions: {},
     interestCounts: {},
     recentDiscoveries: [],
+    p36Reflection: '',
+    p36NextGoal: '',
   };
   saveProgress2yo(fresh);
   return fresh;
