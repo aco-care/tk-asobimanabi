@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import curriculum from '../data/curriculum-2yo.json';
 import rollingData from '../data/rolling-activity.json';
-import { RollingIllustration } from './Illustrations2yo';
+import Item3DThumb from './Item3DThumb';
 import { sfx, speak, getAudioDiagnostics } from '../utils/speech2yo';
 
 /**
@@ -197,7 +197,7 @@ export default function ParentReflection({
                   {topInterests.map((item) => (
                     <div key={item.id} className="interest-row">
                       <div className="interest-thumb">
-                        <RollingIllustration kind={item.illustration} size={52} />
+                        <Item3DThumb kind={item.illustration} size={52} alt={item.label} />
                       </div>
                       <div className="interest-info">
                         <strong>{item.label}</strong>

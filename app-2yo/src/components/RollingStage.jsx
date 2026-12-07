@@ -3,7 +3,7 @@ import rollingData from '../data/rolling-activity.json';
 import Mascot2yo from './Mascot2yo';
 import PhraseText from './PhraseText';
 import Rolling3DStage from './Rolling3DStage';
-import { RollingIllustration } from './Illustrations2yo';
+import Item3DThumb from './Item3DThumb';
 import { speak, stopSpeaking, sfx, isMuted, setMuted } from '../utils/speech2yo';
 
 const NUDGE_MESSAGES = [
@@ -354,7 +354,7 @@ export default function RollingStage({
                     <span className="choice2-reaction-pill pill-roll">✨ ころころ！</span>
                   )}
                   <div className="choice2-illu-wrap">
-                    <RollingIllustration kind={choice.illustration} size={hasFoundRoller ? 58 : 118} />
+                    <Item3DThumb kind={choice.illustration} size={hasFoundRoller ? 62 : 124} alt={choice.label} />
                   </div>
                   <div className="choice2-label">{choice.label}</div>
                 </button>
@@ -443,7 +443,7 @@ export default function RollingStage({
                 className={`pg2-tile ${pgActiveItem?.id === item.id ? 'active' : ''}`}
                 onClick={() => handlePlaygroundTap(item)}
               >
-                <RollingIllustration kind={item.illustration} size={74} />
+                <Item3DThumb kind={item.illustration} size={78} alt={item.label} />
                 <span className="pg2-label">{item.label}</span>
               </button>
             ))}
