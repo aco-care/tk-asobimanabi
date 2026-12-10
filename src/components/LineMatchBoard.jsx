@@ -70,7 +70,7 @@ export default function LineMatchBoard({ question, onComplete }) {
     if (matched[item.id]) return;
     sfx.tap();
     setSelectedLeft(item.id);
-    speak(item.label, item.label);
+    speak(isNet ? 'みぎの どの てんかいずと あうかな？' : 'みぎの どの なまえと あうかな？');
   };
 
   const handleRightTap = (item) => {

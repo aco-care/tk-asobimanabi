@@ -474,16 +474,17 @@ export default function WorldCardsStage({ onGoHome, onBack, onRecordMastery, onE
 
   const speakCard = (item, targetDeck = deck, includeFact = true) => {
     const cont = CONTINENT_MAP[item.continent];
+    const spokenName = item.reading || item.name;
     if (targetDeck === 'flags') {
       const msg = includeFact
-        ? `${item.name}！${cont?.name || ''} の くに だよ。${item.fact}`
-        : `${item.name}！あいさつは ${item.greeting}！`;
-      speak(msg, item.reading || msg);
+        ? `${spokenName}！${cont?.name || ''} の くに だよ。${item.fact}`
+        : `${spokenName}！あいさつは ${item.greeting}！`;
+      speak(msg);
     } else {
       const msg = includeFact
-        ? `${item.name}！${item.habitat} に すんでいるよ。${item.fact}`
-        : `${item.name}！${item.sound || ''}`;
-      speak(msg, item.reading || msg);
+        ? `${spokenName}！${item.habitat} に すんでいるよ。${item.fact}`
+        : `${spokenName}！${item.sound || ''}`;
+      speak(msg);
     }
   };
 
@@ -575,9 +576,10 @@ export default function WorldCardsStage({ onGoHome, onBack, onRecordMastery, onE
       setQuizFeedback('correct');
       earnStamp(deck, quizItem.id);
       const cont = CONTINENT_MAP[quizItem.continent];
+      const placeEnding = deck === 'animals' ? 'に すんでいるんだね！' : 'に あるんだね！';
       const praise =
         mode === 'teach'
-          ? `わあー！ほんとうだ！せんせい ありがとう！「${quizItem.name}」は ${cont?.name || ''} に あるんだね！${quizItem.fact}`
+          ? `わあー！ほんとうだ！せんせい ありがとう！「${quizItem.name}」は ${cont?.name || ''} ${placeEnding}${quizItem.fact}`
           : `だいせいかい！「${quizItem.name}」！${quizItem.fact}`;
       speak(praise);
     } else {

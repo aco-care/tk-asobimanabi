@@ -40,15 +40,16 @@ export default function CompositionBoard({ question, onComplete }) {
   const addSentence = (text) => {
     const clean = text.trim();
     if (!clean) return;
+    const spokenBody = clean.replace(/。$/, '');
     if (savedList.includes(clean)) {
       sfx.pop();
-      speak(`${clean} は もう はいっているよ！べつの ぶんしょうも つくってみよう！`);
+      speak(`「${spokenBody}」は もう はいっているよ！べつの ぶんしょうも つくってみよう！`);
       return;
     }
     const next = [...savedList, clean].slice(0, 5);
     setSavedList(next);
     sfx.correct();
-    speak(`${clean}！すてきな ぶんしょうだね！`);
+    speak(`${spokenBody}！すてきな ぶんしょうだね！`);
     if (next.length >= 2 && !completedOnce) {
       setCompletedOnce(true);
       onComplete(true);

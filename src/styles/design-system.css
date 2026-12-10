@@ -1481,23 +1481,37 @@ button {
 }
 
 .overlap-anim-row {
+  --overlap-gap: 18px;
+  --overlap-plus-w: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: var(--overlap-gap);
   position: relative;
-  min-height: 110px;
+  min-height: 112px;
 }
 
 .overlap-card {
-  border: 2.5px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid #CBD5E1;
   border-radius: 16px;
   padding: 4px;
-  background: rgba(255, 255, 255, 0.85);
+  background: #FFFFFF;
   transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s;
 }
 
+.overlap-card svg {
+  display: block;
+}
+
 .overlap-plus {
+  width: var(--overlap-plus-w);
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1;
   font-size: 26px;
   font-weight: 900;
   color: var(--orange);
@@ -1505,11 +1519,11 @@ button {
 }
 
 .overlap-anim-row.merged .card-a {
-  transform: translateX(74px);
+  transform: translateX(calc(50% + var(--overlap-gap) + var(--overlap-plus-w) / 2));
 }
 
 .overlap-anim-row.merged .card-b {
-  transform: translateX(-74px);
+  transform: translateX(calc(-50% - var(--overlap-gap) - var(--overlap-plus-w) / 2));
   mix-blend-mode: multiply;
 }
 
@@ -1532,6 +1546,85 @@ button {
   font-size: 20px;
   font-weight: 900;
   color: #92400E;
+}
+
+/* ==========================================================================
+   実写写真カード（p.33 おなじおと / p.34 きせつ 等）
+   ========================================================================== */
+.item-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #F1F5F9;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+.item-photo-frame.is-inline {
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(37, 48, 71, 0.1);
+}
+
+.item-photo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.photo-hero-card {
+  padding: clamp(12px, 2dvh, 20px) !important;
+}
+
+.photo-target-box {
+  width: 100%;
+  max-width: clamp(200px, 28vw, 310px);
+}
+
+.photo-target-box .item-photo-frame {
+  border-radius: 20px;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 6px 16px rgba(37, 48, 71, 0.1);
+}
+
+.photo-choice-card {
+  padding: 8px !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+}
+
+.photo-choice-card .item-photo-frame {
+  border-radius: 14px;
+}
+
+.photo-choice-card .check-ribbon {
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 184, 48, 0.96);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 639px) {
+  .photo-target-box {
+    max-width: min(220px, 60vw);
+  }
+  .photo-choice-card {
+    padding: 5px !important;
+    border-radius: 16px !important;
+  }
+  .photo-choice-card .item-photo-frame {
+    border-radius: 11px;
+  }
 }
 
 .moon-cycle-mini {
@@ -2948,12 +3041,13 @@ button.flower-dot:disabled {
     height: 82px;
   }
 
-  .overlap-anim-row.merged .card-a {
-    transform: translateX(62px);
+  .overlap-anim-row {
+    --overlap-gap: 10px;
+    --overlap-plus-w: 24px;
   }
 
-  .overlap-anim-row.merged .card-b {
-    transform: translateX(-62px);
+  .overlap-plus {
+    font-size: 22px;
   }
 }
 

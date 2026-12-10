@@ -2,9 +2,18 @@ import React from 'react';
 import { getArtAsset } from '../utils/assetOverrides';
 import { renderExtraArt5yo } from './ExtraArt5yo';
 
+const PHOTO_MODULES = import.meta.glob('../assets/photos/*.jpg', { eager: true, import: 'default' });
+const ITEM_PHOTOS = Object.fromEntries(
+  Object.entries(PHOTO_MODULES).map(([path, url]) => [
+    path.replace(/^.*\/([^/]+)\.jpg$/, '$1'),
+    url,
+  ])
+);
+
 /**
- * テキストブックの写真を直接使わず、5歳児が見やすくワクワクするオリジナルSVGイラスト集。
- * - `src/assets/art/<name>.png|svg|webp` に画像を置くだけで自動差し替え可能
+ * 5歳児向け図版・写真コンポーネント集。
+ * - `src/assets/art/<name>.png|svg|webp` に画像を置くと最優先で差し替え可能
+ * - `src/assets/photos/<name>.jpg` に実写写真がある項目（p.33 頭音・p.34 季節など）は本物の写真を表示
  */
 
 /** 1. 積み木の上から見た図（p.32準拠：斜め三角柱は外周シルエットも三角に正確に描画！） */
@@ -318,20 +327,20 @@ export function OverlapCardSVG({ card, layers = [], size = 96 }) {
       // --- L2: 2×2象限の黒塗り曲線パーツ ---
       case 'l2_a':
         return (
-          <g stroke={st} strokeWidth="2">
+          <g>
+            <line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" strokeWidth="1.4" />
+            <line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" strokeWidth="1.4" />
             <path d="M90,10 L50,10 A40,40 0 0,0 90,50 Z" fill={st} />
             <path d="M10,90 L50,90 A40,40 0 0,0 10,50 Z" fill={st} />
-            <line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" />
-            <line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" />
           </g>
         );
       case 'l2_b':
         return (
-          <g stroke={st} strokeWidth="2">
+          <g>
+            <line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" strokeWidth="1.4" />
+            <line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" strokeWidth="1.4" />
             <path d="M50,50 L10,50 A40,40 0 0,1 50,10 Z" fill={st} />
             <path d="M50,50 L90,50 A40,40 0 0,1 50,90 Z" fill={st} />
-            <line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" />
-            <line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" />
           </g>
         );
       case 'l2_ok':
@@ -562,7 +571,7 @@ export function OverlapCardSVG({ card, layers = [], size = 96 }) {
   };
 
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} style={{ background: '#FFFFFF', borderRadius: 12 }}>
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: 'block', background: '#FFFFFF', borderRadius: 12 }}>
       <rect x="10" y="10" width="80" height="80" fill="#FFFFFF" stroke="#2D3142" strokeWidth="2.2" rx="3" />
       {card ? renderCard(card) : layers.map((l, i) => <g key={i}>{renderCard(l)}</g>)}
     </svg>
@@ -786,18 +795,35 @@ export function MoonPhaseSVG({ phase, size = 130 }) {
   );
 }
 
-/** 7. オリジナル生活・自然イラスト（p.11-19, p.33-34対応） */
-export function ItemIllustration({ name, size = 84 }) {
+/** 7. オリジナル生活・自然写真＆イラスト（p.11-19, p.33-34対応） */
+export function ItemIllustration({ name, size = 84, photoCard = false, alt = '' }) {
   const overrideUrl = getArtAsset(name);
   if (overrideUrl) {
     return (
       <img
         src={overrideUrl}
-        alt={name}
+        alt={alt}
         width={size}
         height={size}
-        style={{ width: size, height: size, objectFit: 'contain' }}
+        className={photoCard ? 'item-photo-img is-card' : 'item-photo-img'}
+        style={photoCard ? undefined : { width: size, height: size, objectFit: 'contain' }}
       />
+    );
+  }
+  const photoUrl = ITEM_PHOTOS[name];
+  if (photoUrl) {
+    if (photoCard) {
+      return (
+        <div className="item-photo-frame">
+          <img src={photoUrl} alt={alt} className="item-photo-img is-card" loading="eager" decoding="async" />
+        </div>
+      );
+    }
+    const w = Math.round(size * 1.33);
+    return (
+      <div className="item-photo-frame is-inline" style={{ width: w, height: size }}>
+        <img src={photoUrl} alt={alt} className="item-photo-img" loading="eager" decoding="async" />
+      </div>
     );
   }
   const map = {

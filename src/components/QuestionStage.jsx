@@ -746,27 +746,35 @@ export default function QuestionStage({
           </div>
         )}
 
-        {/* === 12. 頭音一致 (p.33 全9問・各5択・解答前は名前非表示) === */}
+        {/* === 12. 頭音一致 (p.33 全9問・各5択・解答前は名前非表示・実写写真カード) === */}
         {q.type === 'initial_sound' && (
           <div className="q-layout-stack">
-            <div className="visual-hero-card">
-              <div className="target-badge-box">
-                <ItemIllustration name={q.targetItem.illustration || q.targetItem.id} size={108} />
+            <div className="visual-hero-card photo-hero-card">
+              <div className="target-badge-box photo-target-box">
+                <ItemIllustration
+                  name={q.targetItem.illustration || q.targetItem.id}
+                  photoCard
+                  alt={isRevealed ? q.targetItem.name : 'もんだいの しゃしん'}
+                />
                 {isRevealed && (
                   <div className="target-word-pill">{q.targetItem.name}（「{q.targetItem.initial}」）</div>
                 )}
               </div>
             </div>
-            <div className="choices-grid cols-3 five-choice-grid">
+            <div className="choices-grid cols-3 five-choice-grid photo-choices-grid">
               {q.choices.map((c) => (
                 <button
                   key={c.id}
                   type="button"
-                  aria-label={isRevealed ? c.name : 'えの せんたくし'}
-                  className={`choice-card ${selectedIds.includes(c.id) ? (c.id === q.answerId ? 'is-correct' : 'is-wrong') : ''}`}
+                  aria-label={isRevealed ? c.name : 'しゃしんの せんたくし'}
+                  className={`choice-card photo-choice-card ${selectedIds.includes(c.id) ? (c.id === q.answerId ? 'is-correct' : 'is-wrong') : ''}`}
                   onClick={() => handleSingleChoice(c.id)}
                 >
-                  <ItemIllustration name={c.illustration || c.id} size={84} />
+                  <ItemIllustration
+                    name={c.illustration || c.id}
+                    photoCard
+                    alt={isRevealed ? c.name : 'せんたくしの しゃしん'}
+                  />
                   {isRevealed && <span className="choice-caption">{c.name}</span>}
                 </button>
               ))}
@@ -774,18 +782,22 @@ export default function QuestionStage({
           </div>
         )}
 
-        {/* === 13. 季節の仲間分け 2つ選ぶ (p.34 全9問・各6択・解答前は名前非表示) === */}
+        {/* === 13. 季節の仲間分け 2つ選ぶ (p.34 全9問・各6択・解答前は名前非表示・実写写真カード) === */}
         {q.type === 'season_multi' && (
           <div className="q-layout-stack">
-            <div className="visual-hero-card">
-              <div className="target-badge-box">
-                <ItemIllustration name={q.targetItem.illustration || q.targetItem.id} size={104} />
+            <div className="visual-hero-card photo-hero-card">
+              <div className="target-badge-box photo-target-box">
+                <ItemIllustration
+                  name={q.targetItem.illustration || q.targetItem.id}
+                  photoCard
+                  alt={isRevealed ? q.targetItem.name : 'もんだいの しゃしん'}
+                />
                 {isRevealed && (
                   <div className="target-word-pill">{q.targetItem.name}（{q.targetSeason}）</div>
                 )}
               </div>
             </div>
-            <div className="choices-grid cols-3">
+            <div className="choices-grid cols-3 photo-choices-grid">
               {q.choices.map((c) => {
                 const isPicked = selectedIds.includes(c.id);
                 const isRight = isRevealed && q.answerIds.includes(c.id);
@@ -793,12 +805,16 @@ export default function QuestionStage({
                   <button
                     key={c.id}
                     type="button"
-                    aria-label={isRevealed ? c.name : 'きせつの え'}
-                    className={`choice-card ${isRight ? 'is-correct' : isPicked ? 'is-selected' : ''}`}
+                    aria-label={isRevealed ? c.name : 'きせつの しゃしん'}
+                    className={`choice-card photo-choice-card ${isRight ? 'is-correct' : isPicked ? 'is-selected' : ''}`}
                     onClick={() => handleMultiChoice(c.id)}
                   >
                     {isPicked && <span className="check-ribbon">○</span>}
-                    <ItemIllustration name={c.illustration || c.id} size={80} />
+                    <ItemIllustration
+                      name={c.illustration || c.id}
+                      photoCard
+                      alt={isRevealed ? c.name : 'きせつの しゃしん'}
+                    />
                     {isRevealed && <span className="choice-caption">{c.name}</span>}
                   </button>
                 );

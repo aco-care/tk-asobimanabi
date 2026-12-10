@@ -222,7 +222,7 @@ export function evaluateKatakanaDrawing({
       ? 'みぎうえの てんてん（゛）も わすれずに かいてね！'
       : hasHandakuten(targetText)
         ? 'みぎうえの まる（゜）も わすれずに かいてね！'
-        : 'おてほんを みて、1本ずつ せんを かいてみよう！';
+        : 'おてほんを みて、1ぽんずつ せんを かいてみよう！';
     return {
       ok: false,
       message: `せんが たりないよ！${hintExtra}`,
@@ -289,7 +289,7 @@ export function evaluateKatakanaDrawing({
   if (userCount < 25) {
     return {
       ok: false,
-      message: 'もう少し おおきく はっきり かいてみよう！',
+      message: 'もうすこし おおきく はっきり かいてみよう！',
     };
   }
 
@@ -418,7 +418,7 @@ export function evaluateKatakanaDrawing({
     return {
       ok: false,
       message: isFreehand
-        ? 'まだ かけている ところが あるよ！ひだりの おてほんを みて ぜんぶの せんを かこう！'
+        ? 'まだ かいていない ところが あるよ！ひだりの おてほんを みて ぜんぶの せんを かこう！'
         : 'まだ なぞっていない ところが あるよ！あかい ところも ていねいに なぞってね！',
       missingMask,
       gridW: w,

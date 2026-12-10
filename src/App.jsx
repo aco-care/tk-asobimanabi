@@ -31,7 +31,7 @@ const PIYOTAMA_GREETINGS = [
   },
   {
     display: '「りんごは あかい」の「は」は「わ」って よむんだよ！',
-    speech: 'りんごわ あかい の は わ、わ って よむんだよ！すごいでしょ？',
+    speech: '「りんごわ あかい」の「は」わ、「わ」って よむんだよ！すごいでしょ？',
   },
 ];
 
@@ -51,7 +51,7 @@ const DOMAIN_ICON_MAP = {
 /** 原本ページ準拠サブ切替タブ（全35p・260問超を5〜12問の遊びやすい区切りで1タップ切替！） */
 const DOMAIN_SUBTABS = {
   shape3d: [
-    { id: 'match', label: '5つい5 せんむすび (p.30)', filter: (q) => q.type === 'line_match_net' },
+    { id: 'match', label: '5たい5 せんむすび (p.30)', filter: (q) => q.type === 'line_match_net' },
     { id: 'net3d', label: '3Dてんかいず (5)', filter: (q) => q.type === 'net3d' },
     { id: 'blocks3d', label: 'つみき (p.32・5)', filter: (q) => q.type === 'blocks3d' },
   ],
@@ -93,7 +93,7 @@ const DOMAIN_SUBTABS = {
     { id: 'season_multi', label: 'きせつ (p.34・9)', filter: (q) => q.type === 'season_multi' },
   ],
   moon: [
-    { id: 'match', label: '5つい5 せんむすび (p.35)', filter: (q) => q.type === 'line_match_moon' },
+    { id: 'match', label: '5たい5 せんむすび (p.35)', filter: (q) => q.type === 'line_match_moon' },
     { id: 'quiz', label: '3たくクイズ (5)', filter: (q) => q.type === 'moon_phase' },
   ],
 };

@@ -272,7 +272,7 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
       setItemIdx(0);
     } else {
       sfx.fanfare();
-      speak('p.3 から p.10 の カタカナ ぜんぶ みたよ！すごーい！');
+      speak('3ページ から 10ページの カタカナ、ぜんぶ れんしゅう したよ！すごーい！');
     }
   };
 
