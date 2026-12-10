@@ -1,303 +1,792 @@
 {
   "continents": [
-    { "id": "asia", "name": "アジア", "color": "#FF9800", "bg": "#FFF3E0", "mapPos": { "x": 72, "y": 38 } },
-    { "id": "europe", "name": "ヨーロッパ", "color": "#42A5F5", "bg": "#E3F2FD", "mapPos": { "x": 51, "y": 28 } },
-    { "id": "africa", "name": "アフリカ", "color": "#66BB6A", "bg": "#E8F5E9", "mapPos": { "x": 52, "y": 55 } },
-    { "id": "north_america", "name": "きたアメリカ", "color": "#EF5350", "bg": "#FFEBEE", "mapPos": { "x": 21, "y": 34 } },
-    { "id": "south_america", "name": "みなみアメリカ", "color": "#AB47BC", "bg": "#F3E5F5", "mapPos": { "x": 30, "y": 65 } },
-    { "id": "oceania", "name": "オセアニア", "color": "#26A69A", "bg": "#E0F2F1", "mapPos": { "x": 82, "y": 72 } },
-    { "id": "antarctica", "name": "なんきょく", "color": "#5C6BC0", "bg": "#E8EAF6", "mapPos": { "x": 52, "y": 90 } }
+    {
+      "id": "asia",
+      "name": "アジア",
+      "color": "#FF9800",
+      "bg": "#FFF3E0",
+      "mapPos": {
+        "x": 72,
+        "y": 38
+      }
+    },
+    {
+      "id": "europe",
+      "name": "ヨーロッパ",
+      "color": "#42A5F5",
+      "bg": "#E3F2FD",
+      "mapPos": {
+        "x": 51,
+        "y": 28
+      }
+    },
+    {
+      "id": "africa",
+      "name": "アフリカ",
+      "color": "#66BB6A",
+      "bg": "#E8F5E9",
+      "mapPos": {
+        "x": 52,
+        "y": 55
+      }
+    },
+    {
+      "id": "north_america",
+      "name": "きたアメリカ",
+      "color": "#EF5350",
+      "bg": "#FFEBEE",
+      "mapPos": {
+        "x": 21,
+        "y": 34
+      }
+    },
+    {
+      "id": "south_america",
+      "name": "みなみアメリカ",
+      "color": "#AB47BC",
+      "bg": "#F3E5F5",
+      "mapPos": {
+        "x": 30,
+        "y": 65
+      }
+    },
+    {
+      "id": "oceania",
+      "name": "オセアニア",
+      "color": "#26A69A",
+      "bg": "#E0F2F1",
+      "mapPos": {
+        "x": 82,
+        "y": 72
+      }
+    },
+    {
+      "id": "antarctica",
+      "name": "なんきょく",
+      "color": "#5C6BC0",
+      "bg": "#E8EAF6",
+      "mapPos": {
+        "x": 52,
+        "y": 90
+      }
+    }
   ],
   "flags": [
     {
-      "id": "jp", "country": "にほん", "continent": "asia", "greeting": "こんにちは！",
+      "id": "jp",
+      "country": "にほん",
+      "continent": "asia",
+      "greeting": "こんにちは！",
       "fact": "しろい はた の まんなかに あかい たいよう（ひのまる）が あるよ！",
       "teachTrap": "しろと あおの しましまの はた だったかな？",
-      "flagSpec": { "type": "circle", "bg": "#FFFFFF", "circle": "#BC002D" }
+      "flagSpec": {
+        "type": "circle",
+        "bg": "#FFFFFF",
+        "circle": "#BC002D"
+      },
+      "mapPin": {
+        "x": 471.7,
+        "y": 159.0
+      }
     },
     {
-      "id": "kr", "country": "かんこく", "continent": "asia", "greeting": "アンニョンハセヨ！",
+      "id": "kr",
+      "country": "かんこく",
+      "continent": "asia",
+      "greeting": "アンニョンハセヨ！",
       "fact": "まんなかに あかと あおの まる、よすみに くろい せんが ならぶ はただよ！",
       "teachTrap": "ぜんぶ みどりいろの はた だったかな？",
-      "flagSpec": { "type": "kr" }
+      "flagSpec": {
+        "type": "kr"
+      },
+      "mapPin": {
+        "x": 446.8,
+        "y": 158.2
+      }
     },
     {
-      "id": "cn", "country": "ちゅうごく", "continent": "asia", "greeting": "ニーハオ！",
+      "id": "cn",
+      "country": "ちゅうごく",
+      "continent": "asia",
+      "greeting": "ニーハオ！",
       "fact": "あかい はた の ひだりうえに きいろい ほしが 5つ かがやくよ！",
       "teachTrap": "あおい はた に しろい ほしが 1つ だったかな？",
-      "flagSpec": { "type": "cn" }
+      "flagSpec": {
+        "type": "cn"
+      },
+      "mapPin": {
+        "x": 389.9,
+        "y": 159.7
+      }
     },
     {
-      "id": "in", "country": "インド", "continent": "asia", "greeting": "ナマステ！",
+      "id": "in",
+      "country": "インド",
+      "continent": "asia",
+      "greeting": "ナマステ！",
       "fact": "オレンジ・しろ・みどりの 3しょくで、まんなかに あおい しゃりんが あるよ！",
       "teachTrap": "くろと きいろの たてじま だったかな？",
-      "flagSpec": { "type": "in" }
+      "flagSpec": {
+        "type": "in"
+      },
+      "mapPin": {
+        "x": 318.8,
+        "y": 198.6
+      }
     },
     {
-      "id": "th", "country": "タイ", "continent": "asia", "greeting": "サワディー！",
+      "id": "th",
+      "country": "タイ",
+      "continent": "asia",
+      "greeting": "サワディー！",
       "fact": "あか・しろ・あおい おび・しろ・あかの よこじま 5ほんの はただよ！",
       "teachTrap": "まんなかに きいろい さんかくが ある はた かな？",
-      "flagSpec": { "type": "h5", "colors": ["#A51931", "#F4F5F8", "#2D2A4A", "#F4F5F8", "#A51931"], "weights": [1, 1, 2, 1, 1] }
+      "flagSpec": {
+        "type": "h5",
+        "colors": [
+          "#A51931",
+          "#F4F5F8",
+          "#2D2A4A",
+          "#F4F5F8",
+          "#A51931"
+        ],
+        "weights": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "mapPin": {
+        "x": 373.4,
+        "y": 210.8
+      }
     },
     {
-      "id": "id", "country": "インドネシア", "continent": "asia", "greeting": "スラマッ パギ！",
+      "id": "id",
+      "country": "インドネシア",
+      "continent": "asia",
+      "greeting": "スラマッ パギ！",
       "fact": "うえが あか、したが しろ の 2しょくの はた！とても わかりやすいね！",
       "teachTrap": "うえが あおで したが きいろ だったかな？",
-      "flagSpec": { "type": "h2", "colors": ["#CE1126", "#FFFFFF"] }
+      "flagSpec": {
+        "type": "h2",
+        "colors": [
+          "#CE1126",
+          "#FFFFFF"
+        ]
+      },
+      "mapPin": {
+        "x": 405.4,
+        "y": 258.5
+      }
     },
     {
-      "id": "fr", "country": "フランス", "continent": "europe", "greeting": "ボンジュール！",
+      "id": "fr",
+      "country": "フランス",
+      "continent": "europe",
+      "greeting": "ボンジュール！",
       "fact": "ひだりから あお・しろ・あか の たて3しょく（トリコロール）だよ！",
       "teachTrap": "ひだりから みどり・しろ・あか の イタリアと おなじ かな？",
-      "flagSpec": { "type": "v3", "colors": ["#002395", "#FFFFFF", "#ED2939"] }
+      "flagSpec": {
+        "type": "v3",
+        "colors": [
+          "#002395",
+          "#FFFFFF",
+          "#ED2939"
+        ]
+      },
+      "mapPin": {
+        "x": 164.9,
+        "y": 134.1
+      }
     },
     {
-      "id": "it", "country": "イタリア", "continent": "europe", "greeting": "チャオ！",
+      "id": "it",
+      "country": "イタリア",
+      "continent": "europe",
+      "greeting": "チャオ！",
       "fact": "ひだりから みどり・しろ・あか の たて3しょく！ピザや パスタの くにだよ！",
       "teachTrap": "あお・しろ・あか の はた だったかな？",
-      "flagSpec": { "type": "v3", "colors": ["#009246", "#FFFFFF", "#CE2B37"] }
+      "flagSpec": {
+        "type": "v3",
+        "colors": [
+          "#009246",
+          "#FFFFFF",
+          "#CE2B37"
+        ]
+      },
+      "mapPin": {
+        "x": 180.2,
+        "y": 144.7
+      }
     },
     {
-      "id": "de", "country": "ドイツ", "continent": "europe", "greeting": "グーテン ターク！",
+      "id": "de",
+      "country": "ドイツ",
+      "continent": "europe",
+      "greeting": "グーテン ターク！",
       "fact": "うえから くろ・あか・きいろ の よこ3しょくの はただよ！",
       "teachTrap": "たて3しょくの あお・しろ・あか だったかな？",
-      "flagSpec": { "type": "h3", "colors": ["#111111", "#DD0000", "#FFCE00"] }
+      "flagSpec": {
+        "type": "h3",
+        "colors": [
+          "#111111",
+          "#DD0000",
+          "#FFCE00"
+        ]
+      },
+      "mapPin": {
+        "x": 194.1,
+        "y": 121.9
+      }
     },
     {
-      "id": "gb", "country": "イギリス", "continent": "europe", "greeting": "ハロー！",
+      "id": "gb",
+      "country": "イギリス",
+      "continent": "europe",
+      "greeting": "ハロー！",
       "fact": "あおい じに あかと しろの じゅうじ と ばってん が かさなる ユニオンジャックだよ！",
       "teachTrap": "あかい じに しろい じゅうじ だけ だったかな？",
-      "flagSpec": { "type": "gb" }
+      "flagSpec": {
+        "type": "gb"
+      },
+      "mapPin": {
+        "x": 172.6,
+        "y": 115.1
+      }
     },
     {
-      "id": "ch", "country": "スイス", "continent": "europe", "greeting": "グリュエッツィ！",
+      "id": "ch",
+      "country": "スイス",
+      "continent": "europe",
+      "greeting": "グリュエッツィ！",
       "fact": "あかい はた の まんなかに しろい じゅうじ！アルプスの やまが きれいな くにだよ！",
       "teachTrap": "しろい はた に あかい まる だったかな？",
-      "flagSpec": { "type": "ch" }
+      "flagSpec": {
+        "type": "ch"
+      },
+      "mapPin": {
+        "x": 179.8,
+        "y": 132.6
+      }
     },
     {
-      "id": "se", "country": "スウェーデン", "continent": "europe", "greeting": "ヘイ！",
+      "id": "se",
+      "country": "スウェーデン",
+      "continent": "europe",
+      "greeting": "ヘイ！",
       "fact": "あおい はた に きいろい じゅうじが ひだりよりに はいっているよ！",
       "teachTrap": "あかい はた に しろい じゅうじ だったかな？",
-      "flagSpec": { "type": "nordic", "bg": "#006AA7", "cross": "#FECC00" }
+      "flagSpec": {
+        "type": "nordic",
+        "bg": "#006AA7",
+        "cross": "#FECC00"
+      },
+      "mapPin": {
+        "x": 231.5,
+        "y": 100.4
+      }
     },
     {
-      "id": "eg", "country": "エジプト", "continent": "africa", "greeting": "アッサラーム アライクム！",
+      "id": "eg",
+      "country": "エジプト",
+      "continent": "africa",
+      "greeting": "アッサラーム アライクム！",
       "fact": "あか・しろ・くろ の よこ3しょくで、まんなかに きんいろの ワシ！ピラミッドの くにだよ！",
       "teachTrap": "みどり・きいろ・あか の たてじま だったかな？",
-      "flagSpec": { "type": "eg" }
+      "flagSpec": {
+        "type": "eg"
+      },
+      "mapPin": {
+        "x": 202.2,
+        "y": 182.8
+      }
     },
     {
-      "id": "ke", "country": "ケニア", "continent": "africa", "greeting": "ジャンボ！",
+      "id": "ke",
+      "country": "ケニア",
+      "continent": "africa",
+      "greeting": "ジャンボ！",
       "fact": "くろ・あか・みどり に しろい せん、まんなかに たてと やりが あるよ！",
       "teachTrap": "しろい はた に あおい ほし だったかな？",
-      "flagSpec": { "type": "ke" }
+      "flagSpec": {
+        "type": "ke"
+      },
+      "mapPin": {
+        "x": 206.0,
+        "y": 252.1
+      }
     },
     {
-      "id": "za", "country": "みなみアフリカ", "continent": "africa", "greeting": "ハロー！",
+      "id": "za",
+      "country": "みなみアフリカ",
+      "continent": "africa",
+      "greeting": "ハロー！",
       "fact": "6しょくも つかった にじみたいな Yじ の はただよ！",
       "teachTrap": "2しょくだけの シンプルな はた だったかな？",
-      "flagSpec": { "type": "za" }
+      "flagSpec": {
+        "type": "za"
+      },
+      "mapPin": {
+        "x": 187.1,
+        "y": 330.9
+      }
     },
     {
-      "id": "gh", "country": "ガーナ", "continent": "africa", "greeting": "アクワバ！",
+      "id": "gh",
+      "country": "ガーナ",
+      "continent": "africa",
+      "greeting": "アクワバ！",
       "fact": "あか・きいろ・みどり の よこ3しょくで、まんなかに くろい ほしが あるよ！カカオが ゆうめい！",
       "teachTrap": "まんなかに あかい たいようが ある はた かな？",
-      "flagSpec": { "type": "gh" }
+      "flagSpec": {
+        "type": "gh"
+      },
+      "mapPin": {
+        "x": 105.7,
+        "y": 231.5
+      }
     },
     {
-      "id": "us", "country": "アメリカ", "continent": "north_america", "greeting": "ハロー！",
+      "id": "us",
+      "country": "アメリカ",
+      "continent": "north_america",
+      "greeting": "ハロー！",
       "fact": "あかと しろの しましま と、ひだりうえの あおい ところに たくさんの ほしが あるよ！",
       "teachTrap": "まんなかに かえでの はっぱが ある はた かな？",
-      "flagSpec": { "type": "us" }
+      "flagSpec": {
+        "type": "us"
+      },
+      "mapPin": {
+        "x": 762.3,
+        "y": 150.0
+      }
     },
     {
-      "id": "ca", "country": "カナダ", "continent": "north_america", "greeting": "ハロー・ボンジュール！",
+      "id": "ca",
+      "country": "カナダ",
+      "continent": "north_america",
+      "greeting": "ハロー・ボンジュール！",
       "fact": "りょうはしが あか、まんなかの しろに あかい カエデの はっぱが あるよ！",
       "teachTrap": "あかと しろの しましま だったかな？",
-      "flagSpec": { "type": "ca" }
+      "flagSpec": {
+        "type": "ca"
+      },
+      "mapPin": {
+        "x": 719.0,
+        "y": 110.0
+      }
     },
     {
-      "id": "mx", "country": "メキシコ", "continent": "north_america", "greeting": "オラ！",
+      "id": "mx",
+      "country": "メキシコ",
+      "continent": "north_america",
+      "greeting": "オラ！",
       "fact": "みどり・しろ・あか の たて3しょくで、まんなかに ワシの もんしょうが あるよ！",
       "teachTrap": "まんなかに もようが ない イタリアと おなじ かな？",
-      "flagSpec": { "type": "mx" }
+      "flagSpec": {
+        "type": "mx"
+      },
+      "mapPin": {
+        "x": 771.5,
+        "y": 190.9
+      }
     },
     {
-      "id": "br", "country": "ブラジル", "continent": "south_america", "greeting": "オラー！",
+      "id": "br",
+      "country": "ブラジル",
+      "continent": "south_america",
+      "greeting": "オラー！",
       "fact": "みどりの はた に きいろい ひしがた、まんなかに あおい ちきゅうぎ！サッカーが だいにんき！",
       "teachTrap": "みずいろと しろの よこじま だったかな？",
-      "flagSpec": { "type": "br" }
+      "flagSpec": {
+        "type": "br"
+      },
+      "mapPin": {
+        "x": 909.0,
+        "y": 288.9
+      }
     },
     {
-      "id": "ar", "country": "アルゼンチン", "continent": "south_america", "greeting": "オラ！",
+      "id": "ar",
+      "country": "アルゼンチン",
+      "continent": "south_america",
+      "greeting": "オラ！",
       "fact": "みずいろ・しろ・みずいろ の よこ3しょくで、まんなかに にこにこ たいようが あるよ！",
       "teachTrap": "みどり に きいろい ひしがた だったかな？",
-      "flagSpec": { "type": "ar" }
+      "flagSpec": {
+        "type": "ar"
+      },
+      "mapPin": {
+        "x": 847.4,
+        "y": 350.5
+      }
     },
     {
-      "id": "pe", "country": "ペルー", "continent": "south_america", "greeting": "オラ！",
+      "id": "pe",
+      "country": "ペルー",
+      "continent": "south_america",
+      "greeting": "オラ！",
       "fact": "あか・しろ・あか の たて3しょく！アンデスさんみゃくや アルパカが いる くにだよ！",
       "teachTrap": "くろ・あか・きいろ の よこじま だったかな？",
-      "flagSpec": { "type": "v3", "colors": ["#D91023", "#FFFFFF", "#D91023"] }
+      "flagSpec": {
+        "type": "v3",
+        "colors": [
+          "#D91023",
+          "#FFFFFF",
+          "#D91023"
+        ]
+      },
+      "mapPin": {
+        "x": 852.0,
+        "y": 275.9
+      }
     },
     {
-      "id": "au", "country": "オーストラリア", "continent": "oceania", "greeting": "グッダイ！",
+      "id": "au",
+      "country": "オーストラリア",
+      "continent": "oceania",
+      "greeting": "グッダイ！",
       "fact": "あおい はた に ひだりうえは ユニオンジャック、みぎに みなみじゅうじせいの しろい ほしが あるよ！",
       "teachTrap": "あかい ほしが 4つ だけ だったかな？",
-      "flagSpec": { "type": "au" }
+      "flagSpec": {
+        "type": "au"
+      },
+      "mapPin": {
+        "x": 459.3,
+        "y": 317.4
+      }
     },
     {
-      "id": "nz", "country": "ニュージーランド", "continent": "oceania", "greeting": "キア オラ！",
+      "id": "nz",
+      "country": "ニュージーランド",
+      "continent": "oceania",
+      "greeting": "キア オラ！",
       "fact": "あおい はた の みぎがわに、しろい ふちの あかい ほしが 4つ かがやくよ！",
       "teachTrap": "しろい ほしが 6つ ある はた だったかな？",
-      "flagSpec": { "type": "nz" }
+      "flagSpec": {
+        "type": "nz"
+      },
+      "mapPin": {
+        "x": 558.3,
+        "y": 356.8
+      }
     }
   ],
   "animals": [
     {
-      "id": "panda", "name": "ジャイアントパンダ", "continent": "asia", "habitat": "ちゅうごくの たけやぶ",
+      "id": "panda",
+      "name": "ジャイアントパンダ",
+      "continent": "asia",
+      "habitat": "ちゅうごくの たけやぶ",
       "fact": "しろと くろの もよう！1にちじゅう たけの はっぱを むしゃむしゃ たべるよ！",
       "sound": "むしゃむしゃ（たけを たべる おと）",
-      "teachTrap": "さむい なんきょくの こおりの うえに すんでいるのかな？"
+      "teachTrap": "さむい なんきょくの こおりの うえに すんでいるのかな？",
+      "mapPin": {
+        "x": 385.7,
+        "y": 172.1
+      }
     },
     {
-      "id": "tiger", "name": "トラ", "continent": "asia", "habitat": "インドや アジアの もり",
+      "id": "tiger",
+      "name": "トラ",
+      "continent": "asia",
+      "habitat": "インドや アジアの もり",
       "fact": "きいろと くろの しましま もよう！およぐのも じょうずな ネコの なかまだよ！",
       "sound": "ガオー！",
-      "teachTrap": "オセアニアの おなかに ふくろが ある どうぶつ かな？"
+      "teachTrap": "オセアニアの おなかに ふくろが ある どうぶつ かな？",
+      "mapPin": {
+        "x": 319.8,
+        "y": 195.0
+      }
     },
     {
-      "id": "asian_elephant", "name": "アジアゾウ", "continent": "asia", "habitat": "タイや インドの もり",
+      "id": "asian_elephant",
+      "name": "アジアゾウ",
+      "continent": "asia",
+      "habitat": "タイや インドの もり",
       "fact": "ながい はなで みずを のんだり ものを つかんだり するよ！みみは アフリカゾウより ちいさいよ！",
       "sound": "パオーン！",
-      "teachTrap": "ヨーロッパの ゆきやまに すんでいるのかな？"
+      "teachTrap": "ヨーロッパの ゆきやまに すんでいるのかな？",
+      "mapPin": {
+        "x": 373.3,
+        "y": 214.4
+      }
     },
     {
-      "id": "snow_monkey", "name": "ニホンザル", "continent": "asia", "habitat": "にほんの やま・おんせん",
+      "id": "snow_monkey",
+      "name": "ニホンザル",
+      "continent": "asia",
+      "habitat": "にほんの やま・おんせん",
       "fact": "あかい かおが とくちょう！さむい ふゆは おんせんに はいって あたたまるよ！",
       "sound": "ウキキ！",
-      "teachTrap": "アフリカの あつい さばくに すんでいるのかな？"
+      "teachTrap": "アフリカの あつい さばくに すんでいるのかな？",
+      "mapPin": {
+        "x": 472.5,
+        "y": 157.7
+      }
     },
     {
-      "id": "brown_bear", "name": "ヒグマ", "continent": "europe", "habitat": "ヨーロッパや きたの もり",
+      "id": "brown_bear",
+      "name": "ヒグマ",
+      "continent": "europe",
+      "habitat": "ヨーロッパや きたの もり",
       "fact": "おおきな からだで かわの サケや きのみを たべて、ふゆは とうみん するよ！",
       "sound": "ウォー！",
-      "teachTrap": "みなみアメリカの あつい ジャングルに すんでいるのかな？"
+      "teachTrap": "みなみアメリカの あつい ジャングルに すんでいるのかな？",
+      "mapPin": {
+        "x": 250.7,
+        "y": 95.9
+      }
     },
     {
-      "id": "reindeer", "name": "トナカイ", "continent": "europe", "habitat": "ほくおうの さむい そうげん",
+      "id": "reindeer",
+      "name": "トナカイ",
+      "continent": "europe",
+      "habitat": "ほくおうの さむい そうげん",
       "fact": "オスも メスも りっぱな つのを もっているよ！ゆきみちを あるくのが とくい！",
       "sound": "パカパカ（ゆきを あるく おと）",
-      "teachTrap": "オセアニアの ユーカリの きに のぼるのかな？"
+      "teachTrap": "オセアニアの ユーカリの きに のぼるのかな？",
+      "mapPin": {
+        "x": 250.3,
+        "y": 80.7
+      }
     },
     {
-      "id": "hedgehog", "name": "ハリネズミ", "continent": "europe", "habitat": "ヨーロッパの はやし・にわ",
+      "id": "hedgehog",
+      "name": "ハリネズミ",
+      "continent": "europe",
+      "habitat": "ヨーロッパの はやし・にわ",
       "fact": "せなかに たくさんの はりが あって、びっくりすると まるく ボールみたいに なるよ！",
       "sound": "ぷしゅぷしゅ！",
-      "teachTrap": "なんきょくの うみを およぐ とり かな？"
+      "teachTrap": "なんきょくの うみを およぐ とり かな？",
+      "mapPin": {
+        "x": 184.0,
+        "y": 122.3
+      }
     },
     {
-      "id": "red_fox", "name": "アカギツネ", "continent": "europe", "habitat": "ヨーロッパの もり・のはら",
+      "id": "red_fox",
+      "name": "アカギツネ",
+      "continent": "europe",
+      "habitat": "ヨーロッパの もり・のはら",
       "fact": "ふさふさの しっぽと とんがり みみが チャームポイント！みみが とても いいよ！",
       "sound": "コンコン！",
-      "teachTrap": "アフリカの ながい くびの どうぶつ かな？"
+      "teachTrap": "アフリカの ながい くびの どうぶつ かな？",
+      "mapPin": {
+        "x": 190.8,
+        "y": 129.7
+      }
     },
     {
-      "id": "lion", "name": "ライオン", "continent": "africa", "habitat": "アフリカの サバンナ",
+      "id": "lion",
+      "name": "ライオン",
+      "continent": "africa",
+      "habitat": "アフリカの サバンナ",
       "fact": "オスの りっぱな たてがみが かっこいい『ひゃくじゅうの おう』だよ！",
       "sound": "ガオーー！",
-      "teachTrap": "さむい なんきょくに すんでいるのかな？"
+      "teachTrap": "さむい なんきょくに すんでいるのかな？",
+      "mapPin": {
+        "x": 198.6,
+        "y": 258.5
+      }
     },
     {
-      "id": "giraffe", "name": "キリン", "continent": "africa", "habitat": "アフリカの サバンナ",
+      "id": "giraffe",
+      "name": "キリン",
+      "continent": "africa",
+      "habitat": "アフリカの サバンナ",
       "fact": "せかいで いちばん せが たかい どうぶつ！たかい きの はっぱも らくちんに たべるよ！",
       "sound": "モー（めずらしい なきごえ）",
-      "teachTrap": "ちゅうごくの たけやぶに すんでいるのかな？"
+      "teachTrap": "ちゅうごくの たけやぶに すんでいるのかな？",
+      "mapPin": {
+        "x": 203.7,
+        "y": 248.1
+      }
     },
     {
-      "id": "zebra", "name": "シマウマ", "continent": "africa", "habitat": "アフリカの そうげん",
+      "id": "zebra",
+      "name": "シマウマ",
+      "continent": "africa",
+      "habitat": "アフリカの そうげん",
       "fact": "しろと くろの しましまは 1とうずつ ちがうよ！なかまと むれで くらすよ！",
       "sound": "ヒヒーン！",
-      "teachTrap": "オセアニアで ピョンピョン とぶのかな？"
+      "teachTrap": "オセアニアで ピョンピョン とぶのかな？",
+      "mapPin": {
+        "x": 196.6,
+        "y": 267.6
+      }
     },
     {
-      "id": "gorilla", "name": "ゴリラ", "continent": "africa", "habitat": "アフリカの もり",
+      "id": "gorilla",
+      "name": "ゴリラ",
+      "continent": "africa",
+      "habitat": "アフリカの もり",
       "fact": "ちからもちだけど ほんとは やさしくて、かぞくおもいの どうぶつだよ！",
       "sound": "ウホウホ！（ドラミング）",
-      "teachTrap": "きたアメリカの こおりの うみに すんでいるのかな？"
+      "teachTrap": "きたアメリカの こおりの うみに すんでいるのかな？",
+      "mapPin": {
+        "x": 148.6,
+        "y": 249.4
+      }
     },
     {
-      "id": "polar_bear", "name": "ホッキョクグマ", "continent": "north_america", "habitat": "カナダなど ほっきょくの こおり",
+      "id": "polar_bear",
+      "name": "ホッキョクグマ",
+      "continent": "north_america",
+      "habitat": "カナダなど ほっきょくの こおり",
       "fact": "しろい けで さむい こおりの うえでも へいき！うみを およぐのも とっても じょうず！",
       "sound": "グオー！",
-      "teachTrap": "あつい アフリカの サバンナに すんでいるのかな？"
+      "teachTrap": "あつい アフリカの サバンナに すんでいるのかな？",
+      "mapPin": {
+        "x": 726.9,
+        "y": 88.9
+      }
     },
     {
-      "id": "bison", "name": "アメリカバイソン", "continent": "north_america", "habitat": "きたアメリカの だ そうげん",
+      "id": "bison",
+      "name": "アメリカバイソン",
+      "continent": "north_america",
+      "habitat": "きたアメリカの だ そうげん",
       "fact": "もこもこの けと たくましい かたが かっこいい、おおきな うしの なかまだよ！",
       "sound": "ブォー！",
-      "teachTrap": "にほんの おんせんに はいるのかな？"
+      "teachTrap": "にほんの おんせんに はいるのかな？",
+      "mapPin": {
+        "x": 741.3,
+        "y": 139.5
+      }
     },
     {
-      "id": "bald_eagle", "name": "ハクトウワシ", "continent": "north_america", "habitat": "きたアメリカの みずべ・やま",
+      "id": "bald_eagle",
+      "name": "ハクトウワシ",
+      "continent": "north_america",
+      "habitat": "きたアメリカの みずべ・やま",
       "fact": "しろい あたまと おおきな つばさ！そらたかく とんで さかなを みつけるよ！",
       "sound": "ピィー！",
-      "teachTrap": "とべない とり で なんきょくに すんでいるのかな？"
+      "teachTrap": "とべない とり で なんきょくに すんでいるのかな？",
+      "mapPin": {
+        "x": 698.5,
+        "y": 132.1
+      }
     },
     {
-      "id": "raccoon", "name": "アライグマ", "continent": "north_america", "habitat": "きたアメリカの かわべ・もり",
+      "id": "raccoon",
+      "name": "アライグマ",
+      "continent": "north_america",
+      "habitat": "きたアメリカの かわべ・もり",
       "fact": "くろい アイマスク もようと しましま しっぽ！てさきが とても きようだよ！",
       "sound": "くるくるっ",
-      "teachTrap": "オセアニアの ユーカリの きに すんでいるのかな？"
+      "teachTrap": "オセアニアの ユーカリの きに すんでいるのかな？",
+      "mapPin": {
+        "x": 799.6,
+        "y": 154.5
+      }
     },
     {
-      "id": "alpaca", "name": "アルパカ", "continent": "south_america", "habitat": "ペルーなど アンデスの たかい やま",
+      "id": "alpaca",
+      "name": "アルパカ",
+      "continent": "south_america",
+      "habitat": "ペルーなど アンデスの たかい やま",
       "fact": "ふわふわ もこもこの けで、たかい やまの さむい かぜでも ぽかぽかだよ！",
       "sound": "ふーん♪",
-      "teachTrap": "アフリカの あつい サバンナに すんでいるのかな？"
+      "teachTrap": "アフリカの あつい サバンナに すんでいるのかな？",
+      "mapPin": {
+        "x": 856.8,
+        "y": 289.6
+      }
     },
     {
-      "id": "toucan", "name": "オニオオハシ", "continent": "south_america", "habitat": "ブラジルなど アマゾンの もり",
+      "id": "toucan",
+      "name": "オニオオハシ",
+      "continent": "south_america",
+      "habitat": "ブラジルなど アマゾンの もり",
       "fact": "おおきくて カラフルな オレンジの くちばし！でも なかは かるくて じょうぶなんだよ！",
       "sound": "グェッ！",
-      "teachTrap": "ヨーロッパの ゆきやまに すんでいるのかな？"
+      "teachTrap": "ヨーロッパの ゆきやまに すんでいるのかな？",
+      "mapPin": {
+        "x": 897.9,
+        "y": 265.0
+      }
     },
     {
-      "id": "sloth", "name": "ナマケモノ", "continent": "south_america", "habitat": "みなみアメリカの ジャングル",
+      "id": "sloth",
+      "name": "ナマケモノ",
+      "continent": "south_america",
+      "habitat": "みなみアメリカの ジャングル",
       "fact": "きの えだに さかさまに ぶらさがって、ゆーっくり うごく のんびりやさんだよ！",
       "sound": "すやすや…",
-      "teachTrap": "せかいで いちばん はやく はしるのかな？"
+      "teachTrap": "せかいで いちばん はやく はしるのかな？",
+      "mapPin": {
+        "x": 880.0,
+        "y": 259.8
+      }
     },
     {
-      "id": "capybara", "name": "カピバラ", "continent": "south_america", "habitat": "みなみアメリカの かわべ",
+      "id": "capybara",
+      "name": "カピバラ",
+      "continent": "south_america",
+      "habitat": "みなみアメリカの かわべ",
       "fact": "せかいで いちばん おおきな ネズミの なかま！みずあびが だーいすきだよ！",
       "sound": "キュルキュル！",
-      "teachTrap": "なんきょくの こおりの うえに すんでいるのかな？"
+      "teachTrap": "なんきょくの こおりの うえに すんでいるのかな？",
+      "mapPin": {
+        "x": 898.6,
+        "y": 296.1
+      }
     },
     {
-      "id": "kangaroo", "name": "カンガルー", "continent": "oceania", "habitat": "オーストラリアの そうげん",
+      "id": "kangaroo",
+      "name": "カンガルー",
+      "continent": "oceania",
+      "habitat": "オーストラリアの そうげん",
       "fact": "おなかの ふくろで あかちゃんを そだてるよ！つよい あしで ピョーンと おおきく ジャンプ！",
       "sound": "ピョーン！ピョーン！",
-      "teachTrap": "ヨーロッパの もりで とうみん するのかな？"
+      "teachTrap": "ヨーロッパの もりで とうみん するのかな？",
+      "mapPin": {
+        "x": 464.9,
+        "y": 319.2
+      }
     },
     {
-      "id": "koala", "name": "コアラ", "continent": "oceania", "habitat": "オーストラリアの ユーカリの もり",
+      "id": "koala",
+      "name": "コアラ",
+      "continent": "oceania",
+      "habitat": "オーストラリアの ユーカリの もり",
       "fact": "1にちの ほとんどを きの うえで ねて すごすよ！ユーカリの はっぱが だいこうぶつ！",
       "sound": "ぐーぐー（ねむる おと）",
-      "teachTrap": "ちゅうごくの たけを たべるのかな？"
+      "teachTrap": "ちゅうごくの たけを たべるのかな？",
+      "mapPin": {
+        "x": 497.6,
+        "y": 334.4
+      }
     },
     {
-      "id": "kiwi", "name": "キーウィ", "continent": "oceania", "habitat": "ニュージーランドの もり",
+      "id": "kiwi",
+      "name": "キーウィ",
+      "continent": "oceania",
+      "habitat": "ニュージーランドの もり",
       "fact": "つばさが ちいさくて とべない とり！ながい くちばしで つちの なかの エサを さがすよ！",
       "sound": "キィウィー！",
-      "teachTrap": "おおきな つばさで そらたかく とぶのかな？"
+      "teachTrap": "おおきな つばさで そらたかく とぶのかな？",
+      "mapPin": {
+        "x": 559.1,
+        "y": 352.0
+      }
     },
     {
-      "id": "penguin", "name": "コウテイペンギン", "continent": "antarctica", "habitat": "なんきょくの こおりの せかい",
+      "id": "penguin",
+      "name": "コウテイペンギン",
+      "continent": "antarctica",
+      "habitat": "なんきょくの こおりの せかい",
       "fact": "さむい なんきょくに すむ とり！そらは とべないけど、うみの なかを とぶように およぐよ！",
       "sound": "クワッ！クワッ！",
-      "teachTrap": "あつい アフリカの さばくに すんでいるのかな？"
+      "teachTrap": "あつい アフリカの さばくに すんでいるのかな？",
+      "mapPin": {
+        "x": 500.0,
+        "y": 433.7
+      }
     }
   ]
 }

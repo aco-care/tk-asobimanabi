@@ -41,12 +41,11 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
         const py = pad + (b.z - minZ) * cell;
         // 外周そのものが斜めにカットされた三角柱（四角い外枠を残さない！）
         if (b.shape === 'prism_ne') {
-          // 右上と左下を結ぶ対角線で左下角が欠けた三角（右上側が残る）
           return (
             <polygon
               key={i}
               points={`${px},${py} ${px + cell},${py} ${px + cell},${py + cell}`}
-              fill="#DCFCE7"
+              fill="#BBF7D0"
               stroke="#2D3142"
               strokeWidth="2.5"
               strokeLinejoin="round"
@@ -54,12 +53,11 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
           );
         }
         if (b.shape === 'prism_nw') {
-          // 右下角が欠けた三角（左上側が残る）
           return (
             <polygon
               key={i}
               points={`${px},${py} ${px + cell},${py} ${px},${py + cell}`}
-              fill="#DCFCE7"
+              fill="#BBF7D0"
               stroke="#2D3142"
               strokeWidth="2.5"
               strokeLinejoin="round"
@@ -67,12 +65,11 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
           );
         }
         if (b.shape === 'prism_sw') {
-          // 右上角が欠けた三角（左下側が残る）
           return (
             <polygon
               key={i}
               points={`${px},${py} ${px + cell},${py + cell} ${px},${py + cell}`}
-              fill="#DCFCE7"
+              fill="#BBF7D0"
               stroke="#2D3142"
               strokeWidth="2.5"
               strokeLinejoin="round"
@@ -80,12 +77,11 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
           );
         }
         if (b.shape === 'prism_se') {
-          // 左上角が欠けた三角（右下側が残る）
           return (
             <polygon
               key={i}
               points={`${px + cell},${py} ${px + cell},${py + cell} ${px},${py + cell}`}
-              fill="#DCFCE7"
+              fill="#BBF7D0"
               stroke="#2D3142"
               strokeWidth="2.5"
               strokeLinejoin="round"
@@ -99,7 +95,7 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
               y={py}
               width={cell}
               height={cell}
-              fill="#FFFFFF"
+              fill={b.shape === 'cylinder' ? '#FFF1F2' : '#E0F2FE'}
               stroke="#2D3142"
               strokeWidth="2.5"
               rx="1.5"
@@ -109,15 +105,21 @@ export function TopViewBlocksSVG({ blocks = [], size = 120 }) {
                 cx={px + cell / 2}
                 cy={py + cell / 2}
                 r={cell * 0.36}
-                fill="#FFE4E6"
+                fill="#FDA4AF"
                 stroke="#2D3142"
                 strokeWidth="2.4"
               />
             )}
             {b.shape === 'diag_nw_se' && (
               <>
-                <polygon points={`${px},${py} ${px + cell},${py + cell} ${px},${py + cell}`} fill="#DCFCE7" />
+                <polygon points={`${px},${py} ${px + cell},${py} ${px + cell},${py + cell}`} fill="#BBF7D0" />
                 <line x1={px} y1={py} x2={px + cell} y2={py + cell} stroke="#2D3142" strokeWidth="2.4" />
+              </>
+            )}
+            {b.shape === 'diag_ne_sw' && (
+              <>
+                <polygon points={`${px},${py} ${px + cell},${py} ${px},${py + cell}`} fill="#BBF7D0" />
+                <line x1={px + cell} y1={py} x2={px} y2={py + cell} stroke="#2D3142" strokeWidth="2.4" />
               </>
             )}
           </g>

@@ -5386,7 +5386,7 @@
         "x": 0,
         "y": 0,
         "z": 0,
-        "shape": "cube"
+        "shape": "ramp_w"
       },
       {
         "x": 1,
@@ -5404,6 +5404,12 @@
         "x": 1,
         "y": 0,
         "z": -1,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -1,
         "shape": "prism_ne"
       },
       {
@@ -5415,6 +5421,12 @@
       {
         "x": 3,
         "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 3,
+        "y": 1,
         "z": 0,
         "shape": "prism_ne"
       }
@@ -5456,7 +5468,7 @@
           {
             "x": 0,
             "z": 0,
-            "shape": "prism_sw"
+            "shape": "prism_se"
           },
           {
             "x": 1,
@@ -5476,7 +5488,7 @@
           {
             "x": 3,
             "z": 0,
-            "shape": "prism_ne"
+            "shape": "prism_sw"
           }
         ]
       },
@@ -5486,7 +5498,7 @@
           {
             "x": 0,
             "z": 0,
-            "shape": "cube"
+            "shape": "diag_ne_sw"
           },
           {
             "x": 1,
@@ -5512,7 +5524,7 @@
       }
     ],
     "answerId": "b1_a",
-    "characterHint": "まるい つつ（○）は ひだりから 2ばんめの てまえに あるよ！",
+    "characterHint": "ひだりの オレンジの すべりだいは うえから みると しかく！ピンクの まるの おくに さんかくが あるよ！",
     "parentQuestion": "p.32左1段目。円柱が『手前』にあるか『奥』にあるかを見極める問題です。"
   },
   {
@@ -5533,6 +5545,19 @@
         "shape": "cube"
       },
       {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "shape": "ramp_e"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1,
+        "shape": "cylinder",
+        "height": 1.75
+      },
+      {
         "x": 1,
         "y": 0,
         "z": 0,
@@ -5541,14 +5566,8 @@
       {
         "x": 1,
         "y": 0,
-        "z": -1,
-        "shape": "cylinder"
-      },
-      {
-        "x": 1,
-        "y": 0,
         "z": 1,
-        "shape": "cylinder"
+        "shape": "cube"
       },
       {
         "x": 2,
@@ -5557,10 +5576,16 @@
         "shape": "cube"
       },
       {
+        "x": 2,
+        "y": 1,
+        "z": 0,
+        "shape": "ramp_e"
+      },
+      {
         "x": 3,
         "y": 0,
         "z": 0,
-        "shape": "prism_ne"
+        "shape": "prism_sw"
       }
     ],
     "choices": [
@@ -5660,13 +5685,13 @@
           {
             "x": 3,
             "z": 0,
-            "shape": "prism_ne"
+            "shape": "prism_sw"
           }
         ]
       }
     ],
-    "answerId": "b2_a",
-    "characterHint": "まるい つつが おく と てまえに 2つ、みぎはしに ななめの つみきが ついているよ！",
+    "answerId": "b2_c",
+    "characterHint": "ピンクの まるい つつは おくに 1つだけ！てまえは しかくで、みぎはしは みどりの さんかくだよ！",
     "parentQuestion": "p.32左2段目。前後2つの円柱と右端のパーツの数を確認しましょう。"
   },
   {
@@ -5769,6 +5794,11 @@
         "id": "b3_b",
         "blocks": [
           {
+            "x": 1,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
             "x": 0,
             "z": 0,
             "shape": "cube"
@@ -5781,17 +5811,12 @@
           {
             "x": 2,
             "z": 0,
-            "shape": "cylinder"
-          },
-          {
-            "x": 1,
-            "z": -1,
             "shape": "cube"
           },
           {
             "x": 3,
             "z": 0,
-            "shape": "cube"
+            "shape": "cylinder"
           },
           {
             "x": 0,
@@ -5814,6 +5839,11 @@
         "id": "b3_c",
         "blocks": [
           {
+            "x": 2,
+            "z": -1,
+            "shape": "cylinder"
+          },
+          {
             "x": 0,
             "z": 0,
             "shape": "cube"
@@ -5827,11 +5857,6 @@
             "x": 2,
             "z": 0,
             "shape": "cube"
-          },
-          {
-            "x": 3,
-            "z": 0,
-            "shape": "cylinder"
           },
           {
             "x": 0,
@@ -5852,7 +5877,7 @@
       }
     ],
     "answerId": "b3_a",
-    "characterHint": "ひだりてまえ の かどが ななめに きられて さんかくに なっているよ！みぎおく に まる○！",
+    "characterHint": "みぎおくに ピンクの まる！ひだりてまえに みどりの さんかくが あるよ！",
     "parentQuestion": "p.32左3段目。左手前の角が斜めに欠けた外周シルエットを見抜く問題です。"
   },
   {
@@ -5882,7 +5907,8 @@
         "x": 1,
         "y": 0,
         "z": 0,
-        "shape": "cylinder"
+        "shape": "cylinder",
+        "height": 1.75
       },
       {
         "x": 2,
@@ -5914,6 +5940,11 @@
         "id": "b4_a",
         "blocks": [
           {
+            "x": 1,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
             "x": 0,
             "z": 0,
             "shape": "cube"
@@ -5926,11 +5957,6 @@
           {
             "x": 2,
             "z": 0,
-            "shape": "cube"
-          },
-          {
-            "x": 1,
-            "z": -1,
             "shape": "cube"
           },
           {
@@ -6022,7 +6048,7 @@
       }
     ],
     "answerId": "b4_b",
-    "characterHint": "まるい つつ の うしろ（おく）には つみきは ないよ！てまえに さんかくが ついているよ！",
+    "characterHint": "おくの 1れつに しかく・まる・しかくが ならんで、みどりの さんかくが 2つ あるよ！",
     "parentQuestion": "p.32右1段目（原本忠実修正済み）。円柱の奥にブロックが無いことと、一番手前の三角を確認しましょう。"
   },
   {
@@ -6046,13 +6072,20 @@
         "x": 1,
         "y": 0,
         "z": 0,
-        "shape": "cylinder"
+        "shape": "cylinder",
+        "height": 1.65
       },
       {
         "x": 2,
         "y": 0,
         "z": 0,
         "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "z": 0,
+        "shape": "prism_ne"
       },
       {
         "x": 0,
@@ -6078,14 +6111,14 @@
         "id": "b5_a",
         "blocks": [
           {
-            "x": 0,
+            "x": 1,
             "z": -1,
             "shape": "cube"
           },
           {
             "x": 2,
             "z": -1,
-            "shape": "cube"
+            "shape": "diag_nw_se"
           },
           {
             "x": 0,
@@ -6100,7 +6133,7 @@
           {
             "x": 2,
             "z": 0,
-            "shape": "diag_nw_se"
+            "shape": "cube"
           },
           {
             "x": 0,
@@ -6170,12 +6203,12 @@
           {
             "x": 2,
             "z": 0,
-            "shape": "cube"
+            "shape": "diag_nw_se"
           },
           {
             "x": 0,
             "z": 1,
-            "shape": "cube"
+            "shape": "diag_nw_se"
           },
           {
             "x": 1,
@@ -6185,13 +6218,13 @@
           {
             "x": 2,
             "z": 1,
-            "shape": "cube"
+            "shape": "diag_nw_se"
           }
         ]
       }
     ],
     "answerId": "b5_b",
-    "characterHint": "てまえの ひだり と みぎ の かどが どっちも ななめに カットされて、だいけい みたいに みえるよ！",
+    "characterHint": "みぎおくの 2だんめに みどりの さんかくが のってるよ！てまえの りょうはしも さんかく！",
     "parentQuestion": "p.32右2段目（新規完全収録）。左右手前がどちらも斜めに欠けた台形シルエットを確認しましょう。"
   },
   {

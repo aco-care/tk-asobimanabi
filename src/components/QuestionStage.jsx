@@ -235,8 +235,10 @@ export default function QuestionStage({
     }
   };
 
+  const isFitStage = q.type !== 'composition';
+
   return (
-    <div className="stage-screen">
+    <div className={`stage-screen ${isFitStage ? 'fit-viewport' : ''} ${isRevealed ? 'has-next-bar' : ''}`}>
       {/* 上部ナビ＆進捗メーター */}
       <header className="stage-topbar">
         <button type="button" className="icon-pill-btn" onClick={() => { sfx.tap(); stopSpeaking(); onGoHome(); }}>
