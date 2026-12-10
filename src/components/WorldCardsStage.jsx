@@ -4,7 +4,7 @@ import Mascot from './Mascot';
 import Icon5yo from './Icon5yo';
 import PhraseText from './PhraseText';
 import WorldMapSVG from './WorldMapSVG';
-import { sfx, speak } from '../utils/speech';
+import { sfx, speak, stopSpeaking } from '../utils/speech';
 
 const CONTINENTS = worldData.continents;
 const CONTINENT_MAP = Object.fromEntries(CONTINENTS.map((c) => [c.id, c]));
@@ -429,7 +429,14 @@ function saveStamps(data) {
   }
 }
 
-export default function WorldCardsStage({ onBack, onEarnStar }) {
+export default function WorldCardsStage({ onGoHome, onBack, onRecordMastery, onEarnStar }) {
+  const handleGoHome = () => {
+    sfx.tap();
+    stopSpeaking();
+    (onGoHome || onBack)?.();
+  };
+  const recordStar = onRecordMastery || onEarnStar;
+
   const [deck, setDeck] = useState('flags'); // 'flags' | 'animals' | 'passport'
   const [mode, setMode] = useState('explore'); // 'explore' | 'quiz' | 'teach'
   const [exploreView, setExploreView] = useState('spotlight'); // 'spotlight' (1枚集中) | 'grid' (一覧)
@@ -460,7 +467,7 @@ export default function WorldCardsStage({ onBack, onEarnStar }) {
       if (list.includes(id)) return prev;
       const next = { ...prev, [targetDeck]: [...list, id] };
       saveStamps(next);
-      onEarnStar?.(`world_${targetDeck}_${id}`);
+      recordStar?.(`world_${targetDeck}_${id}`);
       return next;
     });
   };
@@ -615,7 +622,7 @@ export default function WorldCardsStage({ onBack, onEarnStar }) {
     <div className={`stage-screen world-cards-screen ${isFitStage ? 'fit-viewport' : ''}`}>
       {/* ヘッダー */}
       <header className="stage-topbar">
-        <button type="button" className="icon-pill-btn" onClick={onBack}>
+        <button type="button" className="icon-pill-btn" onClick={handleGoHome}>
           <Icon5yo name="home" size={17} />
           <span>おうちへ</span>
         </button>
