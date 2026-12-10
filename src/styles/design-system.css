@@ -48,11 +48,15 @@ body,
 #root {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   font-family: var(--font-rounded);
   color: var(--ink);
   background: var(--cream);
-  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: manipulation;
   user-select: none;
 }
 
@@ -65,9 +69,12 @@ button {
 }
 
 .app-viewport {
-  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -75,18 +82,22 @@ button {
    ========================================================================== */
 .home-screen {
   position: relative;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: 18px 24px 28px;
+  padding: clamp(10px, 1.8dvh, 18px) 24px clamp(14px, 2.2dvh, 28px);
   background: linear-gradient(180deg, #BFEAFF 0%, #E4F6FF 44%, #F9FDF9 74%, #DFF7E7 100%);
   overflow: hidden;
+  overflow-x: clip;
 }
 
 .sky-decor {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
 }
@@ -3971,6 +3982,61 @@ button.flower-dot:disabled {
 }
 
 /* 高さが低い画面（横向きスマホ・コンパクトノートPC等）でも1画面に収める自動圧縮 */
+@media (max-height: 780px) and (min-width: 640px) {
+  .home-screen {
+    padding: 10px 20px 14px;
+  }
+
+  .home-center-stage {
+    gap: clamp(12px, 2dvh, 22px);
+    padding: 6px 0 6px;
+  }
+
+  .hero-mascot-col .mascot-wrap {
+    --mascot-size: clamp(136px, 22dvh, 184px) !important;
+  }
+
+  .hero-mascot-col .mascot-bubble {
+    padding: 9px 14px;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .daily-mission-card {
+    padding: 16px 22px 18px !important;
+    gap: 10px;
+  }
+
+  .daily-title {
+    font-size: clamp(22px, 3dvh, 28px);
+  }
+
+  .big-flower-slot {
+    padding: 8px 4px;
+  }
+
+  .btn-giant-start {
+    padding: 12px 18px;
+    font-size: clamp(17px, 2.3dvh, 21px);
+  }
+
+  .island-card {
+    padding: 12px 10px 12px;
+    gap: 4px;
+    border-radius: 22px;
+  }
+
+  .island-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .island-title {
+    font-size: 17px;
+  }
+}
+
 @media (max-height: 760px) {
   .stage-screen {
     padding-top: 8px;
