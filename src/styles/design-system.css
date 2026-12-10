@@ -3718,6 +3718,14 @@ button.flower-dot:disabled {
   letter-spacing: 0.06em;
 }
 
+.kata-guide-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .kata-draw-canvas {
   position: relative;
   z-index: 2;
@@ -3725,6 +3733,30 @@ button.flower-dot:disabled {
   height: 100%;
   touch-action: none;
   cursor: crosshair;
+}
+
+.kata-feedback-banner {
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.45;
+  animation: popIn 0.2s ease-out;
+}
+
+.kata-feedback-banner.warn {
+  background: #FFF7ED;
+  border: 2.5px solid #FB923C;
+  color: #C2410C;
+}
+
+.kata-feedback-banner.ok {
+  background: #ECFDF5;
+  border: 2.5px solid #4ADE80;
+  color: #166534;
 }
 
 .kata-board-actions {

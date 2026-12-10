@@ -2,23 +2,25 @@ import React, { useEffect, useRef, useState } from 'react';
 import katakanaData from '../data/katakana-all.json';
 import Mascot from './Mascot';
 import Icon5yo from './Icon5yo';
+import PhraseText from './PhraseText';
+import { drawKatakanaTemplate, evaluateKatakanaDrawing } from '../utils/katakanaGrader';
 import { sfx, speak, stopSpeaking } from '../utils/speech';
 
 const MASTERY_KEY = 'tk_asobimanabi_katakana_mastered_v1';
 
 /**
  * p.3〜p.10 カタカナ全90項目（濁音・半濁音・小書き・長音30字＋拗音36音＋単語24語）専用ステージ
- * - LetterSchool式3ステップ（①おてほんを みる → ②うすいせんを なぞる → ③じぶんで かく）
- * - p.6〜9 拗音は2マス（大きい文字＋小さいャュョ）の原本構成を忠実再現
- * - p.10 単語24語は「おとの リズム手拍子」＋「なぞり書き」で音と表記を結びつける
+ * - ガイドキャンバスと採点マスクを同一描画関数で完全一致（ズレゼロ）
+ * - 画数・網羅率・はみ出し正確率・連結成分（濁点゛・半濁点゜・小文字ャュョ・各文字の抜け）を厳密判定
+ * - 足りない部分はガイド上にソフトレッドでハイライトし、5歳児がすぐ気づいて書き直せる！
  */
 export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwitchToDotGrid }) {
   const [pageIdx, setPageIdx] = useState(0);
   const [itemIdx, setItemIdx] = useState(0);
   const [wordGroupIdx, setWordGroupIdx] = useState(0);
   const [step, setStep] = useState(1); // 1: なぞる (薄ガイド), 2: じぶんで かく (ガイドなし)
-  const [strokeCount, setStrokeCount] = useState(0);
   const [isDone, setIsDone] = useState(false);
+  const [feedback, setFeedback] = useState(null); // { type: 'ok'|'warn', text: string }
   const [activeBeat, setActiveBeat] = useState(-1);
   const [masteredIds, setMasteredIds] = useState(() => {
     try {
@@ -30,14 +32,19 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
   });
 
   const canvasRef = useRef(null);
+  const guideCanvasRef = useRef(null);
   const drawingRef = useRef(false);
-  const pointCountRef = useRef(0);
+  const strokesRef = useRef([]);
+  const currentStrokeRef = useRef([]);
 
   const page = katakanaData.pages[pageIdx];
   const isWordsPage = page.kind === 'words';
   const currentGroup = isWordsPage ? page.groups[wordGroupIdx] : null;
   const currentItems = isWordsPage ? currentGroup.words : page.items;
   const item = currentItems[itemIdx] || currentItems[0];
+
+  const canvasW = isWordsPage ? 520 : page.kind === 'digraph' ? 420 : 300;
+  const canvasH = isWordsPage ? 190 : 280;
 
   useEffect(() => {
     try {
@@ -52,11 +59,53 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
     setWordGroupIdx(0);
   }, [pageIdx]);
 
+  const redrawGuide = (missingOverlay = null) => {
+    const gCanvas = guideCanvasRef.current;
+    if (!gCanvas) return;
+    const gCtx = gCanvas.getContext('2d');
+    gCtx.clearRect(0, 0, canvasW, canvasH);
+
+    // ステップ1（なぞる）または単語ページでは薄いお手本を同一座標系で描画
+    if (step === 1 || isWordsPage) {
+      drawKatakanaTemplate(gCtx, {
+        width: canvasW,
+        height: canvasH,
+        kind: page.kind,
+        item,
+        color: 'rgba(148, 163, 184, 0.36)',
+      });
+    }
+
+    // 抜けている箇所があれば赤いハイライトでわかりやすく示す！
+    if (missingOverlay && missingOverlay.mask && (step === 1 || isWordsPage)) {
+      const { mask, gridW, gridH } = missingOverlay;
+      const ov = document.createElement('canvas');
+      ov.width = gridW;
+      ov.height = gridH;
+      const oCtx = ov.getContext('2d');
+      const imgData = oCtx.createImageData(gridW, gridH);
+      for (let i = 0; i < mask.length; i++) {
+        if (mask[i]) {
+          imgData.data[i * 4] = 239;
+          imgData.data[i * 4 + 1] = 68;
+          imgData.data[i * 4 + 2] = 68;
+          imgData.data[i * 4 + 3] = 175;
+        }
+      }
+      oCtx.putImageData(imgData, 0, 0);
+      gCtx.save();
+      gCtx.imageSmoothingEnabled = true;
+      gCtx.drawImage(ov, 0, 0, canvasW, canvasH);
+      gCtx.restore();
+    }
+  };
+
   useEffect(() => {
     setStep(1);
     setIsDone(false);
-    setStrokeCount(0);
-    pointCountRef.current = 0;
+    setFeedback(null);
+    strokesRef.current = [];
+    currentStrokeRef.current = [];
     setActiveBeat(-1);
     const ctx = canvasRef.current?.getContext('2d');
     if (ctx && canvasRef.current) {
@@ -71,15 +120,25 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
     };
   }, [item?.id, pageIdx, wordGroupIdx]);
 
-  const clearBoard = () => {
-    sfx.tap();
+  // ガイドキャンバス描画（フォント読込後＆ステップ変更時にも再描画）
+  useEffect(() => {
+    redrawGuide(null);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => redrawGuide(null)).catch(() => {});
+    }
+  }, [item?.id, pageIdx, wordGroupIdx, step, canvasW, canvasH]);
+
+  const clearBoard = (silent = false) => {
+    if (!silent) sfx.tap();
     const ctx = canvasRef.current?.getContext('2d');
     if (ctx && canvasRef.current) {
       ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
     }
-    setStrokeCount(0);
-    pointCountRef.current = 0;
+    strokesRef.current = [];
+    currentStrokeRef.current = [];
     setIsDone(false);
+    setFeedback(null);
+    redrawGuide(null);
   };
 
   const getPos = (e) => {
@@ -101,12 +160,20 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
     const ctx = canvas.getContext('2d');
     const p = getPos(e);
     drawingRef.current = true;
+    currentStrokeRef.current = [[p.x, p.y]];
+    if (feedback?.type === 'warn') {
+      setFeedback(null);
+      redrawGuide(null);
+    }
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = step === 1 ? '#2D3142' : '#E05A2B';
     ctx.lineWidth = isWordsPage ? 9 : 14;
     ctx.beginPath();
     ctx.moveTo(p.x, p.y);
+    // 短い点（濁点など）も1タップ描画できるように微小ラインを引く
+    ctx.lineTo(p.x + 0.5, p.y + 0.5);
+    ctx.stroke();
   };
 
   const onMove = (e) => {
@@ -115,36 +182,62 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
     const ctx = canvasRef.current?.getContext('2d');
     if (!ctx) return;
     const p = getPos(e);
+    const cur = currentStrokeRef.current;
+    const last = cur[cur.length - 1];
+    if (!last || Math.hypot(p.x - last[0], p.y - last[1]) >= 2) {
+      cur.push([p.x, p.y]);
+    }
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
-    pointCountRef.current += 1;
   };
 
   const onUp = () => {
     if (!drawingRef.current) return;
     drawingRef.current = false;
-    setStrokeCount((s) => s + 1);
+    const cur = currentStrokeRef.current;
+    if (cur.length >= 1) {
+      // 1タップの短い点（濁点・半濁点）でも画としてカウントできるよう2点化
+      if (cur.length === 1) cur.push([cur[0][0] + 1, cur[0][1] + 1]);
+      strokesRef.current.push(cur);
+    }
+    currentStrokeRef.current = [];
   };
 
   const handleCheck = () => {
-    if (pointCountRef.current < 10) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const result = evaluateKatakanaDrawing({
+      userCanvas: canvas,
+      kind: page.kind,
+      item,
+      step,
+      strokes: strokesRef.current,
+    });
+
+    if (!result.ok) {
       sfx.tryAgain();
-      speak('ゆびで しっかり なぞってから おしてね！');
+      setFeedback({ type: 'warn', text: result.message });
+      if (result.missingMask && result.gridW && result.gridH) {
+        redrawGuide({ mask: result.missingMask, gridW: result.gridW, gridH: result.gridH });
+      }
+      speak(result.message);
       return;
     }
+
     sfx.correct();
     if (step === 1 && !isWordsPage) {
-      // ステップ1（なぞる）完了 → ステップ2（じぶんで かく）へ
-      speak(`${item.text}、なぞり じょうず！こんどは おてほんを みながら じぶんで かいてみよう！`);
+      const msg = `${item.text}、なぞり じょうず！こんどは おてほんを みながら じぶんで かいてみよう！`;
+      setFeedback({ type: 'ok', text: 'なぞり クリア！つぎは じぶんで かいてみよう！' });
+      speak(msg);
       setStep(2);
-      const ctx = canvasRef.current?.getContext('2d');
-      if (ctx && canvasRef.current) {
-        ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-      }
-      setStrokeCount(0);
-      pointCountRef.current = 0;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokesRef.current = [];
+      currentStrokeRef.current = [];
     } else {
       setIsDone(true);
+      setFeedback({ type: 'ok', text: result.message });
       if (!masteredIds.includes(item.id)) {
         setMasteredIds((prev) => [...prev, item.id]);
         onRecordMastery?.(item.id);
@@ -182,9 +275,6 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
       speak('p.3 から p.10 の カタカナ ぜんぶ みたよ！すごーい！');
     }
   };
-
-  const canvasW = isWordsPage ? 520 : page.kind === 'digraph' ? 420 : 300;
-  const canvasH = isWordsPage ? 190 : 280;
 
   return (
     <div className="stage-screen katakana-stage">
@@ -234,7 +324,7 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
         </div>
       )}
 
-      {/* ページ内アイテム一覧（タップでどれでもすぐ練習！） */}
+      {/* ページ内アイテム一覧 */}
       <div className="kata-item-strip">
         {currentItems.map((it, idx) => {
           const done = masteredIds.includes(it.id);
@@ -252,7 +342,7 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
         })}
       </div>
 
-      {/* メイン練習エリア（左：おてほん＆ピヨたま / 右：なぞり・じぶんでかくボード） */}
+      {/* メイン練習エリア */}
       <div className="kata-main-grid">
         <div className="kata-model-panel">
           <div className="kata-model-head">
@@ -290,8 +380,8 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
           )}
 
           <div className="kata-mascot-tip">
-            <Mascot mood={isDone ? 'happy' : 'idle'} size={76} />
-            <p>{item.hint || item.speech}</p>
+            <Mascot mood={isDone ? 'happy' : feedback?.type === 'warn' ? 'thinking' : 'idle'} size={76} />
+            <p><PhraseText text={item.hint || item.speech} /></p>
           </div>
         </div>
 
@@ -320,7 +410,7 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
           </div>
 
           <div className={`kata-canvas-shell ${isWordsPage ? 'words' : page.kind}`}>
-            {/* 十字マス＋薄いお手本ガイド */}
+            {/* 十字マス＋ピクセル完全一致ガイドキャンバス */}
             <div className="kata-canvas-bg" aria-hidden="true">
               {!isWordsPage && (
                 <>
@@ -328,20 +418,12 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
                   <div className="kata-cross-v" />
                 </>
               )}
-              {(step === 1 || isWordsPage) && (
-                <div className={`kata-ghost-text ${isWordsPage ? 'words' : page.kind} ${item.small ? 'small-solo' : ''}`}>
-                  {isWordsPage
-                    ? item.word
-                    : page.kind === 'digraph'
-                      ? (
-                        <>
-                          <span>{item.chars[0]}</span>
-                          <span className="ghost-small">{item.chars[1]}</span>
-                        </>
-                      )
-                      : item.text}
-                </div>
-              )}
+              <canvas
+                ref={guideCanvasRef}
+                width={canvasW}
+                height={canvasH}
+                className="kata-guide-canvas"
+              />
             </div>
 
             <canvas
@@ -356,8 +438,14 @@ export default function KatakanaPracticeStage({ onGoHome, onRecordMastery, onSwi
             />
           </div>
 
+          {feedback && (
+            <div className={`kata-feedback-banner ${feedback.type}`} role="status">
+              <PhraseText text={feedback.text} />
+            </div>
+          )}
+
           <div className="kata-board-actions">
-            <button type="button" className="btn-secondary" onClick={clearBoard}>
+            <button type="button" className="btn-secondary" onClick={() => clearBoard(false)}>
               けす
             </button>
             {!isDone ? (
