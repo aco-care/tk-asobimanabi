@@ -360,6 +360,7 @@ export default function App() {
             <div className="cloud c1" />
             <div className="cloud c2" />
             <div className="sun-glow" />
+            <div className="meadow-hill-back" />
             <div className="meadow-hill" />
           </div>
 
@@ -424,103 +425,105 @@ export default function App() {
             </div>
           )}
 
-          <main className="home-hero">
-            <div className="hero-mascot-col">
-              <Mascot
-                mood={homeMood}
-                size={172}
-                isSpeaking={homeSpeaking}
-                speech={currentGreeting.display}
-                onClick={handleMascotTap}
-              />
-              <button type="button" className="tap-mascot-hint interactive" onClick={handleMascotTap}>
-                <Icon5yo name="sound_on" size={15} />
-                <span>ピヨたまに タッチ！</span>
-              </button>
-            </div>
-
-            <section className="daily-mission-card" aria-label="きょうのまなび">
-              <div className="daily-card-head">
-                <span className="daily-tag">
-                  <Icon5yo name="sun" size={16} />
-                  <span>きょうは 5もん！</span>
-                </span>
-                <span className="streak-tag">
-                  <Icon5yo name="flame" size={16} />
-                  <span>{progress.streakDays}にち れんぞく</span>
-                </span>
-              </div>
-
-              <h1 className="daily-title">きょうの まなび</h1>
-
-              <div className="daily-flower-track" aria-label={`きょうの しんちょく ${dailyDone} / ${progress.todayTarget}`}>
-                {Array.from({ length: progress.todayTarget }).map((_, i) => (
-                  <div key={i} className={`big-flower-slot flat-indicator ${i < dailyDone ? 'bloomed' : ''}`}>
-                    <Icon5yo name={i < dailyDone ? 'flower' : 'sprout'} size={28} />
-                    <span className="slot-num">{i + 1}</span>
-                  </div>
-                ))}
-              </div>
-
-              <p className="daily-sub-note">
-                <PhraseText
-                  text={
-                    dailyComplete
-                      ? 'きょうの 5もん クリア！おかわり チャレンジも できるよ！'
-                      : `あと ${progress.todayTarget - dailyDone}もんで はなまるスタンプ！`
-                  }
+          <div className="home-center-stage">
+            <main className="home-hero">
+              <div className="hero-mascot-col">
+                <Mascot
+                  mood={homeMood}
+                  size={172}
+                  isSpeaking={homeSpeaking}
+                  speech={currentGreeting.display}
+                  onClick={handleMascotTap}
                 />
-              </p>
+                <button type="button" className="tap-mascot-hint interactive" onClick={handleMascotTap}>
+                  <Icon5yo name="sound_on" size={15} />
+                  <span>ピヨたまに タッチ！</span>
+                </button>
+              </div>
 
-              <button
-                type="button"
-                className="btn-giant-start"
-                onClick={() => startDaily(dailyComplete ? 1 : 0)}
-              >
-                <Icon5yo name={dailyComplete ? 'flame' : 'rocket'} size={28} />
-                <PhraseText text={dailyComplete ? 'おかわり チャレンジ！' : 'きょうの まなびを はじめる！'} />
+              <section className="daily-mission-card" aria-label="きょうのまなび">
+                <div className="daily-card-head">
+                  <span className="daily-tag">
+                    <Icon5yo name="sun" size={16} />
+                    <span>きょうは 5もん！</span>
+                  </span>
+                  <span className="streak-tag">
+                    <Icon5yo name="flame" size={16} />
+                    <span>{progress.streakDays}にち れんぞく</span>
+                  </span>
+                </div>
+
+                <h1 className="daily-title">きょうの まなび</h1>
+
+                <div className="daily-flower-track" aria-label={`きょうの しんちょく ${dailyDone} / ${progress.todayTarget}`}>
+                  {Array.from({ length: progress.todayTarget }).map((_, i) => (
+                    <div key={i} className={`big-flower-slot flat-indicator ${i < dailyDone ? 'bloomed' : ''}`}>
+                      <Icon5yo name={i < dailyDone ? 'flower' : 'sprout'} size={28} />
+                      <span className="slot-num">{i + 1}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="daily-sub-note">
+                  <PhraseText
+                    text={
+                      dailyComplete
+                        ? 'きょうの 5もん クリア！おかわり チャレンジも できるよ！'
+                        : `あと ${progress.todayTarget - dailyDone}もんで はなまるスタンプ！`
+                    }
+                  />
+                </p>
+
+                <button
+                  type="button"
+                  className="btn-giant-start"
+                  onClick={() => startDaily(dailyComplete ? 1 : 0)}
+                >
+                  <Icon5yo name={dailyComplete ? 'flame' : 'rocket'} size={28} />
+                  <PhraseText text={dailyComplete ? 'おかわり チャレンジ！' : 'きょうの まなびを はじめる！'} />
+                </button>
+              </section>
+            </main>
+
+            {/* 下部：4つの主役アイランド（3D・書く・せかいカード・全10単元マップ） */}
+            <section className="home-islands cols-4" aria-label="あそびまなびエリア">
+              <button type="button" className="island-card island-3d" onClick={() => startDomain('shape3d')}>
+                <div className="island-badge">3Dたいけん</div>
+                <div className="island-icon-wrap">
+                  <Icon5yo name="cube3d" size={46} />
+                </div>
+                <div className="island-title">3Dかたち</div>
+                <div className="island-desc"><PhraseText text="せんむすび・3D・つみき" /></div>
+              </button>
+
+              <button type="button" className="island-card island-write" onClick={() => { sfx.tap(); setScreen('katakana_stage'); }}>
+                <div className="island-badge">かく れんしゅう</div>
+                <div className="island-icon-wrap">
+                  <Icon5yo name="crayon" size={46} />
+                </div>
+                <div className="island-title">かく ひろば</div>
+                <div className="island-desc"><PhraseText text="カタカナ90・てんずけい" /></div>
+              </button>
+
+              <button type="button" className="island-card island-mirror" onClick={() => { sfx.tap(); setScreen('world_cards'); }}>
+                <div className="island-badge">せかいちず</div>
+                <div className="island-icon-wrap">
+                  <Icon5yo name="globe" size={46} />
+                </div>
+                <div className="island-title">せかいカード</div>
+                <div className="island-desc"><PhraseText text="こっき・せかいのどうぶつ" /></div>
+              </button>
+
+              <button type="button" className="island-card island-map" onClick={() => { sfx.tap(); setScreen('map'); }}>
+                <div className="island-badge">ぜんぶの しま</div>
+                <div className="island-icon-wrap">
+                  <Icon5yo name="map" size={46} />
+                </div>
+                <div className="island-title">たんけんマップ</div>
+                <div className="island-desc"><PhraseText text="9がつ ぜんぶ 35ページ！" /></div>
               </button>
             </section>
-          </main>
-
-          {/* 下部：4つの主役アイランド（3D・書く・せかいカード・全10単元マップ） */}
-          <section className="home-islands cols-4" aria-label="あそびまなびエリア">
-            <button type="button" className="island-card island-3d" onClick={() => startDomain('shape3d')}>
-              <div className="island-badge">3Dたいけん</div>
-              <div className="island-icon-wrap">
-                <Icon5yo name="cube3d" size={44} />
-              </div>
-              <div className="island-title">3Dかたち</div>
-              <div className="island-desc"><PhraseText text="せんむすび・3D・つみき" /></div>
-            </button>
-
-            <button type="button" className="island-card island-write" onClick={() => { sfx.tap(); setScreen('katakana_stage'); }}>
-              <div className="island-badge">かく れんしゅう</div>
-              <div className="island-icon-wrap">
-                <Icon5yo name="crayon" size={44} />
-              </div>
-              <div className="island-title">かく ひろば</div>
-              <div className="island-desc"><PhraseText text="カタカナ90・てんずけい" /></div>
-            </button>
-
-            <button type="button" className="island-card island-mirror" onClick={() => { sfx.tap(); setScreen('world_cards'); }}>
-              <div className="island-badge">せかいちず</div>
-              <div className="island-icon-wrap">
-                <Icon5yo name="globe" size={44} />
-              </div>
-              <div className="island-title">せかいカード</div>
-              <div className="island-desc"><PhraseText text="こっき・せかいのどうぶつ" /></div>
-            </button>
-
-            <button type="button" className="island-card island-map" onClick={() => { sfx.tap(); setScreen('map'); }}>
-              <div className="island-badge">ぜんぶの しま</div>
-              <div className="island-icon-wrap">
-                <Icon5yo name="map" size={44} />
-              </div>
-              <div className="island-title">たんけんマップ</div>
-              <div className="island-desc"><PhraseText text="9がつ ぜんぶ 35ページ！" /></div>
-            </button>
-          </section>
+          </div>
 
           {stampModalOpen && (
             <div className="modal5-backdrop" role="dialog" aria-modal="true" onClick={() => setStampModalOpen(false)}>

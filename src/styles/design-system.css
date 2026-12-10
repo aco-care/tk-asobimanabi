@@ -78,9 +78,9 @@ button {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 20px 26px;
-  background: linear-gradient(180deg, #C7EEFF 0%, #EAF8FF 48%, #FFFDF5 82%);
+  justify-content: flex-start;
+  padding: 18px 24px 28px;
+  background: linear-gradient(180deg, #BFEAFF 0%, #E4F6FF 44%, #F9FDF9 74%, #DFF7E7 100%);
   overflow: hidden;
 }
 
@@ -93,68 +93,79 @@ button {
 
 .sun-glow {
   position: absolute;
-  top: -50px;
-  right: 90px;
-  width: 190px;
-  height: 190px;
+  top: 22px;
+  right: 4.5%;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 102, 0.72) 0%, rgba(255, 224, 102, 0) 70%);
+  background: radial-gradient(circle, #FFE57F 0%, rgba(255, 224, 102, 0.72) 42%, rgba(255, 224, 102, 0) 74%);
 }
 
 .cloud {
   position: absolute;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(75, 182, 240, 0.12);
+  box-shadow: 0 6px 20px rgba(75, 182, 240, 0.14);
 }
 
 .cloud.c1 {
-  width: 130px;
+  width: 136px;
   height: 44px;
-  top: 72px;
-  left: 6%;
+  top: 86px;
+  left: 4%;
   animation: cloudFloat 16s ease-in-out infinite alternate;
 }
 
 .cloud.c1::before {
   content: '';
   position: absolute;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   top: -26px;
   left: 24px;
 }
 
 .cloud.c2 {
-  width: 155px;
-  height: 48px;
-  top: 108px;
-  right: 7%;
+  width: 152px;
+  height: 46px;
+  top: 138px;
+  right: 11%;
   animation: cloudFloat 20s ease-in-out infinite alternate-reverse;
 }
 
 .cloud.c2::before {
   content: '';
   position: absolute;
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  top: -32px;
+  background: rgba(255, 255, 255, 0.92);
+  top: -30px;
   right: 28px;
+}
+
+.meadow-hill-back {
+  position: absolute;
+  bottom: -60px;
+  left: -14%;
+  width: 128%;
+  height: clamp(230px, 34vh, 360px);
+  background: linear-gradient(180deg, #D5F8DF 0%, #B3F0C6 100%);
+  border-radius: 50% 50% 0 0;
+  opacity: 0.78;
 }
 
 .meadow-hill {
   position: absolute;
-  bottom: -95px;
-  left: -10%;
-  width: 120%;
-  height: 210px;
-  background: linear-gradient(180deg, #B9F3CA 0%, #86E5A4 100%);
-  border-radius: 50% 50% 0 0;
-  opacity: 0.7;
+  bottom: -86px;
+  left: -12%;
+  width: 124%;
+  height: clamp(190px, 26vh, 290px);
+  background: linear-gradient(180deg, #A9EFBF 0%, #7CE09C 100%);
+  border-radius: 52% 48% 0 0;
+  opacity: 0.85;
 }
 
 @keyframes cloudFloat {
@@ -166,7 +177,7 @@ button {
 .home-topbar {
   position: relative;
   z-index: 2;
-  max-width: 1040px;
+  max-width: 1080px;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -180,8 +191,8 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  padding: 8px 16px 8px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 8px 18px 8px 12px;
   border-radius: 999px;
   box-shadow: 0 4px 14px rgba(33, 135, 196, 0.12);
 }
@@ -242,7 +253,7 @@ button {
 }
 
 .parent-entry-btn {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 2px solid #CBD5E1;
   padding: 9px 14px;
   border-radius: 999px;
@@ -258,33 +269,69 @@ button {
   color: var(--ink);
 }
 
+/* Home Center Stage（ヒーロー＋4アイランドを一体バランスで中央配置） */
+.home-center-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 3.2vh, 36px);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 0 12px;
+}
+
 /* Home Hero */
 .home-hero {
   position: relative;
   z-index: 2;
-  max-width: 1000px;
   width: 100%;
-  margin: 14px auto;
+  margin: 0;
   display: grid;
-  grid-template-columns: minmax(250px, 0.92fr) minmax(300px, 1.18fr);
+  grid-template-columns: minmax(260px, 0.88fr) minmax(340px, 1.12fr);
   align-items: center;
-  gap: 24px;
+  gap: clamp(20px, 3vw, 38px);
 }
 
 .hero-mascot-col {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.hero-mascot-col::before {
+  content: '';
+  position: absolute;
+  bottom: 24px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-mascot-col > * {
+  position: relative;
+  z-index: 1;
 }
 
 .tap-mascot-hint {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 800;
   color: #1F5E8C;
-  background: rgba(255, 255, 255, 0.78);
-  padding: 5px 14px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 6px 16px;
   border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(31, 94, 140, 0.08);
 }
 
 /* Mascot animations */
@@ -561,28 +608,28 @@ button {
 .home-islands {
   position: relative;
   z-index: 2;
-  max-width: 1000px;
+  max-width: 1080px;
   width: 100%;
-  margin: 8px auto 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 18px;
 }
 
 .home-islands.cols-4 {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .island-card {
   position: relative;
   background: #FFFFFF;
-  border-radius: 24px;
-  padding: 16px 12px;
+  border-radius: 26px;
+  padding: 20px 14px 18px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s;
 }
 
@@ -615,9 +662,9 @@ button {
 }
 
 .island-badge {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 900;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: #F1F5F9;
   color: var(--ink);
@@ -636,13 +683,13 @@ button {
 }
 
 .island-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 900;
   color: var(--ink);
 }
 
 .island-desc {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -2518,6 +2565,26 @@ button.flower-dot:disabled {
 
 /* --- Tier 3: タブレット横・PC (>= 960px) --- */
 @media (min-width: 960px) {
+  .hero-mascot-col .mascot-wrap {
+    --mascot-size: 208px !important;
+  }
+
+  .hero-mascot-col .mascot-bubble {
+    font-size: 17px;
+    padding: 14px 20px;
+    max-width: 340px;
+  }
+
+  .daily-mission-card {
+    padding: 28px 30px 30px;
+  }
+
+  .island-icon-wrap {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+  }
+
   .stage-topbar,
   .stage-prompt-row,
   .subtab-bar,
@@ -2560,7 +2627,7 @@ button.flower-dot:disabled {
   }
 
   .hero-mascot-col .mascot-wrap {
-    --mascot-size: 146px !important;
+    --mascot-size: 158px !important;
   }
 
   .home-islands.cols-4 {
@@ -2590,6 +2657,24 @@ button.flower-dot:disabled {
   .home-screen {
     padding: max(8px, env(safe-area-inset-top)) 10px max(20px, env(safe-area-inset-bottom));
     gap: 0;
+  }
+
+  .home-center-stage {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 6px 0 8px;
+  }
+
+  .hero-mascot-col::before {
+    display: none;
+  }
+
+  .meadow-hill-back {
+    height: 180px;
+  }
+
+  .meadow-hill {
+    height: 150px;
   }
 
   .home-topbar {
