@@ -3774,18 +3774,86 @@ button.flower-dot:disabled {
 }
 
 /* ==========================================================================
-   学習ステージ共通：PC・タブレットでの過剰下部余白解消（fit-viewport）
+   全端末自動最適化レイアウト（スマホ縦/横・タブレット・ノートPC・大画面PC）
+   dvh（動的ビューポート高）× vw × clamp() で画面サイズに応じて自動スケール！
    ========================================================================== */
+.stage-screen {
+  min-height: 100dvh;
+  gap: clamp(8px, 1.4dvh, 16px);
+}
+
 .stage-screen.fit-viewport {
-  padding-bottom: 24px;
+  padding-bottom: 20px;
 }
 
 .stage-screen.fit-viewport.has-next-bar {
-  padding-bottom: 96px;
+  padding-bottom: 92px;
+}
+
+/* 点図形ボード：端末の幅と高さの両方から自動で最適サイズを計算 */
+.dotgrid-stage {
+  width: fit-content;
+  min-width: min(100%, 540px);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: clamp(12px, 1.8dvh, 20px) clamp(12px, 2.4vw, 28px);
+  gap: clamp(8px, 1.3dvh, 14px);
+}
+
+.dotgrid-tip-pill {
+  background: #FFF7ED;
+  border: 2px solid #FED7AA;
+  color: #9A3412;
+  font-size: clamp(11.5px, 1.35vw, 14px);
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.dotgrid-pair {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(10px, 2.6vw, 34px);
+  width: 100%;
+}
+
+.dotgrid-svg {
+  width: min(300px, 42vw, 44dvh) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+}
+
+.dotgrid-svg.rect-6x8 {
+  width: min(310px, 42vw, 37dvh) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 639px) {
+  .dotgrid-stage {
+    width: 100%;
+    min-width: 0;
+    border-radius: 22px;
+    padding: 12px 10px 14px;
+  }
+
+  .dotgrid-label {
+    font-size: 12.5px;
+  }
 }
 
 @media (min-width: 960px) {
-  .stage-screen.fit-viewport .stage-question-body,
+  .stage-screen.fit-viewport .stage-question-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-block: clamp(2px, 0.8dvh, 10px) 10px;
+  }
+
   .stage-screen.fit-viewport .world-quiz-panel {
     flex: 1;
     display: flex;
@@ -3795,16 +3863,37 @@ button.flower-dot:disabled {
   }
 
   .stage-screen.fit-viewport .scene3d-canvas-wrap {
-    height: clamp(320px, 46vh, 460px);
+    height: clamp(240px, 44dvh, 450px);
   }
 
   .stage-screen.fit-viewport .visual-hero-card {
-    min-height: clamp(270px, 40vh, 410px);
-    padding: 26px;
+    min-height: clamp(220px, 38dvh, 400px);
+    padding: clamp(16px, 2.4dvh, 26px);
   }
 
   .stage-screen.fit-viewport .choice-card {
-    min-height: clamp(124px, 16vh, 168px);
+    min-height: clamp(108px, 15dvh, 164px);
+  }
+}
+
+/* 高さが低い画面（横向きスマホ・コンパクトノートPC等）でも1画面に収める自動圧縮 */
+@media (max-height: 760px) {
+  .stage-screen {
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .prompt-card {
+    padding: 10px 14px;
+  }
+
+  .prompt-text {
+    font-size: clamp(16px, 2vw, 19px);
+    margin-bottom: 6px;
+  }
+
+  .stage-prompt-row .mascot-wrap {
+    --mascot-size: 68px !important;
   }
 }
 

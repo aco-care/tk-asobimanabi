@@ -601,22 +601,28 @@ export function DotGridBoard({ question, onComplete }) {
 
   const [edges, setEdges] = useState([]); // ["x1,y1|x2,y2"]
   const [arcs, setArcs] = useState([]); // [{ from, to, sweep }]
+  const [history, setHistory] = useState([]); // [{ type: 'edge'|'arc', key }]
   const [tool, setTool] = useState('line'); // 'line' | 'arc_pos' | 'arc_neg'
   const [activeDot, setActiveDot] = useState(null);
+  const [dragState, setDragState] = useState(null); // { from, x, y, hoverKey }
   const [done, setDone] = useState(false);
+
+  const svgRef = useRef(null);
+  const movedDuringDragRef = useRef(false);
 
   useEffect(() => {
     setEdges([]);
     setArcs([]);
+    setHistory([]);
     setTool('line');
     setActiveDot(null);
+    setDragState(null);
     setDone(false);
   }, [question.id]);
 
   const normEdge = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
   const normArcKey = (arc) => {
-    // 始点と終点を入れ替えると sweep が反転する幾何学的等価性を正規化！
     if (arc.from < arc.to) return `${arc.from}|${arc.to}|${arc.sweep}`;
     return `${arc.to}|${arc.from}|${arc.sweep ? 0 : 1}`;
   };
@@ -654,29 +660,141 @@ export function DotGridBoard({ question, onComplete }) {
   const targetUnitSet = expandToUnitEdges(targetEdges);
   const targetArcSet = new Set(targetArcs.map(normArcKey));
 
-  const handleDotClick = (key) => {
-    if (done) return;
+  const pad = 22;
+  const step = cols >= 6 ? 32 : 36;
+  const gridW = pad * 2 + step * (cols - 1);
+  const gridH = pad * 2 + step * (rows - 1);
+
+  const coord = (k) => {
+    const [x, y] = k.split(',').map(Number);
+    return [pad + x * step, pad + y * step];
+  };
+
+  const toggleConnection = (fromKey, toKey) => {
+    if (!fromKey || !toKey || fromKey === toKey) return;
     sfx.tap();
-    if (!activeDot) {
-      setActiveDot(key);
-      return;
-    }
-    if (activeDot === key) {
-      setActiveDot(null);
-      return;
-    }
     if (tool === 'line') {
-      const id = normEdge(activeDot, key);
-      setEdges((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
+      const id = normEdge(fromKey, toKey);
+      setEdges((prev) => {
+        if (prev.includes(id)) {
+          setHistory((h) => h.filter((item) => !(item.type === 'edge' && item.key === id)));
+          return prev.filter((e) => e !== id);
+        }
+        setHistory((h) => [...h, { type: 'edge', key: id }]);
+        return [...prev, id];
+      });
     } else {
-      const newArc = { from: activeDot, to: key, sweep: tool === 'arc_pos' ? 1 : 0 };
+      const newArc = { from: fromKey, to: toKey, sweep: tool === 'arc_pos' ? 1 : 0 };
       const k = normArcKey(newArc);
       setArcs((prev) => {
         const exists = prev.some((a) => normArcKey(a) === k);
-        return exists ? prev.filter((a) => normArcKey(a) !== k) : [...prev, newArc];
+        if (exists) {
+          setHistory((h) => h.filter((item) => !(item.type === 'arc' && item.key === k)));
+          return prev.filter((a) => normArcKey(a) !== k);
+        }
+        setHistory((h) => [...h, { type: 'arc', key: k }]);
+        return [...prev, newArc];
       });
     }
-    setActiveDot(key);
+  };
+
+  const removeSingleEdge = (id) => {
+    if (done) return;
+    sfx.tap();
+    setEdges((prev) => prev.filter((e) => e !== id));
+    setHistory((h) => h.filter((item) => !(item.type === 'edge' && item.key === id)));
+    setActiveDot(null);
+  };
+
+  const removeSingleArc = (arcObj) => {
+    if (done) return;
+    sfx.tap();
+    const k = normArcKey(arcObj);
+    setArcs((prev) => prev.filter((a) => normArcKey(a) !== k));
+    setHistory((h) => h.filter((item) => !(item.type === 'arc' && item.key === k)));
+    setActiveDot(null);
+  };
+
+  const getSvgCoords = (e) => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const rect = svg.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * gridW;
+    const y = ((e.clientY - rect.top) / rect.height) * gridH;
+    return { x, y };
+  };
+
+  const findNearestDot = (pt, maxDist = step * 0.48) => {
+    if (!pt) return null;
+    const gx = Math.round((pt.x - pad) / step);
+    const gy = Math.round((pt.y - pad) / step);
+    if (gx < 0 || gx >= cols || gy < 0 || gy >= rows) return null;
+    const cx = pad + gx * step;
+    const cy = pad + gy * step;
+    if (Math.hypot(pt.x - cx, pt.y - cy) <= maxDist) {
+      return `${gx},${gy}`;
+    }
+    return null;
+  };
+
+  const handleSvgPointerDown = (e) => {
+    if (done) return;
+    const pt = getSvgCoords(e);
+    const dotKey = findNearestDot(pt);
+    if (!dotKey) {
+      // 何もない場所をタップしたら選択解除（ペンを離す）
+      if (activeDot) {
+        sfx.tap();
+        setActiveDot(null);
+      }
+      return;
+    }
+    e.preventDefault();
+    svgRef.current?.setPointerCapture?.(e.pointerId);
+    movedDuringDragRef.current = false;
+    const [cx, cy] = coord(dotKey);
+    setDragState({ from: dotKey, x: cx, y: cy, hoverKey: dotKey });
+  };
+
+  const handleSvgPointerMove = (e) => {
+    if (!dragState || done) return;
+    e.preventDefault();
+    const pt = getSvgCoords(e);
+    if (!pt) return;
+    const [fx, fy] = coord(dragState.from);
+    if (Math.hypot(pt.x - fx, pt.y - fy) > 10) {
+      movedDuringDragRef.current = true;
+    }
+    const hoverKey = findNearestDot(pt);
+    setDragState((prev) => (prev ? { ...prev, x: pt.x, y: pt.y, hoverKey } : null));
+  };
+
+  const handleSvgPointerUp = (e) => {
+    if (!dragState || done) return;
+    const pt = getSvgCoords(e);
+    const endKey = findNearestDot(pt) || dragState.hoverKey;
+    const startKey = dragState.from;
+    const wasDrag = movedDuringDragRef.current;
+    setDragState(null);
+
+    if (wasDrag && endKey && endKey !== startKey) {
+      // ドラッグで2点を結んだ場合：線を引いて自動でペンを離す（離れた点への移動が超スムーズ！）
+      toggleConnection(startKey, endKey);
+      setActiveDot(null);
+      return;
+    }
+
+    // タップ操作の場合：1点目選択 → 2点目タップで線を引いて自動でペンを離す！
+    if (!activeDot) {
+      sfx.tap();
+      setActiveDot(startKey);
+    } else if (activeDot === startKey) {
+      sfx.tap();
+      setActiveDot(null);
+    } else {
+      toggleConnection(activeDot, startKey);
+      setActiveDot(null);
+    }
   };
 
   const checkAnswer = () => {
@@ -688,73 +806,163 @@ export function DotGridBoard({ question, onComplete }) {
       targetArcSet.size === userArcSet.size && [...targetArcSet].every((a) => userArcSet.has(a));
     if (edgesMatch && arcsMatch) {
       setDone(true);
+      setActiveDot(null);
       onComplete(true);
     } else {
       onComplete(false);
     }
   };
 
-  const renderGrid = (edgeList, arcList, interactive) => {
-    const pad = 22;
-    const step = cols >= 6 ? 32 : 36;
-    const w = pad * 2 + step * (cols - 1);
-    const h = pad * 2 + step * (rows - 1);
-    const coord = (k) => {
-      const [x, y] = k.split(',').map(Number);
-      return [pad + x * step, pad + y * step];
-    };
+  const arcPathFromCoords = (x1, y1, x2, y2, sweep) => {
+    const r = Math.hypot(x2 - x1, y2 - y1) / 2;
+    return `M ${x1} ${y1} A ${r} ${r} 0 0 ${sweep} ${x2} ${y2}`;
+  };
 
+  const renderGrid = (edgeList, arcList, interactive) => {
     const arcPath = (a) => {
       const [x1, y1] = coord(a.from);
       const [x2, y2] = coord(a.to);
-      const r = Math.hypot(x2 - x1, y2 - y1) / 2;
-      return `M ${x1} ${y1} A ${r} ${r} 0 0 ${a.sweep} ${x2} ${y2}`;
+      return arcPathFromCoords(x1, y1, x2, y2, a.sweep);
     };
 
+    // ドラッグ中のプレビュー座標（近くの点にピタッと吸着！）
+    let previewEl = null;
+    if (interactive && dragState && movedDuringDragRef.current) {
+      const [x1, y1] = coord(dragState.from);
+      const [x2, y2] =
+        dragState.hoverKey && dragState.hoverKey !== dragState.from
+          ? coord(dragState.hoverKey)
+          : [dragState.x, dragState.y];
+      if (tool === 'line') {
+        previewEl = (
+          <line
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="#FF8A3D"
+            strokeWidth="4"
+            strokeDasharray="6 4"
+            strokeLinecap="round"
+            pointerEvents="none"
+          />
+        );
+      } else {
+        previewEl = (
+          <path
+            d={arcPathFromCoords(x1, y1, x2, y2, tool === 'arc_pos' ? 1 : 0)}
+            fill="none"
+            stroke="#FF8A3D"
+            strokeWidth="4"
+            strokeDasharray="6 4"
+            strokeLinecap="round"
+            pointerEvents="none"
+          />
+        );
+      }
+    }
+
     return (
-      <svg viewBox={`0 0 ${w} ${h}`} className={`dotgrid-svg ${cols >= 6 ? 'rect-6x8' : ''} ${interactive ? 'interactive' : 'model'}`}>
+      <svg
+        ref={interactive ? svgRef : undefined}
+        viewBox={`0 0 ${gridW} ${gridH}`}
+        className={`dotgrid-svg ${cols >= 6 ? 'rect-6x8' : ''} ${interactive ? 'interactive' : 'model'}`}
+        style={interactive ? { touchAction: 'none' } : undefined}
+        onPointerDown={interactive ? handleSvgPointerDown : undefined}
+        onPointerMove={interactive ? handleSvgPointerMove : undefined}
+        onPointerUp={interactive ? handleSvgPointerUp : undefined}
+        onPointerCancel={interactive ? () => setDragState(null) : undefined}
+      >
         {edgeList.map((e, i) => {
           const [a, b] = Array.isArray(e) ? e : e.split('|');
           const [x1, y1] = coord(a);
           const [x2, y2] = coord(b);
+          const edgeId = Array.isArray(e) ? normEdge(a, b) : e;
           return (
-            <line
-              key={`e-${i}`}
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              stroke={interactive ? '#FF6B6B' : '#2187C4'}
-              strokeWidth="4.2"
-              strokeLinecap="round"
-            />
+            <g key={`e-${i}`}>
+              {interactive && !done && (
+                <line
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke="transparent"
+                  strokeWidth="16"
+                  style={{ cursor: 'pointer' }}
+                  onPointerDown={(ev) => {
+                    // 端点（点の上）でなければ、線タップでその1本だけ消せる！
+                    const pt = getSvgCoords(ev);
+                    if (!findNearestDot(pt, step * 0.34)) {
+                      ev.stopPropagation();
+                      removeSingleEdge(edgeId);
+                    }
+                  }}
+                />
+              )}
+              <line
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke={interactive ? '#FF6B6B' : '#2187C4'}
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                pointerEvents="none"
+              />
+            </g>
           );
         })}
         {arcList.map((a, i) => (
-          <path
-            key={`a-${i}`}
-            d={arcPath(a)}
-            fill="none"
-            stroke={interactive ? '#FF6B6B' : '#2187C4'}
-            strokeWidth="4.2"
-            strokeLinecap="round"
-          />
+          <g key={`a-${i}`}>
+            {interactive && !done && (
+              <path
+                d={arcPath(a)}
+                fill="none"
+                stroke="transparent"
+                strokeWidth="16"
+                style={{ cursor: 'pointer' }}
+                onPointerDown={(ev) => {
+                  const pt = getSvgCoords(ev);
+                  if (!findNearestDot(pt, step * 0.34)) {
+                    ev.stopPropagation();
+                    removeSingleArc(a);
+                  }
+                }}
+              />
+            )}
+            <path
+              d={arcPath(a)}
+              fill="none"
+              stroke={interactive ? '#FF6B6B' : '#2187C4'}
+              strokeWidth="4.2"
+              strokeLinecap="round"
+              pointerEvents="none"
+            />
+          </g>
         ))}
+
+        {previewEl}
+
         {Array.from({ length: rows }).map((_, y) =>
           Array.from({ length: cols }).map((__, x) => {
             const key = `${x},${y}`;
             const [cx, cy] = coord(key);
-            const isSel = interactive && activeDot === key;
+            const isSel = interactive && (activeDot === key || dragState?.from === key);
+            const isHover = interactive && dragState?.hoverKey === key && dragState?.from !== key;
             return (
-              <g key={key} onClick={interactive ? () => handleDotClick(key) : undefined} style={{ cursor: interactive ? 'pointer' : 'default' }}>
+              <g key={key} style={{ cursor: interactive ? 'pointer' : 'default' }}>
                 {interactive && <circle cx={cx} cy={cy} r="14" fill="transparent" />}
+                {isSel && (
+                  <circle cx={cx} cy={cy} r="11" fill="rgba(255, 184, 48, 0.32)" pointerEvents="none" />
+                )}
                 <circle
                   cx={cx}
                   cy={cy}
-                  r={isSel ? 7.5 : 4.2}
-                  fill={isSel ? '#FFB830' : '#2D3142'}
-                  stroke={isSel ? '#E04338' : 'none'}
+                  r={isSel || isHover ? 7.2 : 4.2}
+                  fill={isSel ? '#FFB830' : isHover ? '#38BDF8' : '#2D3142'}
+                  stroke={isSel ? '#E04338' : isHover ? '#0284C7' : 'none'}
                   strokeWidth="2.4"
+                  pointerEvents="none"
                 />
               </g>
             );
@@ -767,12 +975,13 @@ export function DotGridBoard({ question, onComplete }) {
   const handleUndo = () => {
     sfx.tap();
     setActiveDot(null);
-    if (tool !== 'line' && arcs.length > 0) {
-      setArcs((a) => a.slice(0, -1));
-    } else if (edges.length > 0) {
-      setEdges((e) => e.slice(0, -1));
-    } else if (arcs.length > 0) {
-      setArcs((a) => a.slice(0, -1));
+    if (!history.length) return;
+    const last = history[history.length - 1];
+    setHistory((h) => h.slice(0, -1));
+    if (last.type === 'edge') {
+      setEdges((e) => e.filter((id) => id !== last.key));
+    } else {
+      setArcs((a) => a.filter((arc) => normArcKey(arc) !== last.key));
     }
   };
 
@@ -804,22 +1013,29 @@ export function DotGridBoard({ question, onComplete }) {
         </div>
       )}
 
+      <div className="dotgrid-tip-pill">
+        {activeDot
+          ? 'つぎの てんを タッチして つなごう！（おなじ てんで キャンセル）'
+          : 'てんと てんを タッチ または なぞって つなぐよ（ひいた せんを タッチすると 1ぽん けせるよ）'}
+      </div>
+
       <div className="dotgrid-pair">
         <div className="dotgrid-panel">
           <div className="dotgrid-label">おてほん（{cols}×{rows}）</div>
           {renderGrid(targetEdges, targetArcs, false)}
         </div>
         <div className="dotgrid-panel">
-          <div className="dotgrid-label">てんを タッチして つなごう！</div>
+          <div className="dotgrid-label">じぶんで かこう！</div>
           {renderGrid(edges, arcs, true)}
         </div>
       </div>
+
       {!done && (
         <div className="writing-actions">
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => { sfx.tap(); setEdges([]); setArcs([]); setActiveDot(null); }}
+            onClick={() => { sfx.tap(); setEdges([]); setArcs([]); setHistory([]); setActiveDot(null); }}
           >
             ぜんぶ けす
           </button>
@@ -827,10 +1043,19 @@ export function DotGridBoard({ question, onComplete }) {
             type="button"
             className="btn-secondary"
             onClick={handleUndo}
-            disabled={!edges.length && !arcs.length}
+            disabled={!history.length}
           >
             1ぽん もどす
           </button>
+          {activeDot && (
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => { sfx.tap(); setActiveDot(null); }}
+            >
+              ペンを はなす
+            </button>
+          )}
           <button type="button" className="btn-primary" onClick={checkAnswer}>
             できたよ！こたえあわせ
           </button>
