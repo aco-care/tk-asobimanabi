@@ -238,6 +238,17 @@ export default function Icon5yo({ name, size = 24, className = '' }) {
           <text x="32" y="37" textAnchor="middle" fill="#D14362" fontSize="22" fontWeight="900">あ</text>
         </g>
       )}
+
+      {name === 'globe' && (
+        <g>
+          <circle cx="32" cy="32" r="22" fill="#7DD3FC" stroke={stroke} strokeWidth="3.6" />
+          <path d="M18,22 Q28,16 34,26 Q28,36 20,34 Z" fill="#6EE7B7" stroke={stroke} strokeWidth="2.2" />
+          <path d="M38,24 Q48,22 50,34 Q44,44 36,38 Z" fill="#4ADE80" stroke={stroke} strokeWidth="2.2" />
+          <path d="M24,42 Q34,40 38,50 Q28,54 22,48 Z" fill="#86EFAC" stroke={stroke} strokeWidth="2.2" />
+          <ellipse cx="32" cy="32" rx="11" ry="22" fill="none" stroke={stroke} strokeWidth="2" opacity="0.45" />
+          <line x1="10" y1="32" x2="54" y2="32" stroke={stroke} strokeWidth="2" opacity="0.45" />
+        </g>
+      )}
     </svg>
   );
 }

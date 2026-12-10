@@ -585,21 +585,41 @@ export function TraceWritingBoard({ question, onComplete }) {
   );
 }
 
-/** 2) 点図形ボード（p.31準拠：左のお手本を見て右のドットをむすぶ） */
+/** 2) 点図形ボード（p.31 原本準拠：6×8グリッド＋半円弧カーブ対応！） */
 export function DotGridBoard({ question, onComplete }) {
-  const n = question.gridSize || 5;
-  const targetEdges = question.targetEdges || [];
-  const [edges, setEdges] = useState([]);
+  const cols = question.cols || question.gridSize || 5;
+  const rows = question.rows || question.gridSize || 5;
+  const hasArcs = (question.targetArcs || []).length > 0;
+
+  const toKey = (pt) => (Array.isArray(pt) ? `${pt[0]},${pt[1]}` : String(pt));
+  const targetEdges = (question.targetEdges || []).map(([a, b]) => [toKey(a), toKey(b)]);
+  const targetArcs = (question.targetArcs || []).map((a) => ({
+    from: toKey(a.from),
+    to: toKey(a.to),
+    sweep: a.sweep ?? 1,
+  }));
+
+  const [edges, setEdges] = useState([]); // ["x1,y1|x2,y2"]
+  const [arcs, setArcs] = useState([]); // [{ from, to, sweep }]
+  const [tool, setTool] = useState('line'); // 'line' | 'arc_pos' | 'arc_neg'
   const [activeDot, setActiveDot] = useState(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     setEdges([]);
+    setArcs([]);
+    setTool('line');
     setActiveDot(null);
     setDone(false);
   }, [question.id]);
 
   const normEdge = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+  const normArcKey = (arc) => {
+    // 始点と終点を入れ替えると sweep が反転する幾何学的等価性を正規化！
+    if (arc.from < arc.to) return `${arc.from}|${arc.to}|${arc.sweep}`;
+    return `${arc.to}|${arc.from}|${arc.sweep ? 0 : 1}`;
+  };
 
   const gcd = (a, b) => {
     let x = Math.abs(a);
@@ -612,7 +632,6 @@ export function DotGridBoard({ question, onComplete }) {
     return x || 1;
   };
 
-  // 同一直線上の点を経由して分割描画しても同一図形と判定できるよう最小格子辺へ分解
   const expandToUnitEdges = (edgePairs) => {
     const set = new Set();
     for (const [a, b] of edgePairs) {
@@ -633,6 +652,7 @@ export function DotGridBoard({ question, onComplete }) {
   };
 
   const targetUnitSet = expandToUnitEdges(targetEdges);
+  const targetArcSet = new Set(targetArcs.map(normArcKey));
 
   const handleDotClick = (key) => {
     if (done) return;
@@ -645,16 +665,28 @@ export function DotGridBoard({ question, onComplete }) {
       setActiveDot(null);
       return;
     }
-    const id = normEdge(activeDot, key);
-    setEdges((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
+    if (tool === 'line') {
+      const id = normEdge(activeDot, key);
+      setEdges((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
+    } else {
+      const newArc = { from: activeDot, to: key, sweep: tool === 'arc_pos' ? 1 : 0 };
+      const k = normArcKey(newArc);
+      setArcs((prev) => {
+        const exists = prev.some((a) => normArcKey(a) === k);
+        return exists ? prev.filter((a) => normArcKey(a) !== k) : [...prev, newArc];
+      });
+    }
     setActiveDot(key);
   };
 
   const checkAnswer = () => {
     const userUnitSet = expandToUnitEdges(edges.map((e) => e.split('|')));
-    const allMatch =
+    const edgesMatch =
       targetUnitSet.size === userUnitSet.size && [...targetUnitSet].every((e) => userUnitSet.has(e));
-    if (allMatch) {
+    const userArcSet = new Set(arcs.map(normArcKey));
+    const arcsMatch =
+      targetArcSet.size === userArcSet.size && [...targetArcSet].every((a) => userArcSet.has(a));
+    if (edgesMatch && arcsMatch) {
       setDone(true);
       onComplete(true);
     } else {
@@ -662,49 +694,67 @@ export function DotGridBoard({ question, onComplete }) {
     }
   };
 
-  const renderGrid = (edgeList, interactive) => {
+  const renderGrid = (edgeList, arcList, interactive) => {
     const pad = 22;
-    const step = 36;
-    const dim = pad * 2 + step * (n - 1);
+    const step = cols >= 6 ? 32 : 36;
+    const w = pad * 2 + step * (cols - 1);
+    const h = pad * 2 + step * (rows - 1);
     const coord = (k) => {
       const [x, y] = k.split(',').map(Number);
       return [pad + x * step, pad + y * step];
     };
 
+    const arcPath = (a) => {
+      const [x1, y1] = coord(a.from);
+      const [x2, y2] = coord(a.to);
+      const r = Math.hypot(x2 - x1, y2 - y1) / 2;
+      return `M ${x1} ${y1} A ${r} ${r} 0 0 ${a.sweep} ${x2} ${y2}`;
+    };
+
     return (
-      <svg viewBox={`0 0 ${dim} ${dim}`} className={`dotgrid-svg ${interactive ? 'interactive' : 'model'}`}>
+      <svg viewBox={`0 0 ${w} ${h}`} className={`dotgrid-svg ${cols >= 6 ? 'rect-6x8' : ''} ${interactive ? 'interactive' : 'model'}`}>
         {edgeList.map((e, i) => {
           const [a, b] = Array.isArray(e) ? e : e.split('|');
           const [x1, y1] = coord(a);
           const [x2, y2] = coord(b);
           return (
             <line
-              key={i}
+              key={`e-${i}`}
               x1={x1}
               y1={y1}
               x2={x2}
               y2={y2}
               stroke={interactive ? '#FF6B6B' : '#2187C4'}
-              strokeWidth="5"
+              strokeWidth="4.2"
               strokeLinecap="round"
             />
           );
         })}
-        {Array.from({ length: n }).map((_, y) =>
-          Array.from({ length: n }).map((__, x) => {
+        {arcList.map((a, i) => (
+          <path
+            key={`a-${i}`}
+            d={arcPath(a)}
+            fill="none"
+            stroke={interactive ? '#FF6B6B' : '#2187C4'}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+        ))}
+        {Array.from({ length: rows }).map((_, y) =>
+          Array.from({ length: cols }).map((__, x) => {
             const key = `${x},${y}`;
             const [cx, cy] = coord(key);
             const isSel = interactive && activeDot === key;
             return (
               <g key={key} onClick={interactive ? () => handleDotClick(key) : undefined} style={{ cursor: interactive ? 'pointer' : 'default' }}>
-                {interactive && <circle cx={cx} cy={cy} r="15" fill="transparent" />}
+                {interactive && <circle cx={cx} cy={cy} r="14" fill="transparent" />}
                 <circle
                   cx={cx}
                   cy={cy}
-                  r={isSel ? 8 : 5}
+                  r={isSel ? 7.5 : 4.2}
                   fill={isSel ? '#FFB830' : '#2D3142'}
                   stroke={isSel ? '#E04338' : 'none'}
-                  strokeWidth="2.5"
+                  strokeWidth="2.4"
                 />
               </g>
             );
@@ -714,28 +764,75 @@ export function DotGridBoard({ question, onComplete }) {
     );
   };
 
+  const handleUndo = () => {
+    sfx.tap();
+    setActiveDot(null);
+    if (tool !== 'line' && arcs.length > 0) {
+      setArcs((a) => a.slice(0, -1));
+    } else if (edges.length > 0) {
+      setEdges((e) => e.slice(0, -1));
+    } else if (arcs.length > 0) {
+      setArcs((a) => a.slice(0, -1));
+    }
+  };
+
   return (
     <div className="dotgrid-stage">
+      {hasArcs && (
+        <div className="dotgrid-tool-bar" role="group" aria-label="せんの しゅるい">
+          <button
+            type="button"
+            className={`pill-btn ${tool === 'line' ? 'active' : ''}`}
+            onClick={() => { sfx.tap(); setTool('line'); setActiveDot(null); }}
+          >
+            ／ まっすぐ
+          </button>
+          <button
+            type="button"
+            className={`pill-btn ${tool === 'arc_pos' ? 'active' : ''}`}
+            onClick={() => { sfx.tap(); setTool('arc_pos'); setActiveDot(null); }}
+          >
+            ⌒ カーブ（みぎふくらみ）
+          </button>
+          <button
+            type="button"
+            className={`pill-btn ${tool === 'arc_neg' ? 'active' : ''}`}
+            onClick={() => { sfx.tap(); setTool('arc_neg'); setActiveDot(null); }}
+          >
+            ⌣ カーブ（ぎゃくむき）
+          </button>
+        </div>
+      )}
+
       <div className="dotgrid-pair">
         <div className="dotgrid-panel">
-          <div className="dotgrid-label">👀 おてほん</div>
-          {renderGrid(targetEdges, false)}
+          <div className="dotgrid-label">おてほん（{cols}×{rows}）</div>
+          {renderGrid(targetEdges, targetArcs, false)}
         </div>
         <div className="dotgrid-panel">
-          <div className="dotgrid-label">✏️ てんを タッチして つなごう！</div>
-          {renderGrid(edges, true)}
+          <div className="dotgrid-label">てんを タッチして つなごう！</div>
+          {renderGrid(edges, arcs, true)}
         </div>
       </div>
       {!done && (
         <div className="writing-actions">
-          <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges([]); setActiveDot(null); }}>
-            🧽 ぜんぶ けす
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => { sfx.tap(); setEdges([]); setArcs([]); setActiveDot(null); }}
+          >
+            ぜんぶ けす
           </button>
-          <button type="button" className="btn-secondary" onClick={() => { sfx.tap(); setEdges((e) => e.slice(0, -1)); setActiveDot(null); }} disabled={!edges.length}>
-            ↩️ 1ぽん もどす
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleUndo}
+            disabled={!edges.length && !arcs.length}
+          >
+            1ぽん もどす
           </button>
           <button type="button" className="btn-primary" onClick={checkAnswer}>
-            💮 できたよ！こたえあわせ
+            できたよ！こたえあわせ
           </button>
         </div>
       )}

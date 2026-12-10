@@ -5,6 +5,8 @@ import Mascot from './components/Mascot';
 import Icon5yo from './components/Icon5yo';
 import PhraseText from './components/PhraseText';
 import QuestionStage from './components/QuestionStage';
+import KatakanaPracticeStage from './components/KatakanaPracticeStage';
+import WorldCardsStage from './components/WorldCardsStage';
 import ParentView from './components/ParentView';
 import {
   loadProgress,
@@ -20,12 +22,12 @@ const PIYOTAMA_GREETINGS = [
     speech: 'こんにちわ！きょうも ピヨたまと いっしょに あそびまなび しようね！',
   },
   {
-    display: '3Dの つみきや てんかいずを くるくる まわして あそべるよ！',
-    speech: 'すりーでぃーの つみきや てんかいずお くるくる まわして あそべるよ！',
+    display: 'せかいちず で こっき と どうぶつを はっけん できるよ！',
+    speech: 'せかいちず で せかいの こっき と どうぶつを はっけん できるよ！ピヨたまに おしえてね！',
   },
   {
-    display: 'えへへ、くすぐったいよ！きょうの 5もんに チャレンジしよう！',
-    speech: 'えへへ、くすぐったいよ！きょうの ごもんに チャレンジしよう！',
+    display: '3Dの つみきや てんかいずを くるくる まわして あそべるよ！',
+    speech: 'すりーでぃーの つみきや てんかいずお くるくる まわして あそべるよ！',
   },
   {
     display: '「りんごは あかい」の「は」は「わ」って よむんだよ！',
@@ -36,57 +38,80 @@ const PIYOTAMA_GREETINGS = [
 const DOMAIN_ICON_MAP = {
   shape3d: 'cube3d',
   writing: 'crayon',
+  world_cards: 'globe',
   exam_spatial: 'mirror',
   exam_logic: 'sparkle',
   katakana: 'words',
   particles: 'words',
   calc_chain: 'calc',
   calc_carry: 'calc',
-  science_moon: 'moon',
+  moon: 'moon',
 };
 
-/** 単元ごとのサブ切替タブ定義（全単元で「ぜんぶ」＋個別テーマを1タップ切替・件数切り捨てなし） */
+/** 原本ページ準拠サブ切替タブ（全35p・260問超を5〜12問の遊びやすい区切りで1タップ切替！） */
 const DOMAIN_SUBTABS = {
   shape3d: [
-    { id: 'all', label: 'ぜんぶ', filter: () => true },
-    { id: 'net3d', label: 'てんかいず', filter: (q) => q.type === 'net3d' },
-    { id: 'blocks3d', label: 'つみき', filter: (q) => q.type === 'blocks3d' },
+    { id: 'match', label: '5つい5 せんむすび (p.30)', filter: (q) => q.type === 'line_match_net' },
+    { id: 'net3d', label: '3Dてんかいず (5)', filter: (q) => q.type === 'net3d' },
+    { id: 'blocks3d', label: 'つみき (p.32・5)', filter: (q) => q.type === 'blocks3d' },
   ],
   writing: [
-    { id: 'all', label: 'ぜんぶ', filter: () => true },
-    { id: 'trace', label: 'もじなぞり', filter: (q) => q.type === 'trace' },
-    { id: 'dotgrid', label: 'てんずけい', filter: (q) => q.type === 'dotgrid' },
+    { id: 'dotgrid', label: 'てんずけい (p.31・4)', filter: (q) => q.type === 'dotgrid' },
+    { id: 'katakana_write', label: 'カタカナ書き (p.3〜10・90)', isCustomStage: 'katakana' },
+  ],
+  katakana: [
+    { id: 'p11', label: 'p.11 (8もん)', filter: (q) => q.pageRef === 'p.11' },
+    { id: 'p12', label: 'p.12 (8もん)', filter: (q) => q.pageRef === 'p.12' },
+    { id: 'all', label: 'ぜんぶ (16もん)', filter: () => true },
+  ],
+  particles: [
+    { id: 'p13', label: 'p.13 は・へ・を (6)', filter: (q) => q.pageRef === 'p.13' },
+    { id: 'p14', label: 'p.14 が・に (12)', filter: (q) => q.pageRef === 'p.14' },
+    { id: 'p15', label: 'p.15 で・の (12)', filter: (q) => q.pageRef === 'p.15' },
+    { id: 'p16', label: 'p.16 れる・です (12)', filter: (q) => q.pageRef === 'p.16' },
+    { id: 'p17', label: 'p.17 せる・たい (12)', filter: (q) => q.pageRef === 'p.17' },
+    { id: 'comp', label: 'p.18〜19 さくぶん (2)', filter: (q) => q.type === 'composition' },
+  ],
+  calc_chain: [
+    { id: 'p20', label: 'p.20 ＋＋ (10)', filter: (q) => q.pageRef === 'p.20' },
+    { id: 'p21', label: 'p.21 ＋− (10)', filter: (q) => q.pageRef === 'p.21' },
+    { id: 'p22', label: 'p.22 −＋ (10)', filter: (q) => q.pageRef === 'p.22' },
+    { id: 'p23', label: 'p.23 −− (10)', filter: (q) => q.pageRef === 'p.23' },
+  ],
+  calc_carry: [
+    { id: 'p24', label: 'p.24 1くうらん (5)', filter: (q) => q.pageRef === 'p.24' },
+    { id: 'p25', label: 'p.25 2くうらん (5)', filter: (q) => q.pageRef === 'p.25' },
+    { id: 'p26', label: 'p.26 じりき (10)', filter: (q) => q.pageRef === 'p.26' },
   ],
   exam_spatial: [
-    { id: 'all', label: 'ぜんぶ', filter: () => true },
-    { id: 'mirror', label: 'かがみ', filter: (q) => q.type === 'mirror' },
-    { id: 'overlap', label: 'かさねずけい', filter: (q) => q.type === 'overlap' },
-    { id: 'pattern', label: 'きまり', filter: (q) => q.type === 'pattern' },
+    { id: 'pattern', label: 'きまり (p.27・3)', filter: (q) => q.type === 'pattern' },
+    { id: 'mirror', label: 'かがみ (p.28・2)', filter: (q) => q.type === 'mirror' },
+    { id: 'overlap', label: 'かさね (p.29・6)', filter: (q) => q.type === 'overlap' },
   ],
   exam_logic: [
-    { id: 'all', label: 'ぜんぶ', filter: () => true },
-    { id: 'initial_sound', label: 'おなじ おと', filter: (q) => q.type === 'initial_sound' },
-    { id: 'season_multi', label: 'おなじ きせつ', filter: (q) => q.type === 'season_multi' },
+    { id: 'initial_sound', label: 'おなじおと (p.33・9)', filter: (q) => q.type === 'initial_sound' },
+    { id: 'season_multi', label: 'きせつ (p.34・9)', filter: (q) => q.type === 'season_multi' },
+  ],
+  moon: [
+    { id: 'match', label: '5つい5 せんむすび (p.35)', filter: (q) => q.type === 'line_match_moon' },
+    { id: 'quiz', label: '3たくクイズ (5)', filter: (q) => q.type === 'moon_phase' },
   ],
 };
 
 function buildDailyMission(extraOffset = 0, monthFilter = 'all') {
   const source = monthFilter === 'all' ? questions : questions.filter((q) => q.month === monthFilter);
   const picks = [
-    source.filter((q) => q.domain === 'shape3d'),
-    source.filter((q) => q.domain === 'writing'),
+    source.filter((q) => q.type === 'net3d' || q.type === 'blocks3d'),
+    source.filter((q) => q.type === 'katakana_fix' || q.type === 'particle_fix'),
+    source.filter((q) => q.type === 'calc_carry' || q.type === 'calc_chain'),
     source.filter((q) => q.domain === 'exam_spatial'),
-    source.filter((q) => q.domain === 'calc_carry' || q.domain === 'calc_chain'),
-    source.filter((q) =>
-      ['particles', 'katakana', 'exam_logic', 'science_moon'].includes(q.domain)
-    ),
+    source.filter((q) => q.type === 'initial_sound' || q.type === 'season_multi' || q.type === 'moon_phase'),
   ];
   return picks
-    .map((pool, i) => (pool.length ? pool[(extraOffset + i) % pool.length] : null))
+    .map((pool, i) => (pool.length ? pool[(extraOffset * 3 + i) % pool.length] : null))
     .filter(Boolean);
 }
 
-/** 単元の全問題を取得（件数切り捨てなし・3Dは交互出題） */
 function buildDomainQuestions(domainId, subTabId = null, monthFilter = 'all') {
   let pool = questions.filter(
     (q) => q.domain === domainId && (monthFilter === 'all' || q.month === monthFilter)
@@ -94,23 +119,13 @@ function buildDomainQuestions(domainId, subTabId = null, monthFilter = 'all') {
   const tabs = DOMAIN_SUBTABS[domainId];
   if (tabs && subTabId) {
     const found = tabs.find((t) => t.id === subTabId);
-    if (found) pool = pool.filter(found.filter);
-  }
-  if (domainId === 'shape3d' && (!subTabId || subTabId === 'all')) {
-    const blocks = pool.filter((q) => q.type === 'blocks3d');
-    const nets = pool.filter((q) => q.type === 'net3d');
-    const mixed = [];
-    for (let i = 0; i < Math.max(blocks.length, nets.length); i++) {
-      if (nets[i]) mixed.push(nets[i]);
-      if (blocks[i]) mixed.push(blocks[i]);
-    }
-    pool = mixed;
+    if (found && found.filter) pool = pool.filter(found.filter);
   }
   return pool;
 }
 
 export default function App() {
-  const [screen, setScreen] = useState('home'); // 'home' | 'map' | 'play' | 'celebrate' | 'parent'
+  const [screen, setScreen] = useState('home'); // 'home' | 'map' | 'play' | 'katakana_stage' | 'world_cards' | 'celebrate' | 'parent'
   const [progress, setProgress] = useState(() => loadProgress());
   const [mutedUi, setMutedUi] = useState(() => isMuted());
   const [greetingIdx, setGreetingIdx] = useState(0);
@@ -118,17 +133,13 @@ export default function App() {
   const [homeMood, setHomeMood] = useState('idle');
   const [homeSpeaking, setHomeSpeaking] = useState(false);
 
-  // 月フィルタ（将来の10月・11月追加時にそのままタブが増える設計）
   const availableMonths = useMemo(() => {
     const set = new Set(questions.map((q) => q.month).filter(Boolean));
     return Array.from(set);
   }, []);
   const [selectedMonth, setSelectedMonth] = useState(() => availableMonths[0] || '9月');
 
-  // ほし・スタンプちょうモーダル
   const [stampModalOpen, setStampModalOpen] = useState(false);
-
-  // 保護者ボタン誤タップ防止（1.15秒ながおし＋キーボードEnter/Space対応）
   const [parentHolding, setParentHolding] = useState(false);
   const [parentHintToast, setParentHintToast] = useState(false);
   const holdTimerRef = useRef(null);
@@ -181,10 +192,7 @@ export default function App() {
   const handleStarCounterTap = () => {
     sfx.pop();
     setStampModalOpen(true);
-    speak(
-      `ほしが ${progress.totalStars}こ あつまったよ！すごいね！`,
-      `ほしが ${progress.totalStars}こ あつまったよ！すごいね！`
-    );
+    speak(`ほしが ${progress.totalStars}こ あつまったよ！すごいね！`);
   };
 
   const toggleMute = () => {
@@ -241,6 +249,14 @@ export default function App() {
 
   const startDomain = (domainId, preferredSubTab = null) => {
     sfx.tap();
+    if (domainId === 'world_cards') {
+      setScreen('world_cards');
+      return;
+    }
+    if (domainId === 'writing' && preferredSubTab === 'katakana_write') {
+      setScreen('katakana_stage');
+      return;
+    }
     const dom = curriculum.domains.find((d) => d.id === domainId);
     const tabs = DOMAIN_SUBTABS[domainId];
     const subTabId = preferredSubTab || (tabs ? tabs[0].id : null);
@@ -258,6 +274,12 @@ export default function App() {
 
   const switchSubTab = (subTabId) => {
     if (!activeSession.domainId) return;
+    const tabs = DOMAIN_SUBTABS[activeSession.domainId];
+    const targetTab = tabs?.find((t) => t.id === subTabId);
+    if (targetTab?.isCustomStage === 'katakana') {
+      setScreen('katakana_stage');
+      return;
+    }
     const list = buildDomainQuestions(activeSession.domainId, subTabId, selectedMonth);
     setActiveSession((prev) => ({
       ...prev,
@@ -266,10 +288,10 @@ export default function App() {
     }));
   };
 
-  /** にゅうし総合チャレンジ：毎回ランダム＆未挑戦・にがて優先で5問バランス出題 */
+  /** にゅうし総合チャレンジ：未挑戦・にがて優先で5問バランス出題 */
   const startExamMix = () => {
     sfx.tap();
-    const exams = questions.filter((q) => q.isExam && q.month === selectedMonth);
+    const exams = questions.filter((q) => q.isExam && q.month === selectedMonth && !q.type.startsWith('line_match'));
     const answeredIds = new Set((progress.history || []).map((h) => h.questionId));
     const wrongIds = new Set((progress.history || []).filter((h) => !h.correct).map((h) => h.questionId));
 
@@ -308,6 +330,13 @@ export default function App() {
     setProgress((prev) => recordAttempt(prev, { question, correct }));
   };
 
+  const handleRecordStageMastery = (id) => {
+    setProgress((prev) => ({
+      ...prev,
+      totalStars: (prev.totalStars || 0) + 1,
+    }));
+  };
+
   const handleFinishSession = (res) => {
     setLastResult(res);
     setScreen('celebrate');
@@ -315,24 +344,16 @@ export default function App() {
     speak(msg, 'わあーい！ぜんぶ クリアしたよ！すごいね！はなまるスタンプお どうぞ！');
   };
 
-  const domainQuestionCounts = useMemo(() => {
-    const map = {};
-    for (const q of questions) {
-      if (q.month === selectedMonth) {
-        map[q.domain] = (map[q.domain] || 0) + 1;
-      }
-    }
-    return map;
-  }, [selectedMonth]);
-
-  const monthTotalQuestions = useMemo(
-    () => questions.filter((q) => q.month === selectedMonth).length,
-    [selectedMonth]
-  );
+  const domainCountLabel = (domainId) => {
+    if (domainId === 'world_cards') return '48カード';
+    if (domainId === 'writing') return '90もじ＋4もん';
+    const c = questions.filter((q) => q.domain === domainId && q.month === selectedMonth).length;
+    return `${c}もん`;
+  };
 
   return (
     <div className="app-viewport">
-      {/* === 1. ホーム画面（年長5〜6歳向け・スマホ〜タブレット〜PC 3段階レスポンシブ） === */}
+      {/* === 1. ホーム画面 === */}
       {screen === 'home' && (
         <div className="home-screen">
           <div className="sky-decor" aria-hidden="true">
@@ -462,7 +483,7 @@ export default function App() {
             </section>
           </main>
 
-          {/* 下部：4つのわくわくあそびアイランド（すべてひらがな・カタカナ＆統一SVGアイコン） */}
+          {/* 下部：4つの主役アイランド（3D・書く・せかいカード・全10単元マップ） */}
           <section className="home-islands cols-4" aria-label="あそびまなびエリア">
             <button type="button" className="island-card island-3d" onClick={() => startDomain('shape3d')}>
               <div className="island-badge">3Dたいけん</div>
@@ -470,25 +491,25 @@ export default function App() {
                 <Icon5yo name="cube3d" size={44} />
               </div>
               <div className="island-title">3Dかたち</div>
-              <div className="island-desc"><PhraseText text="てんかいず・つみき" /></div>
+              <div className="island-desc"><PhraseText text="せんむすび・3D・つみき" /></div>
             </button>
 
-            <button type="button" className="island-card island-write" onClick={() => startDomain('writing')}>
+            <button type="button" className="island-card island-write" onClick={() => { sfx.tap(); setScreen('katakana_stage'); }}>
               <div className="island-badge">かく れんしゅう</div>
               <div className="island-icon-wrap">
                 <Icon5yo name="crayon" size={44} />
               </div>
               <div className="island-title">かく ひろば</div>
-              <div className="island-desc"><PhraseText text="もじなぞり・てんずけい" /></div>
+              <div className="island-desc"><PhraseText text="カタカナ90・てんずけい" /></div>
             </button>
 
-            <button type="button" className="island-card island-mirror" onClick={() => startDomain('exam_spatial')}>
-              <div className="island-badge">かたち パズル</div>
+            <button type="button" className="island-card island-mirror" onClick={() => { sfx.tap(); setScreen('world_cards'); }}>
+              <div className="island-badge">せかいちず</div>
               <div className="island-icon-wrap">
-                <Icon5yo name="mirror" size={44} />
+                <Icon5yo name="globe" size={44} />
               </div>
-              <div className="island-title">かがみ・かたち</div>
-              <div className="island-desc"><PhraseText text="かがみ・かさね・きまり" /></div>
+              <div className="island-title">せかいカード</div>
+              <div className="island-desc"><PhraseText text="こっき・せかいのどうぶつ" /></div>
             </button>
 
             <button type="button" className="island-card island-map" onClick={() => { sfx.tap(); setScreen('map'); }}>
@@ -497,11 +518,10 @@ export default function App() {
                 <Icon5yo name="map" size={44} />
               </div>
               <div className="island-title">たんけんマップ</div>
-              <div className="island-desc"><PhraseText text="すきなのを えらぼう！" /></div>
+              <div className="island-desc"><PhraseText text="9がつ ぜんぶ 35ページ！" /></div>
             </button>
           </section>
 
-          {/* ほし・スタンプちょうモーダル */}
           {stampModalOpen && (
             <div className="modal5-backdrop" role="dialog" aria-modal="true" onClick={() => setStampModalOpen(false)}>
               <div className="modal5-card" onClick={(e) => e.stopPropagation()}>
@@ -528,7 +548,7 @@ export default function App() {
         </div>
       )}
 
-      {/* === 2. たんけんマップ（月セレクタ対応・全単元アクセス） === */}
+      {/* === 2. たんけんマップ（全10単元・9月全35p＋せかいカード） === */}
       {screen === 'map' && (
         <div className="map-screen">
           <header className="stage-topbar">
@@ -538,7 +558,7 @@ export default function App() {
             </button>
             <div className="map-title-wrap">
               <strong>{selectedMonth} たんけんマップ</strong>
-              <span><PhraseText text={`すきな しまを タッチしよう！（ぜんぶ ${monthTotalQuestions}もん）`} /></span>
+              <span><PhraseText text="ぜんぶ 35ページ ＋ せかいカード48しゅ！" /></span>
             </div>
             <button type="button" className="btn-exam-shortcut" onClick={startExamMix}>
               <Icon5yo name="sparkle" size={16} />
@@ -580,14 +600,14 @@ export default function App() {
                 </div>
                 <div className="tile-name">{d.name}</div>
                 <div className="tile-desc"><PhraseText text={d.description} /></div>
-                <div className="tile-count">{domainQuestionCounts[d.id] || 0}もん</div>
+                <div className="tile-count">{domainCountLabel(d.id)}</div>
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* === 3. 学習ステージ === */}
+      {/* === 3A. 学習ステージ（p.11〜p.35 全182問） === */}
       {screen === 'play' && (
         <QuestionStage
           questions={activeSession.questions}
@@ -599,6 +619,23 @@ export default function App() {
           onRecordAttempt={handleRecordAttempt}
           onFinishSession={handleFinishSession}
           onGoHome={() => setScreen('home')}
+        />
+      )}
+
+      {/* === 3B. カタカナ練習ステージ（p.3〜p.10 全90項目） === */}
+      {screen === 'katakana_stage' && (
+        <KatakanaPracticeStage
+          onGoHome={() => setScreen('home')}
+          onRecordMastery={handleRecordStageMastery}
+          onSwitchToDotGrid={() => startDomain('writing', 'dotgrid')}
+        />
+      )}
+
+      {/* === 3C. モンテッソーリ式 せかいカードステージ（p.2 国旗24＋動物24） === */}
+      {screen === 'world_cards' && (
+        <WorldCardsStage
+          onGoHome={() => setScreen('home')}
+          onRecordMastery={handleRecordStageMastery}
         />
       )}
 

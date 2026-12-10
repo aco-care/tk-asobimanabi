@@ -1,1200 +1,7289 @@
 [
   {
-    "id": "net-01",
-    "domain": "shape3d",
-    "type": "net3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.30",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "りっぽうたいの てんかいず（むずかしい3たく）",
-    "promptDisplay": "うえの さいころの かたちは、どの てんかいずを くみたてた ものかな？",
-    "promptSpeech": "うえの さいころの かたちわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "ぜんぶ しかくが 6まい あるよ！おりたたんだ ときに めんが かさならないのは どれかな？",
-    "parentQuestion": "「どれも しかくが 6まい あるけれど、2×3の かたまりや ながい せんは おりたたむと ふたが かさなっちゃうね！」と一緒に紙で試してみましょう。",
-    "solidType": "cube",
-    "solidName": "りっぽうたい（さいころ）",
-    "choices": [
-      { "id": "cube_bad_2x3", "netKind": "cube_bad_2x3" },
-      { "id": "cube_stairs", "netKind": "cube_stairs" },
-      { "id": "cube_bad_line", "netKind": "cube_bad_line" }
-    ],
-    "answerId": "cube_stairs"
-  },
-  {
-    "id": "net-02",
-    "domain": "shape3d",
-    "type": "net3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.30",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "さんかくすいの てんかいず",
-    "promptDisplay": "うえの さんかくの かたちは、どの てんかいずを くみたてた ものかな？",
-    "promptSpeech": "うえの さんかくの かたちわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "したの めんも よこの めんも さんかく！ぜんぶで なんまい あるか かぞえてみよう！",
-    "parentQuestion": "「さんかくが 3まいだと ふたが たりないね！4まいで ぴたっと とじるのを 3Dで たしかめてみよう！」",
-    "solidType": "tetrahedron",
-    "solidName": "せいしめんたい（さんかくすい）",
-    "choices": [
-      { "id": "tetra_bad_3", "netKind": "tetra_bad_3" },
-      { "id": "tetra", "netKind": "tetra" },
-      { "id": "tetra_bad_sq", "netKind": "tetra_bad_sq" }
-    ],
-    "answerId": "tetra"
-  },
-  {
-    "id": "net-03",
-    "domain": "shape3d",
-    "type": "net3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.30",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "えんちゅうの てんかいず",
-    "promptDisplay": "うえの つつのかたちは、どの てんかいずを くみたてた ものかな？",
-    "promptSpeech": "うえの つつのかたちわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "まるい ふたは うえと したの はんたいがわに 1つずつ ついているよ！",
-    "parentQuestion": "「まるが 2つとも おなじ がわに ついていたら、うえの ふたが なくなっちゃうね！」と配置の違いに注目させてみましょう。",
-    "solidType": "cylinder",
-    "solidName": "えんちゅう（つつ）",
-    "choices": [
-      { "id": "cylinder", "netKind": "cylinder" },
-      { "id": "cylinder_bad_same", "netKind": "cylinder_bad_same" },
-      { "id": "cone", "netKind": "cone" }
-    ],
-    "answerId": "cylinder"
-  },
-  {
-    "id": "net-04",
-    "domain": "shape3d",
-    "type": "net3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.30",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "えんすいの てんかいず",
-    "promptDisplay": "うえの とんがりぼうしは、どの てんかいずを くみたてた ものかな？",
-    "promptSpeech": "うえの とんがりぼうしわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "てっぺんが とんがっているから、まるい ふたは いくつ いるかな？",
-    "parentQuestion": "「えんちゅうと えんすい、まるい ふたの かずと よこの かたちが どう ちがうかな？」と見比べてみましょう。",
-    "solidType": "cone",
-    "solidName": "えんすい（とんがりぼうし）",
-    "choices": [
-      { "id": "cone_bad_two", "netKind": "cone_bad_two" },
-      { "id": "cylinder", "netKind": "cylinder" },
-      { "id": "cone", "netKind": "cone" }
-    ],
-    "answerId": "cone"
-  },
-  {
-    "id": "net-05",
-    "domain": "shape3d",
-    "type": "net3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.30",
-    "isExam": true,
-    "difficulty": 3,
-    "shortTitle": "しかくちゅうの てんかいず",
-    "promptDisplay": "うえの ながいはこは、どの てんかいずを くみたてた ものかな？",
-    "promptSpeech": "うえの ながいはこわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "よこの めんは ほそながい しかくが 4まい、うえと したは せいほうけいが 2まい だよ！",
-    "parentQuestion": "「さいころの はこと、この ながいはこ、よこの めんの ながさが ちがうことに きづいたかな？」と話してみましょう。",
-    "solidType": "square_prism",
-    "solidName": "しかくちゅう（ながいはこ）",
-    "choices": [
-      { "id": "cube_stairs", "netKind": "cube_stairs" },
-      { "id": "prism", "netKind": "prism" },
-      { "id": "prism_bad_onecap", "netKind": "prism_bad_onecap" }
-    ],
-    "answerId": "prism"
-  },
-  {
-    "id": "blocks-01",
-    "domain": "shape3d",
-    "type": "blocks3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.32",
-    "isExam": true,
-    "difficulty": 1,
-    "shortTitle": "つみきを うえから みたず①",
-    "promptDisplay": "この つみきを まうえから みた かたちは どれかな？",
-    "promptSpeech": "この つみきお まうえから みた かたちわ どれかな？",
-    "characterHint": "まるい つつが どこに あるか みてみよう！ゆびで ぐるぐる まわせるよ！",
-    "parentQuestion": "「いちばん たかい まるい つみきは、ひだりから なんばんめに あるかな？」と位置関係を声に出して確認してみましょう。",
-    "blocks": [
-      { "x": 0, "y": 0, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 1, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 1, "y": 1, "z": 0, "shape": "cylinder", "color": "#FF6B6B" },
-      { "x": 1, "y": 0, "z": -1, "shape": "prism_ne", "color": "#48C774" },
-      { "x": 2, "y": 0, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 3, "y": 0, "z": 0, "shape": "prism_ne", "color": "#48C774" }
-    ],
-    "choices": [
-      {
-        "id": "a",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": -1, "shape": "prism_ne" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 3, "y": 0, "z": 0, "shape": "prism_ne" }
-        ]
-      },
-      {
-        "id": "b",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "prism_nw" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 3, "y": 0, "z": 0, "shape": "cube" }
-        ]
-      },
-      {
-        "id": "c",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 3, "y": 0, "z": 0, "shape": "prism_ne" }
-        ]
-      }
-    ],
-    "answerId": "a"
-  },
-  {
-    "id": "blocks-02",
-    "domain": "shape3d",
-    "type": "blocks3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.32",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "つみきを うえから みたず②",
-    "promptDisplay": "じゅうじの かたちの つみきを うえから みたものは どれかな？",
-    "promptSpeech": "じゅうじの かたちの つみきお うえから みたものわ どれかな？",
-    "characterHint": "まるい つみきが まえと うしろの 2こ あるよ！みぎはしは どんな かたち？",
-    "parentQuestion": "「まえと うしろに まるい つみきが あるね。みぎのはしは さんかくかな？しかくかな？」と細部を見る目を育てましょう。",
-    "blocks": [
-      { "x": 0, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 1, "y": 0, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 1, "y": 0, "z": -1, "shape": "cylinder", "color": "#FF6B6B" },
-      { "x": 1, "y": 0, "z": 1, "shape": "cylinder", "color": "#FF6B6B" },
-      { "x": 2, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 3, "y": 0, "z": 0, "shape": "prism_ne", "color": "#48C774" }
-    ],
-    "choices": [
-      {
-        "id": "a",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" }
-        ]
-      },
-      {
-        "id": "b",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 3, "y": 0, "z": 0, "shape": "prism_ne" }
-        ]
-      },
-      {
-        "id": "c",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "prism_nw" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 3, "y": 0, "z": 0, "shape": "prism_ne" }
-        ]
-      }
-    ],
-    "answerId": "b"
-  },
-  {
-    "id": "blocks-03",
-    "domain": "shape3d",
-    "type": "blocks3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.32",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "つみきを うえから みたず③",
-    "promptDisplay": "2だんの つみきを うえから みたものは どれかな？",
-    "promptSpeech": "にだんの つみきお うえから みたものわ どれかな？",
-    "characterHint": "みぎの おくに まるい つつが たっているよ！ひだりまえは さんかくかな？",
-    "parentQuestion": "「うえの だんと したの だんが かさなると、うえから みたときは どうみえるかな？」と高さを意識させてみてください。",
-    "blocks": [
-      { "x": 0, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 0, "y": 0, "z": 1, "shape": "prism_sw", "color": "#48C774" },
-      { "x": 1, "y": 0, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 1, "y": 1, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 1, "y": 0, "z": 1, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 2, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 2, "y": 1, "z": 0, "shape": "cylinder", "color": "#FF6B6B" },
-      { "x": 2, "y": 0, "z": 1, "shape": "cube", "color": "#4BB6F0" }
-    ],
-    "choices": [
-      {
-        "id": "a",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 0, "y": 0, "z": 1, "shape": "prism_sw" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 1, "shape": "cube" }
-        ]
-      },
-      {
-        "id": "b",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 0, "y": 0, "z": 1, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 1, "shape": "cylinder" }
-        ]
-      },
-      {
-        "id": "c",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 0, "y": 0, "z": 1, "shape": "prism_sw" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 1, "shape": "cube" }
-        ]
-      }
-    ],
-    "answerId": "a"
-  },
-  {
-    "id": "blocks-04",
-    "domain": "shape3d",
-    "type": "blocks3d",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.32",
-    "isExam": true,
-    "difficulty": 3,
-    "shortTitle": "つみきを うえから みたず④（おしろ）",
-    "promptDisplay": "おしろみたいな つみきを うえから みたものは どれかな？",
-    "promptSpeech": "おしろみたいな つみきお うえから みたものわ どれかな？",
-    "characterHint": "まんなかに まるい とうが たっていて、まえに さんかくが あるよ！",
-    "parentQuestion": "「まんなかの まるを めじるしにして、ひだり・みぎ・まえ・うしろに なにが あるか 1つずつ たしかめよう！」と整理するコツを伝えてみましょう。",
-    "blocks": [
-      { "x": 0, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 1, "y": 0, "z": 0, "shape": "cube", "color": "#FFB830" },
-      { "x": 1, "y": 1, "z": 0, "shape": "cylinder", "color": "#FF6B6B" },
-      { "x": 1, "y": 0, "z": -1, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 2, "y": 0, "z": 0, "shape": "cube", "color": "#4BB6F0" },
-      { "x": 1, "y": 0, "z": 1, "shape": "prism_se", "color": "#48C774" },
-      { "x": 2, "y": 0, "z": 1, "shape": "prism_ne", "color": "#48C774" }
-    ],
-    "choices": [
-      {
-        "id": "a",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 1, "shape": "prism_se" },
-          { "x": 2, "y": 0, "z": 1, "shape": "prism_ne" }
-        ]
-      },
-      {
-        "id": "b",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cylinder" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cube" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 1, "shape": "prism_se" },
-          { "x": 2, "y": 0, "z": 1, "shape": "prism_ne" }
-        ]
-      },
-      {
-        "id": "c",
-        "blocks": [
-          { "x": 0, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": -1, "shape": "cylinder" },
-          { "x": 2, "y": 0, "z": 0, "shape": "cube" },
-          { "x": 1, "y": 0, "z": 1, "shape": "cube" }
-        ]
-      }
-    ],
-    "answerId": "b"
-  },
-  {
-    "id": "trace-ga",
-    "domain": "writing",
-    "type": "trace",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.3",
-    "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "カタカナ「ガ」をかこう",
-    "promptDisplay": "カタカナの「ガ」を あかい てんに あわせて かいてみよう！",
-    "promptSpeech": "カタカナの ガ お あかい てんに あわせて かいてみよう！",
-    "characterHint": "①よこから おれて はね、②たて、③④てんてん だくてん！",
-    "parentQuestion": "「『カ』に てんてんが つくと どんな おとに なるかな？『ガ』の つく ことばを いっしょに さがしてみよう！」",
-    "targetChar": "ガ",
-    "wordHint": "ガソリン・ガラス の「ガ」",
-    "strokes": [
-      [[20, 36], [62, 36], [59, 68], [53, 80], [44, 75]],
-      [[42, 18], [40, 48], [32, 68], [22, 82]],
-      [[71, 20], [77, 30]],
-      [[81, 16], [87, 26]]
-    ]
-  },
-  {
-    "id": "trace-ha",
-    "domain": "writing",
-    "type": "trace",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.13",
-    "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "じょし「は」をかこう（りんごは あかい）",
-    "promptDisplay": "「りんご は あかい」の「は」を ていねいに かいてみよう！",
-    "promptSpeech": "りんごわ あかい の は お ていねいに かいてみよう！",
-    "characterHint": "①ひだりの たてせん、②みぎの よこせん、③たてから くるんと むすび！",
-    "parentQuestion": "「ひだりの たてせんから かきはじめるよ！かがみもじに ならないように あかい てんを よく みて かこうね！」",
-    "targetChar": "は",
-    "wordHint": "りんご「は」あかい（よみ：わ）",
-    "strokes": [
-      [[24, 20], [22, 50], [24, 80], [31, 71]],
-      [[44, 36], [76, 35]],
-      [[63, 19], [63, 68], [58, 79], [48, 79], [44, 71], [51, 64], [65, 68], [79, 76]]
-    ]
-  },
-  {
-    "id": "trace-pa",
-    "domain": "writing",
-    "type": "trace",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.5",
-    "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "カタカナ「パ」をかこう",
-    "promptDisplay": "はんだくおんの「パ」を あかい てんに あわせて かいてみよう！",
-    "promptSpeech": "はんだくおんの パ お あかい てんに あわせて かいてみよう！",
-    "characterHint": "①ひだりへ スーッ、②みぎへ スーッ、③ちいさな まる（゜）を くるん！",
-    "parentQuestion": "「『バ』の てんてんと『パ』の まる、おとの ちがいを くちを みて くらべてみよう！」",
-    "targetChar": "パ",
-    "wordHint": "パンダ・パトカー の「パ」",
-    "strokes": [
-      [[38, 28], [30, 56], [19, 78]],
-      [[56, 28], [67, 56], [79, 78]],
-      [[80, 15], [86, 17], [88, 23], [84, 28], [77, 28], [74, 22], [76, 16], [80, 15]]
-    ]
-  },
-  {
-    "id": "dotgrid-01",
-    "domain": "writing",
-    "type": "dotgrid",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.31",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "てんずけい①（ひしがた）",
-    "promptDisplay": "ひだりの てほんと おなじように、みぎに せんを かきましょう！",
-    "promptSpeech": "ひだりの てほんと おなじように、みぎに せんお かきましょう！",
-    "characterHint": "うえの てっぺんから てんを かぞえて タッチして つなごう！",
-    "parentQuestion": "「ひだりの えの いちばん てっぺんの てんは、ひだりから なんばんめかな？」と座標を数える習慣を育てましょう。",
-    "gridSize": 5,
-    "targetEdges": [
-      ["2,0", "0,2"],
-      ["2,0", "4,2"],
-      ["0,2", "2,4"],
-      ["4,2", "2,4"],
-      ["2,0", "2,4"],
-      ["0,2", "4,2"]
-    ]
-  },
-  {
-    "id": "dotgrid-02",
-    "domain": "writing",
-    "type": "dotgrid",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.31",
-    "isExam": true,
-    "difficulty": 3,
-    "shortTitle": "てんずけい②（ロケット）",
-    "promptDisplay": "ひだりの ロケットと おなじように、みぎに せんを かきましょう！",
-    "promptSpeech": "ひだりの ロケットと おなじように、みぎに せんお かきましょう！",
-    "characterHint": "てんを 2つ タッチすると ぴたっと せんが ひけるよ！",
-    "parentQuestion": "「ななめの せんは、いくつ みぎにいって いくつ したにいくかな？」と傾きを一緒に確認してみましょう。",
-    "gridSize": 5,
-    "targetEdges": [
-      ["2,0", "1,1"],
-      ["2,0", "3,1"],
-      ["1,1", "1,3"],
-      ["3,1", "3,3"],
-      ["1,3", "3,3"],
-      ["1,3", "0,4"],
-      ["3,3", "4,4"]
-    ]
-  },
-  {
-    "id": "exam-mirror-01",
-    "domain": "exam_spatial",
-    "type": "mirror",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.28",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "かがみに うつすと①（おとこのこと いぬ）",
-    "promptDisplay": "ひだりの えを かがみに うつすと、どの ように みえますか？",
-    "promptSpeech": "ひだりの えお かがみに うつすと、どの ように みえますか？",
-    "characterHint": "かがみに ちかい わんちゃんが、うつった えでも かがみの そばに くるよ！",
-    "parentQuestion": "「かがみの せんに いちばん ちかいのは わんちゃんと おとこのこ、どっちかな？」と鏡の線からの距離に注目させてみましょう。",
-    "scene": "boy_dog",
-    "choices": [
-      { "id": "mirror_correct", "label": "え ①", "transform": "flipX" },
-      { "id": "same_copy", "label": "え ②", "transform": "none" },
-      { "id": "flip_wrong_hand", "label": "え ③", "transform": "flipY" }
-    ],
-    "answerId": "mirror_correct"
-  },
-  {
-    "id": "exam-mirror-02",
-    "domain": "exam_spatial",
-    "type": "mirror",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.28",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "かがみに うつすと②（うさぎと にんぎょう）",
-    "promptDisplay": "ひだりの うさぎの えを かがみに うつすと、どれに なるかな？",
-    "promptSpeech": "ひだりの うさぎの えお かがみに うつすと、どれに なるかな？",
-    "characterHint": "あかい ぼうしの にんぎょうが かがみの ちかくに いるよ！",
-    "parentQuestion": "「うさぎの みみと あかい ぼうし、かがみに うつると ひだりと みぎが どう いれかわるかな？」と確認してみましょう。",
-    "scene": "bunny_doll",
-    "choices": [
-      { "id": "same_copy", "label": "え ①", "transform": "none" },
-      { "id": "flip_upside", "label": "え ②", "transform": "flipY" },
-      { "id": "mirror_correct", "label": "え ③", "transform": "flipX" }
-    ],
-    "answerId": "mirror_correct"
-  },
-  {
-    "id": "exam-overlap-01",
-    "domain": "exam_spatial",
-    "type": "overlap",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.29",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "かさねずけい①（2まいを かさねると）",
-    "promptDisplay": "ひだりの 2まいを ぴったり かさねると、どれに なるかな？",
-    "promptSpeech": "ひだりの にまいお ぴったり かさねると、どれに なるかな？",
-    "characterHint": "ばってん（×）の せんと、ひしがた（◇）＋じゅうじ（＋）が がったい するよ！",
-    "parentQuestion": "「2まいの かみを かさねたとき、まんなかを とおる せんは なんぼんに なるかな？」と線の増え方を話してみましょう。",
-    "cardA": "x_lines",
-    "cardB": "diamond_plus",
-    "choices": [
-      { "id": "a", "layers": ["x_lines", "diamond_plus"] },
-      { "id": "b", "layers": ["x_lines", "plus_only"] },
-      { "id": "c", "layers": ["x_lines", "diamond_only"] }
-    ],
-    "answerId": "a"
-  },
-  {
-    "id": "exam-overlap-02",
-    "domain": "exam_spatial",
-    "type": "overlap",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.29",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "かさねずけい②（くろい まる）",
-    "promptDisplay": "2まいの まるい カードを かさねると、どれに なるかな？",
-    "promptSpeech": "にまいの まるい カードお かさねると、どれに なるかな？",
-    "characterHint": "くろい ぶぶんが ぜんぶ あつまって、いくつに なるか かぞえてみよう！",
-    "parentQuestion": "「ひだりの くろが 2つ、みぎの くろが 2つ。かさなるところは あるかな？」と1ピースずつ指さして確かめてみましょう。",
-    "cardA": "pie_1",
-    "cardB": "pie_2",
-    "choices": [
-      { "id": "a", "layers": ["pie_wrong1"] },
-      { "id": "b", "layers": ["pie_1", "pie_2"] },
-      { "id": "c", "layers": ["pie_wrong2"] }
-    ],
-    "answerId": "b"
-  },
-  {
-    "id": "exam-pattern-01",
-    "domain": "exam_spatial",
-    "type": "pattern",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.27",
-    "isExam": true,
-    "difficulty": 1,
-    "shortTitle": "きまりを みつけて①（□△○）",
-    "promptDisplay": "きまりを みつけて、「？」に はいる かたちを えらぼう！",
-    "promptSpeech": "きまりお みつけて、はてなに はいる かたちお えらぼう！",
-    "characterHint": "みぎから よんでみよう！「しかく、さんかく、まる、しかく、さんかく、まる…」",
-    "parentQuestion": "「どんな リズムで ならんでいるかな？こえに だして よむと きまりが みつかるよ！」とリズム読みを促してみましょう。",
-    "sequence": ["?", "square", "triangle", "circle", "square", "triangle", "circle", "square"],
-    "choices": [
-      { "id": "circle", "label": "まる" },
-      { "id": "triangle", "label": "さんかく" },
-      { "id": "square", "label": "しかく" }
-    ],
-    "answerId": "circle"
-  },
-  {
-    "id": "exam-pattern-02",
-    "domain": "exam_spatial",
-    "type": "pattern",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.27",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "きまりを みつけて②（やじるし）",
-    "promptDisplay": "やじるしの きまりを みつけて、「？」を えらぼう！",
-    "promptSpeech": "やじるしの きまりお みつけて、はてなお えらぼう！",
-    "characterHint": "「みぎ、うえ、した、みぎ、うえ、した…」みぎの まえは どれかな？",
-    "parentQuestion": "「『みぎ』の すぐまえには、どの やじるしが きていたかな？」と繰り返しのかたまりを指で囲んでみましょう。",
-    "sequence": ["?", "right", "up", "down", "right", "up", "down", "right"],
-    "choices": [
-      { "id": "up", "label": "うえ" },
-      { "id": "down", "label": "した" },
-      { "id": "right", "label": "みぎ" }
-    ],
-    "answerId": "down"
-  },
-  {
-    "id": "exam-sound-01",
-    "domain": "exam_logic",
-    "type": "initial_sound",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.33",
-    "isExam": true,
-    "difficulty": 1,
-    "shortTitle": "おなじ おとで はじまるもの①（さる）",
-    "promptDisplay": "うえの えと おなじ おとで はじまる ものを みつけよう！",
-    "promptSpeech": "うえの えと おなじ おとで はじまる ものお みつけよう！",
-    "characterHint": "うえの えは「さる」！「さ」から はじまる ものは どれかな？",
-    "parentQuestion": "「ほかの えの なまえも こえに だして いってみようか！やかん、かさ、たぬき…『さ』から はじまるのは どれだった？」と語彙を広げましょう。",
-    "targetItem": { "id": "monkey", "name": "さる", "initial": "さ" },
-    "choices": [
-      { "id": "umbrella", "name": "かさ" },
-      { "id": "cherry", "name": "さくらんぼ" },
-      { "id": "kettle", "name": "やかん" },
-      { "id": "tanuki", "name": "たぬき" }
-    ],
-    "answerId": "cherry"
-  },
-  {
-    "id": "exam-sound-02",
-    "domain": "exam_logic",
-    "type": "initial_sound",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.33",
-    "isExam": true,
-    "difficulty": 1,
-    "shortTitle": "おなじ おとで はじまるもの②（とけい）",
-    "promptDisplay": "うえの えと おなじ おとで はじまる ものを みつけよう！",
-    "promptSpeech": "うえの えと おなじ おとで はじまる ものお みつけよう！",
-    "characterHint": "うえの えは「とけい」！「と」から はじまる あきの むしが いるよ！",
-    "parentQuestion": "「『と』で はじまる ことば、ほかにも 3つ いえるかな？」としりとり遊びにつなげてみましょう。",
-    "targetItem": { "id": "clock", "name": "とけい", "initial": "と" },
-    "choices": [
-      { "id": "dragonfly", "name": "とんぼ" },
-      { "id": "peach", "name": "もも" },
-      { "id": "cup", "name": "こっぷ" },
-      { "id": "broom", "name": "ほうき" }
-    ],
-    "answerId": "dragonfly"
-  },
-  {
-    "id": "exam-season-01",
-    "domain": "exam_logic",
-    "type": "season_multi",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.34",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "おなじ きせつを 2つ（ふうりん・なつ）",
-    "promptDisplay": "うえの えと おなじ きせつの ものを 2つ えらぼう！",
-    "promptSpeech": "うえの えと おなじ きせつの ものお ふたつ えらぼう！",
-    "characterHint": "ふうりんは あつい「なつ」のもの！なつに たべたり プールで つかうものは？",
-    "parentQuestion": "「どうして この2つを なつだと おもったのかな？さくらや ゆきだるまは いつの きせつかな？」と四季の話をしてみましょう。",
-    "targetSeason": "なつ",
-    "targetItem": { "id": "windchime", "name": "ふうりん" },
-    "choices": [
-      { "id": "shaved_ice", "name": "かきごおり" },
-      { "id": "swim_ring", "name": "うきわ" },
-      { "id": "sakura", "name": "さくら" },
-      { "id": "snowman", "name": "ゆきだるま" }
-    ],
-    "answerIds": ["shaved_ice", "swim_ring"]
-  },
-  {
-    "id": "exam-season-02",
-    "domain": "exam_logic",
-    "type": "season_multi",
-    "term": "後期",
-    "month": "9月",
-    "pageRef": "p.34",
-    "isExam": true,
-    "difficulty": 2,
-    "shortTitle": "おなじ きせつを 2つ（すすき・あき）",
-    "promptDisplay": "うえの えと おなじ きせつの ものを 2つ えらぼう！",
-    "promptSpeech": "うえの えと おなじ きせつの ものお ふたつ えらぼう！",
-    "characterHint": "すすきは おつきみの「あき」！あかい はっぱや やまの たべものだよ！",
-    "parentQuestion": "「あきになると はっぱが どんな いろに かわるかな？おさんぽで さがしてみようね！」と体験につなげてみましょう。",
-    "targetSeason": "あき",
-    "targetItem": { "id": "susuki", "name": "すすき" },
-    "choices": [
-      { "id": "maple", "name": "もみじ" },
-      { "id": "mushroom", "name": "きのこ" },
-      { "id": "sunflower", "name": "ひまわり" },
-      { "id": "santa", "name": "サンタさん" }
-    ],
-    "answerIds": ["maple", "mushroom"]
-  },
-  {
     "id": "kata-fix-01",
-    "domain": "katakana",
-    "type": "katakana_fix",
-    "term": "後期",
     "month": "9月",
+    "domain": "katakana",
     "pageRef": "p.11",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "シイソオ → シーソー",
-    "promptDisplay": "まちがえて かかれた「シイソオ」を、ただしい カタカナに なおそう！",
-    "promptSpeech": "まちがえて かかれた シーソー お、ただしい カタカナに なおそう！",
-    "characterHint": "のびる おとは ながいぼう「ー」を つかうよ！",
-    "parentQuestion": "「カタカナで おとを のばすときは、イやオじゃなくて どんな しるしを つかうんだっけ？」と聞いてみましょう。",
+    "type": "katakana_fix",
+    "title": "まちがいなおし：シーソー",
+    "promptDisplay": "「シイソオ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
     "wrongWord": "シイソオ",
     "illustration": "seesaw",
     "choices": [
-      { "id": "a", "label": "シーソー" },
-      { "id": "b", "label": "シイソー" },
-      { "id": "c", "label": "シーソオ" }
+      {
+        "id": "c1",
+        "label": "シーソー"
+      },
+      {
+        "id": "c2",
+        "label": "シイソー"
+      },
+      {
+        "id": "c3",
+        "label": "シーソオ"
+      }
     ],
-    "answerId": "a"
+    "answerId": "c1",
+    "characterHint": "のばす おとは「イ」や「オ」じゃなくて「ー」で かくよ！",
+    "parentQuestion": "「シーソー」のように のびる音はすべて「ー」を使います。"
   },
   {
     "id": "kata-fix-02",
-    "domain": "katakana",
-    "type": "katakana_fix",
-    "term": "後期",
     "month": "9月",
+    "domain": "katakana",
     "pageRef": "p.11",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "トオナツ → ドーナツ",
-    "promptDisplay": "まちがえて かかれた「トオナツ」を、ただしい カタカナに なおそう！",
-    "promptSpeech": "まちがえて かかれた ドーナツ お、ただしい カタカナに なおそう！",
-    "characterHint": "さいしょの「ト」に てんてんが ついて、のばすぼう「ー」も いるよ！",
-    "parentQuestion": "「『ト』と『ド』、てんてんが あると どうかわるかな？声にだして 読んでみよう！」",
-    "wrongWord": "トオナツ",
-    "illustration": "donut",
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ヨーグルト",
+    "promptDisplay": "「ヨオクルト」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "ヨオクルト",
+    "illustration": "yogurt",
     "choices": [
-      { "id": "a", "label": "トーナツ" },
-      { "id": "b", "label": "ドーナツ" },
-      { "id": "c", "label": "ドオナツ" }
+      {
+        "id": "c1",
+        "label": "ヨオグルト"
+      },
+      {
+        "id": "c2",
+        "label": "ヨークルト"
+      },
+      {
+        "id": "c3",
+        "label": "ヨーグルト"
+      }
     ],
-    "answerId": "b"
+    "answerId": "c3",
+    "characterHint": "「ヨオ」は「ヨー」、そして「ク」に てんてん で「グ」だよ！",
+    "parentQuestion": "長音「ー」と濁音「グ」の2箇所を同時に直す練習です。"
   },
   {
     "id": "kata-fix-03",
-    "domain": "katakana",
-    "type": "katakana_fix",
-    "term": "後期",
     "month": "9月",
-    "pageRef": "p.12",
+    "domain": "katakana",
+    "pageRef": "p.11",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "サツカア → サッカー",
-    "promptDisplay": "まちがえて かかれた「サツカア」を、ただしい カタカナに なおそう！",
-    "promptSpeech": "まちがえて かかれた サッカー お、ただしい カタカナに なおそう！",
-    "characterHint": "つまる おとは ちいさい「ッ」！さいごは のばすぼう「ー」だよ！",
-    "parentQuestion": "「『サツカア』と『サッカー』、ちいさい『ッ』のところで おとが ピタッと とまるね！」とリズムを手拍子で確かめてみましょう。",
-    "wrongWord": "サツカア",
-    "illustration": "soccer",
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ソーセージ",
+    "promptDisplay": "「ソウセイシ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "ソウセイシ",
+    "illustration": "sausage",
     "choices": [
-      { "id": "a", "label": "サツカー" },
-      { "id": "b", "label": "サッカア" },
-      { "id": "c", "label": "サッカー" }
+      {
+        "id": "c1",
+        "label": "ソーセイジ"
+      },
+      {
+        "id": "c2",
+        "label": "ソーセージ"
+      },
+      {
+        "id": "c3",
+        "label": "ソウセージ"
+      }
     ],
-    "answerId": "c"
+    "answerId": "c2",
+    "characterHint": "「ソウ→ソー」「セイ→セー」、さいごは てんてん「ジ」だよ！",
+    "parentQuestion": "長音2箇所と濁音1箇所を見つけるステップアップ問題です。"
   },
   {
     "id": "kata-fix-04",
-    "domain": "katakana",
-    "type": "katakana_fix",
-    "term": "後期",
     "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.11",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ギター",
+    "promptDisplay": "「キタア」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "キタア",
+    "illustration": "guitar",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "ギター"
+      },
+      {
+        "id": "c2",
+        "label": "キター"
+      },
+      {
+        "id": "c3",
+        "label": "ギタア"
+      }
+    ],
+    "answerId": "c1",
+    "characterHint": "「キ」に てんてん で「ギ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "「キ→ギ」と「ア→ー」の声に出した違いを確かめましょう。"
+  },
+  {
+    "id": "kata-fix-05",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.11",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：サングラス",
+    "promptDisplay": "「サンクラス」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "サンクラス",
+    "illustration": "sunglasses",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "サンクラズ"
+      },
+      {
+        "id": "c2",
+        "label": "ザングラス"
+      },
+      {
+        "id": "c3",
+        "label": "サングラス"
+      }
+    ],
+    "answerId": "c3",
+    "characterHint": "まんなかの「ク」に てんてん を つけて「グ」に しよう！",
+    "parentQuestion": "「サングラス」のどこが濁るかゆっくり唱えて確認しましょう。"
+  },
+  {
+    "id": "kata-fix-06",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.11",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ピーナッツ",
+    "promptDisplay": "「ヒイナッツ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "ヒイナッツ",
+    "illustration": "peanuts",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "ヒイナッヅ"
+      },
+      {
+        "id": "c2",
+        "label": "ピーナッツ"
+      },
+      {
+        "id": "c3",
+        "label": "ビーナッツ"
+      }
+    ],
+    "answerId": "c2",
+    "characterHint": "「ヒ」に ちいさい まる で「ピ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "半濁音「ピ」と長音「ー」を直す問題です。"
+  },
+  {
+    "id": "kata-fix-07",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.11",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：マヨネーズ",
+    "promptDisplay": "「マヨネイス」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "マヨネイス",
+    "illustration": "mayo",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "マヨネーズ"
+      },
+      {
+        "id": "c2",
+        "label": "マヨネイズ"
+      },
+      {
+        "id": "c3",
+        "label": "マヨネース"
+      }
+    ],
+    "answerId": "c1",
+    "characterHint": "「ネイ→ネー」、さいごの「ス」に てんてん で「ズ」だよ！",
+    "parentQuestion": "「ネー」の長音と「ズ」の濁音に気づけたら褒めてあげましょう。"
+  },
+  {
+    "id": "kata-fix-08",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.11",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ドーナツ",
+    "promptDisplay": "「トオナツ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "トオナツ",
+    "illustration": "donut",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "トオナヅ"
+      },
+      {
+        "id": "c2",
+        "label": "トーナツ"
+      },
+      {
+        "id": "c3",
+        "label": "ドーナツ"
+      }
+    ],
+    "answerId": "c3",
+    "characterHint": "「ト」に てんてん で「ド」、のばす おとは「ー」だよ！",
+    "parentQuestion": "濁音「ド」と長音「ー」の2つを直す問題です。"
+  },
+  {
+    "id": "kata-fix-09",
+    "month": "9月",
+    "domain": "katakana",
     "pageRef": "p.12",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "ヒイマン → ピーマン",
-    "promptDisplay": "まちがえて かかれた「ヒイマン」を、ただしい カタカナに なおそう！",
-    "promptSpeech": "まちがえて かかれた ピーマン お、ただしい カタカナに なおそう！",
-    "characterHint": "「ヒ」に ちいさな まる（゜）と、のばすぼう「ー」を つけよう！",
-    "parentQuestion": "「『ビ』と『ピ』、どっちが ピーマンかな？てんてんと まるの ちがいを くらべてみよう！」",
+    "type": "katakana_fix",
+    "title": "まちがいなおし：サッカー",
+    "promptDisplay": "「サツカア」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "サツカア",
+    "illustration": "soccer",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "サッカア"
+      },
+      {
+        "id": "c2",
+        "label": "サッカー"
+      },
+      {
+        "id": "c3",
+        "label": "サツカー"
+      }
+    ],
+    "answerId": "c2",
+    "characterHint": "つまる おとは ちいさい「ッ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "大文字「ツ」と小文字「ッ」の違い、長音「ー」を確認しましょう。"
+  },
+  {
+    "id": "kata-fix-10",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：スリッパ",
+    "promptDisplay": "「スリツパ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "スリツパ",
+    "illustration": "slippers",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "スリッパ"
+      },
+      {
+        "id": "c2",
+        "label": "スリツバ"
+      },
+      {
+        "id": "c3",
+        "label": "ズリッパ"
+      }
+    ],
+    "answerId": "c1",
+    "characterHint": "「スリ・ッ・パ」！つまる おとは ちいさい「ッ」に なおそう！",
+    "parentQuestion": "「スリツパ」と声に出して、小さな「ッ」の役割を実感しましょう。"
+  },
+  {
+    "id": "kata-fix-11",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：オートバイ",
+    "promptDisplay": "「オウトバイ」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "オウトバイ",
+    "illustration": "motorbike",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "オウトパイ"
+      },
+      {
+        "id": "c2",
+        "label": "オートハイ"
+      },
+      {
+        "id": "c3",
+        "label": "オートバイ"
+      }
+    ],
+    "answerId": "c3",
+    "characterHint": "「オウ」じゃなくて、のばす おとは「ー」で「オートバイ」だよ！",
+    "parentQuestion": "ひらがなだと「おう」になりがちですがカタカナは「オー」と書きます。"
+  },
+  {
+    "id": "kata-fix-12",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：カレンダー",
+    "promptDisplay": "「カレンタア」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "カレンタア",
+    "illustration": "calendar",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "ガレンダー"
+      },
+      {
+        "id": "c2",
+        "label": "カレンダー"
+      },
+      {
+        "id": "c3",
+        "label": "カレンター"
+      }
+    ],
+    "answerId": "c2",
+    "characterHint": "「タ」に てんてん で「ダ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "「ダ」の濁音と「ー」の長音を両方見つける練習です。"
+  },
+  {
+    "id": "kata-fix-13",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：オルゴール",
+    "promptDisplay": "「オルコオル」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "オルコオル",
+    "illustration": "musicbox",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "オルゴール"
+      },
+      {
+        "id": "c2",
+        "label": "オルコール"
+      },
+      {
+        "id": "c3",
+        "label": "オルコオル"
+      }
+    ],
+    "answerId": "c1",
+    "characterHint": "「コ」に てんてん で「ゴ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "「ゴ」の濁音と「ー」の長音を確認しましょう。"
+  },
+  {
+    "id": "kata-fix-14",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：パトカー",
+    "promptDisplay": "「パトカア」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "パトカア",
+    "illustration": "policecar",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "バトカー"
+      },
+      {
+        "id": "c2",
+        "label": "パドカー"
+      },
+      {
+        "id": "c3",
+        "label": "パトカー"
+      }
+    ],
+    "answerId": "c3",
+    "characterHint": "さいごの のばす おとは「ア」じゃなくて「ー」だよ！",
+    "parentQuestion": "長音「ー」の使い分けを楽しく確かめましょう。"
+  },
+  {
+    "id": "kata-fix-15",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ビスケット",
+    "promptDisplay": "「ヒスケット」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
+    "wrongWord": "ヒスケット",
+    "illustration": "biscuit",
+    "choices": [
+      {
+        "id": "c1",
+        "label": "ヒズケット"
+      },
+      {
+        "id": "c2",
+        "label": "ビスケット"
+      },
+      {
+        "id": "c3",
+        "label": "ピスケット"
+      }
+    ],
+    "answerId": "c2",
+    "characterHint": "さいしょの「ヒ」に てんてん を つけて「ビ」に しよう！",
+    "parentQuestion": "「ビ」と「ピ」の音の違いを声に出して聞き比べましょう。"
+  },
+  {
+    "id": "kata-fix-16",
+    "month": "9月",
+    "domain": "katakana",
+    "pageRef": "p.12",
+    "isExam": false,
+    "type": "katakana_fix",
+    "title": "まちがいなおし：ピーマン",
+    "promptDisplay": "「ヒイマン」の まちがいを なおして、ただしい ことばを えらぼう！",
+    "promptSpeech": "まちがえて かかれた ことばを ただしく なおそう。えを みて、ただしい かきかたを えらんでね！",
     "wrongWord": "ヒイマン",
     "illustration": "pepper",
     "choices": [
-      { "id": "a", "label": "ビーマン" },
-      { "id": "b", "label": "ピーマン" },
-      { "id": "c", "label": "ピイマン" }
+      {
+        "id": "c1",
+        "label": "ピーマン"
+      },
+      {
+        "id": "c2",
+        "label": "ビーマン"
+      },
+      {
+        "id": "c3",
+        "label": "ヒイマン"
+      }
     ],
-    "answerId": "b"
+    "answerId": "c1",
+    "characterHint": "「ヒ」に ちいさい まる で「ピ」、のばす おとは「ー」だよ！",
+    "parentQuestion": "半濁音「ピ」と長音「ー」の仕上げ問題です。"
   },
   {
-    "id": "particle-01",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p13-01",
     "month": "9月",
+    "domain": "particles",
     "pageRef": "p.13",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "りんご（は）あかい",
-    "promptDisplay": "ただしい ことばを えらぼう！「りんご（　）あかい」",
-    "promptSpeech": "ただしい ことばお えらぼう！りんごわ あかい。かっこに はいる もじわ どっちかな？",
-    "characterHint": "こえは「わ」だけど、かくときは どっちの もじだったかな？",
-    "parentQuestion": "「よむときは『わ』なのに、かくときは『は』になる ふしぎな ルールだね！『おばけは こわい』も いっしょかな？」と広げてみましょう。",
+    "type": "particle_fix",
+    "title": "りんご（は）あかい",
+    "promptDisplay": "「りんごわ あかい」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「りんごわ あかい」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
     "sentenceBefore": "りんご",
+    "wrongChar": "わ",
+    "rightChar": "は",
     "sentenceAfter": "あかい",
     "illustration": "apple",
     "choices": [
-      { "id": "ha", "label": "は" },
-      { "id": "wa", "label": "わ" }
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
     ],
     "answerId": "ha",
-    "correctSpeech": "せいかい！りんごわ あかい！かくときわ は を つかうんだね！"
+    "characterHint": "「りんごわ」と よむけれど、かくときは「は」だよ！",
+    "parentQuestion": "声に出すと『わ』でも、助詞のときは『は』と書くルールを親子で確認しましょう。",
+    "teachPrompt": "ピヨたま「あれれ？『りんごわ あかい』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
   },
   {
-    "id": "particle-02",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p13-02",
     "month": "9月",
+    "domain": "particles",
     "pageRef": "p.13",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "おうち（へ）かえる",
-    "promptDisplay": "ただしい ことばを えらぼう！「おうち（　）かえる」",
-    "promptSpeech": "ただしい ことばお えらぼう！おうちえ かえる。かっこに はいる もじわ どっちかな？",
-    "characterHint": "ばしょに むかうときは、どっちの もじを かくのかな？",
-    "parentQuestion": "「『おうちへ かえる』『とおくへ なげる』、どこかへ いくときは『へ』を つかうんだよ！」と例を出し合ってみましょう。",
+    "type": "particle_fix",
+    "title": "とおく（へ）なげる",
+    "promptDisplay": "「とおくえ なげる」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「とおくえ なげる」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
+    "sentenceBefore": "とおく",
+    "wrongChar": "え",
+    "rightChar": "へ",
+    "sentenceAfter": "なげる",
+    "illustration": "ball",
+    "choices": [
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
+    ],
+    "answerId": "he",
+    "characterHint": "「とおくえ」と よむけれど、むかう ほうこうは「へ」と かくよ！",
+    "parentQuestion": "場所や方向を表す『へ』は、発音は『え』でも『へ』と書きます。",
+    "teachPrompt": "ピヨたま「あれれ？『とおくえ なげる』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
+  },
+  {
+    "id": "particle-p13-03",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.13",
+    "isExam": false,
+    "type": "particle_fix",
+    "title": "えほん（を）よむ",
+    "promptDisplay": "「えほんお よむ」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「えほんお よむ」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
+    "sentenceBefore": "えほん",
+    "wrongChar": "お",
+    "rightChar": "を",
+    "sentenceAfter": "よむ",
+    "illustration": "book",
+    "choices": [
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
+    ],
+    "answerId": "wo",
+    "characterHint": "「えほんお」と よむけれど、くっつき言葉の「を」を つかうよ！",
+    "parentQuestion": "目的を表す助詞の『を』は、文字としては『お』ではなく『を』と書きます。",
+    "teachPrompt": "ピヨたま「あれれ？『えほんお よむ』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
+  },
+  {
+    "id": "particle-p13-04",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.13",
+    "isExam": false,
+    "type": "particle_fix",
+    "title": "おばけ（は）こわい",
+    "promptDisplay": "「おばけわ こわい」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「おばけわ こわい」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
+    "sentenceBefore": "おばけ",
+    "wrongChar": "わ",
+    "rightChar": "は",
+    "sentenceAfter": "こわい",
+    "illustration": "ghost",
+    "choices": [
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
+    ],
+    "answerId": "ha",
+    "characterHint": "「おばけわ」の「わ」を ただしい じょし に なおそう！",
+    "parentQuestion": "左列でなぞったルールを使って、自力で『わ→は』を直す練習です。",
+    "teachPrompt": "ピヨたま「あれれ？『おばけわ こわい』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
+  },
+  {
+    "id": "particle-p13-05",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.13",
+    "isExam": false,
+    "type": "particle_fix",
+    "title": "おうち（へ）かえる",
+    "promptDisplay": "「おうちえ かえる」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「おうちえ かえる」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
     "sentenceBefore": "おうち",
+    "wrongChar": "え",
+    "rightChar": "へ",
     "sentenceAfter": "かえる",
     "illustration": "house",
     "choices": [
-      { "id": "e", "label": "え" },
-      { "id": "he", "label": "へ" }
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
     ],
     "answerId": "he",
-    "correctSpeech": "すごい！おうちえ かえる！かくときわ へ だね！"
+    "characterHint": "「おうちえ」の「え」を ただしい じょし に なおそう！",
+    "parentQuestion": "『おうちへ かえる』のように行き先を表す『へ』を定着させましょう。",
+    "teachPrompt": "ピヨたま「あれれ？『おうちえ かえる』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
   },
   {
-    "id": "particle-03",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p13-06",
     "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.13",
+    "isExam": false,
+    "type": "particle_fix",
+    "title": "えんぴつ（を）けずる",
+    "promptDisplay": "「えんぴつお けずる」の まちがった 1もじを なおそう！",
+    "promptSpeech": "「えんぴつお けずる」に かくれている まちがいを なおしてね！どの もじに なおせば いいかな？",
+    "sentenceBefore": "えんぴつ",
+    "wrongChar": "お",
+    "rightChar": "を",
+    "sentenceAfter": "けずる",
+    "illustration": "pencil",
+    "choices": [
+      {
+        "id": "ha",
+        "label": "は"
+      },
+      {
+        "id": "he",
+        "label": "へ"
+      },
+      {
+        "id": "wo",
+        "label": "を"
+      }
+    ],
+    "answerId": "wo",
+    "characterHint": "「えんぴつお」の「お」を ただしい じょし に なおそう！",
+    "parentQuestion": "『えんぴつを けずる』のように動作の対象につく『を』を確認しましょう。",
+    "teachPrompt": "ピヨたま「あれれ？『えんぴつお けずる』って そのまま かくの？」→ ただしい もじを おしえてあげよう！"
+  },
+  {
+    "id": "particle-p14-01",
+    "month": "9月",
+    "domain": "particles",
     "pageRef": "p.14",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "かぜ（が）ふく",
-    "promptDisplay": "「が」か「に」、どっちが はいるかな？「かぜ（　）ふく」",
-    "promptSpeech": "が か に、どっちが はいるかな？かぜ、まるまる、ふく。",
-    "characterHint": "こえに だして 2つとも よんでみよう！しぜんなのは どっち？",
-    "parentQuestion": "「『かぜに ふく』と『かぜが ふく』、どうして『が』のほうが しぜんに きこえたのかな？」と感覚を言葉にしてみましょう。",
+    "type": "particle_choice",
+    "title": "よこ（に）なる",
+    "promptDisplay": "「が」か「に」を えらぼう！  よこ（　）なる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ よこ、まる、なる。",
+    "sentenceBefore": "よこ",
+    "sentenceAfter": "なる",
+    "illustration": "bed",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「よこが なる」と「よこに なる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-02",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "うえ（に）おく",
+    "promptDisplay": "「が」か「に」を えらぼう！  うえ（　）おく",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ うえ、まる、おく。",
+    "sentenceBefore": "うえ",
+    "sentenceAfter": "おく",
+    "illustration": "box",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「うえが おく」と「うえに おく」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-03",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ここ（に）すむ",
+    "promptDisplay": "「が」か「に」を えらぼう！  ここ（　）すむ",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ ここ、まる、すむ。",
+    "sentenceBefore": "ここ",
+    "sentenceAfter": "すむ",
+    "illustration": "house",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「ここが すむ」と「ここに すむ」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-04",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "かぜ（が）ふく",
+    "promptDisplay": "「が」か「に」を えらぼう！  かぜ（　）ふく",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ かぜ、まる、ふく。",
     "sentenceBefore": "かぜ",
     "sentenceAfter": "ふく",
     "illustration": "wind",
     "choices": [
-      { "id": "ga", "label": "が" },
-      { "id": "ni", "label": "に" }
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
     ],
     "answerId": "ga",
-    "correctSpeech": "やったね！かぜが ふく！"
+    "characterHint": "こえに だして「かぜが ふく」と「かぜに ふく」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
   },
   {
-    "id": "particle-04",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p14-05",
     "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "あめ（が）ふる",
+    "promptDisplay": "「が」か「に」を えらぼう！  あめ（　）ふる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ あめ、まる、ふる。",
+    "sentenceBefore": "あめ",
+    "sentenceAfter": "ふる",
+    "illustration": "rain",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ga",
+    "characterHint": "こえに だして「あめが ふる」と「あめに ふる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-06",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ひと（が）くる",
+    "promptDisplay": "「が」か「に」を えらぼう！  ひと（　）くる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ ひと、まる、くる。",
+    "sentenceBefore": "ひと",
+    "sentenceAfter": "くる",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ga",
+    "characterHint": "こえに だして「ひとが くる」と「ひとに くる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-07",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "かみ（に）かく",
+    "promptDisplay": "「が」か「に」を えらぼう！  かみ（　）かく",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ かみ、まる、かく。",
+    "sentenceBefore": "かみ",
+    "sentenceAfter": "かく",
+    "illustration": "pencil",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「かみが かく」と「かみに かく」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-08",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "あさ（に）なる",
+    "promptDisplay": "「が」か「に」を えらぼう！  あさ（　）なる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ あさ、まる、なる。",
+    "sentenceBefore": "あさ",
+    "sentenceAfter": "なる",
+    "illustration": "sun",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「あさが なる」と「あさに なる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-09",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "みず（が）わく",
+    "promptDisplay": "「が」か「に」を えらぼう！  みず（　）わく",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ みず、まる、わく。",
+    "sentenceBefore": "みず",
+    "sentenceAfter": "わく",
+    "illustration": "water",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ga",
+    "characterHint": "こえに だして「みずが わく」と「みずに わく」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-10",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "はな（が）さく",
+    "promptDisplay": "「が」か「に」を えらぼう！  はな（　）さく",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ はな、まる、さく。",
+    "sentenceBefore": "はな",
+    "sentenceAfter": "さく",
+    "illustration": "tulip",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ga",
+    "characterHint": "こえに だして「はなが さく」と「はなに さく」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-11",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "よる（に）なる",
+    "promptDisplay": "「が」か「に」を えらぼう！  よる（　）なる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ よる、まる、なる。",
+    "sentenceBefore": "よる",
+    "sentenceAfter": "なる",
+    "illustration": "moon",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「よるが なる」と「よるに なる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p14-12",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.14",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "かべ（に）はる",
+    "promptDisplay": "「が」か「に」を えらぼう！  かべ（　）はる",
+    "promptSpeech": "「が」か「に」の どちらが はいるかな？ かべ、まる、はる。",
+    "sentenceBefore": "かべ",
+    "sentenceAfter": "はる",
+    "illustration": "poster",
+    "choices": [
+      {
+        "id": "ga",
+        "label": "が"
+      },
+      {
+        "id": "ni",
+        "label": "に"
+      }
+    ],
+    "answerId": "ni",
+    "characterHint": "こえに だして「かべが はる」と「かべに はる」を くらべてみよう！",
+    "parentQuestion": "場所や変化を表す『に』と、主語を表す『が』の違いを声に出して確かめましょう。"
+  },
+  {
+    "id": "particle-p15-01",
+    "month": "9月",
+    "domain": "particles",
     "pageRef": "p.15",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "ハサミ（で）きる",
-    "promptDisplay": "「で」か「の」、どっちが はいるかな？「ハサミ（　）きる」",
-    "promptSpeech": "で か の、どっちが はいるかな？ハサミ、まるまる、きる。",
-    "characterHint": "どうぐを つかうときは「で」かな？「の」かな？",
-    "parentQuestion": "「『ペンで かく』『のりで はる』みたいに、どうぐを つかうときは みんな『で』がつくね！」と発見を共有しましょう。",
+    "type": "particle_choice",
+    "title": "そと（で）あそぶ",
+    "promptDisplay": "「で」か「の」を えらぼう！  そと（　）あそぶ",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ そと、まる、あそぶ。",
+    "sentenceBefore": "そと",
+    "sentenceAfter": "あそぶ",
+    "illustration": "park",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "de",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-02",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ハサミ（で）きる",
+    "promptDisplay": "「で」か「の」を えらぼう！  ハサミ（　）きる",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ ハサミ、まる、きる。",
     "sentenceBefore": "ハサミ",
     "sentenceAfter": "きる",
     "illustration": "scissors",
     "choices": [
-      { "id": "de", "label": "で" },
-      { "id": "no", "label": "の" }
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
     ],
     "answerId": "de",
-    "correctSpeech": "ピンポーン！ハサミで きる！"
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
   },
   {
-    "id": "particle-05",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p15-03",
     "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "あし（の）うら",
+    "promptDisplay": "「で」か「の」を えらぼう！  あし（　）うら",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ あし、まる、うら。",
+    "sentenceBefore": "あし",
+    "sentenceAfter": "うら",
+    "illustration": "foot",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-04",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "のり（で）はる",
+    "promptDisplay": "「で」か「の」を えらぼう！  のり（　）はる",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ のり、まる、はる。",
+    "sentenceBefore": "のり",
+    "sentenceAfter": "はる",
+    "illustration": "glue",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "de",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-05",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ゆめ（の）なか",
+    "promptDisplay": "「で」か「の」を えらぼう！  ゆめ（　）なか",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ ゆめ、まる、なか。",
+    "sentenceBefore": "ゆめ",
+    "sentenceAfter": "なか",
+    "illustration": "cloud",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-06",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "いえ（の）なか",
+    "promptDisplay": "「で」か「の」を えらぼう！  いえ（　）なか",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ いえ、まる、なか。",
+    "sentenceBefore": "いえ",
+    "sentenceAfter": "なか",
+    "illustration": "house",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-07",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "そら（の）うえ",
+    "promptDisplay": "「で」か「の」を えらぼう！  そら（　）うえ",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ そら、まる、うえ。",
+    "sentenceBefore": "そら",
+    "sentenceAfter": "うえ",
+    "illustration": "sky",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-08",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "みんな（で）うたう",
+    "promptDisplay": "「で」か「の」を えらぼう！  みんな（　）うたう",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ みんな、まる、うたう。",
+    "sentenceBefore": "みんな",
+    "sentenceAfter": "うたう",
+    "illustration": "music",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "de",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-09",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "あめ（の）あと",
+    "promptDisplay": "「で」か「の」を えらぼう！  あめ（　）あと",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ あめ、まる、あと。",
+    "sentenceBefore": "あめ",
+    "sentenceAfter": "あと",
+    "illustration": "rainbow",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-10",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "へや（の）そと",
+    "promptDisplay": "「で」か「の」を えらぼう！  へや（　）そと",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ へや、まる、そと。",
+    "sentenceBefore": "へや",
+    "sentenceAfter": "そと",
+    "illustration": "door",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "no",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-11",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ペン（で）かく",
+    "promptDisplay": "「で」か「の」を えらぼう！  ペン（　）かく",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ ペン、まる、かく。",
+    "sentenceBefore": "ペン",
+    "sentenceAfter": "かく",
+    "illustration": "pencil",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "de",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p15-12",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.15",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "かぜ（で）やすむ",
+    "promptDisplay": "「で」か「の」を えらぼう！  かぜ（　）やすむ",
+    "promptSpeech": "「で」か「の」の どちらが はいるかな？ かぜ、まる、やすむ。",
+    "sentenceBefore": "かぜ",
+    "sentenceAfter": "やすむ",
+    "illustration": "bed",
+    "choices": [
+      {
+        "id": "de",
+        "label": "で"
+      },
+      {
+        "id": "no",
+        "label": "の"
+      }
+    ],
+    "answerId": "de",
+    "characterHint": "どうぐ・ばしょ・りゆう は「で」、ものの ばしょ・つながり は「の」だよ！",
+    "parentQuestion": "『ハサミで きる（道具）』と『あしの うら（所属・位置）』の違いを身近な例で話してみましょう。"
+  },
+  {
+    "id": "particle-p16-01",
+    "month": "9月",
+    "domain": "particles",
     "pageRef": "p.16",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "せんせいに ほめ（られる）",
-    "promptDisplay": "あてはまる ことばを えらぼう！「せんせいに ほめ（　）」",
-    "promptSpeech": "あてはまる ことばお えらぼう！せんせいに ほめ、まるまる。",
-    "characterHint": "「ほめれる」と「ほめられる」、ただしいのは どっちかな？",
-    "parentQuestion": "「つい『ほめれる』と言いがちですが、『ほめられる』が正しい日本語だよ、と普段の会話でも楽しく意識してみましょう。」",
-    "sentenceBefore": "せんせいに ほめ",
+    "type": "particle_choice",
+    "title": "いぬに ほえ（られる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  いぬに ほえ（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ いぬに ほえ、まる。",
+    "sentenceBefore": "いぬに ほえ",
     "sentenceAfter": "",
-    "illustration": "star_medal",
+    "illustration": "dog",
     "choices": [
-      { "id": "reru", "label": "れる" },
-      { "id": "rareru", "label": "られる" }
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
     ],
     "answerId": "rareru",
-    "correctSpeech": "すばらしい！せんせいに ほめられる！"
+    "characterHint": "こえに だして「いぬに ほえれる」と「いぬに ほえられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
   },
   {
-    "id": "particle-06",
-    "domain": "particles",
-    "type": "particle_choice",
-    "term": "後期",
+    "id": "particle-p16-02",
     "month": "9月",
-    "pageRef": "p.17",
+    "domain": "particles",
+    "pageRef": "p.16",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "ともだちに なり（たい）",
-    "promptDisplay": "「たい」か「ない」、どっちが はいるかな？「ともだちに なり（　）」",
-    "promptSpeech": "たい か ない、どっちが はいるかな？ともだちに なり、まるまる。",
-    "characterHint": "「なりたい」と「なりない」、どっちが ただしいかな？",
-    "parentQuestion": "「『なりたい』と『ならない』、まえのことば（り・ら）がちがうことに 気づいたかな？」と語尾の変化を楽しんでみましょう。",
+    "type": "particle_choice",
+    "title": "ともだちに よば（れる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  ともだちに よば（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ ともだちに よば、まる。",
+    "sentenceBefore": "ともだちに よば",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
+    ],
+    "answerId": "reru",
+    "characterHint": "こえに だして「ともだちに よばれる」と「ともだちに よばられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
+  },
+  {
+    "id": "particle-p16-03",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "いぬに かま（れる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  いぬに かま（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ いぬに かま、まる。",
+    "sentenceBefore": "いぬに かま",
+    "sentenceAfter": "",
+    "illustration": "dog",
+    "choices": [
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
+    ],
+    "answerId": "reru",
+    "characterHint": "こえに だして「いぬに かまれる」と「いぬに かまられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
+  },
+  {
+    "id": "particle-p16-04",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ともだちに わらわ（れる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  ともだちに わらわ（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ ともだちに わらわ、まる。",
+    "sentenceBefore": "ともだちに わらわ",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
+    ],
+    "answerId": "reru",
+    "characterHint": "こえに だして「ともだちに わらわれる」と「ともだちに わらわられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
+  },
+  {
+    "id": "particle-p16-05",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "せんせいに おこ（られる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  せんせいに おこ（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ せんせいに おこ、まる。",
+    "sentenceBefore": "せんせいに おこ",
+    "sentenceAfter": "",
+    "illustration": "teacher",
+    "choices": [
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
+    ],
+    "answerId": "rareru",
+    "characterHint": "こえに だして「せんせいに おこれる」と「せんせいに おこられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
+  },
+  {
+    "id": "particle-p16-06",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "せんせいに ほめ（られる）",
+    "promptDisplay": "「れる」か「られる」を えらぼう！  せんせいに ほめ（　）",
+    "promptSpeech": "「れる」か「られる」、どちらが しぜんかな？ せんせいに ほめ、まる。",
+    "sentenceBefore": "せんせいに ほめ",
+    "sentenceAfter": "",
+    "illustration": "teacher",
+    "choices": [
+      {
+        "id": "reru",
+        "label": "れる"
+      },
+      {
+        "id": "rareru",
+        "label": "られる"
+      }
+    ],
+    "answerId": "rareru",
+    "characterHint": "こえに だして「せんせいに ほめれる」と「せんせいに ほめられる」を よみくらべてみよう！",
+    "parentQuestion": "受け身表現の『〜れる』『〜られる』を、動詞の形に合わせて聞き分ける練習です。"
+  },
+  {
+    "id": "particle-p16-07",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "きみは ともだち（です）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  きみは ともだち（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。きみは ともだち、まる。",
+    "sentenceBefore": "きみは ともだち",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "desu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p16-08",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ごはんは まだ（です）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  ごはんは まだ（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。ごはんは まだ、まる。",
+    "sentenceBefore": "ごはんは まだ",
+    "sentenceAfter": "",
+    "illustration": "rice",
+    "choices": [
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "desu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p16-09",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ともだちに なり（ます）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  ともだちに なり（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。ともだちに なり、まる。",
     "sentenceBefore": "ともだちに なり",
     "sentenceAfter": "",
-    "illustration": "friends",
+    "illustration": "boy",
     "choices": [
-      { "id": "tai", "label": "たい" },
-      { "id": "nai", "label": "ない" }
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "masu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p16-10",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "りんごが すき（です）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  りんごが すき（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。りんごが すき、まる。",
+    "sentenceBefore": "りんごが すき",
+    "sentenceAfter": "",
+    "illustration": "apple",
+    "choices": [
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "desu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p16-11",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "べんきょうを し（ます）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  べんきょうを し（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。べんきょうを し、まる。",
+    "sentenceBefore": "べんきょうを し",
+    "sentenceAfter": "",
+    "illustration": "book",
+    "choices": [
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "masu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p16-12",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.16",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "りんごを たべ（ます）",
+    "promptDisplay": "「です」か「ます」を えらぼう！  りんごを たべ（　）",
+    "promptSpeech": "ていねいな ことばに しよう！「です」か「ます」を えらんでね。りんごを たべ、まる。",
+    "sentenceBefore": "りんごを たべ",
+    "sentenceAfter": "",
+    "illustration": "apple",
+    "choices": [
+      {
+        "id": "desu",
+        "label": "です"
+      },
+      {
+        "id": "masu",
+        "label": "ます"
+      }
+    ],
+    "answerId": "masu",
+    "characterHint": "うごきを あらわす ことばには「ます」、なまえ や ようすには「です」がつくよ！",
+    "parentQuestion": "丁寧語の『です（名詞・形容詞）』と『ます（動詞）』の使い分けを確認しましょう。"
+  },
+  {
+    "id": "particle-p17-01",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "みんなに しら（せる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  みんなに しら（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。みんなに しら、まる。",
+    "sentenceBefore": "みんなに しら",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "seru",
+    "characterHint": "「みんなに しらせる」と「みんなに しらさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-02",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "なんとか せいこう（させる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  なんとか せいこう（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。なんとか せいこう、まる。",
+    "sentenceBefore": "なんとか せいこう",
+    "sentenceAfter": "",
+    "illustration": "trophy",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "saseru",
+    "characterHint": "「なんとか せいこうせる」と「なんとか せいこうさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-03",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ほんを よま（せる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  ほんを よま（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。ほんを よま、まる。",
+    "sentenceBefore": "ほんを よま",
+    "sentenceAfter": "",
+    "illustration": "book",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "seru",
+    "characterHint": "「ほんを よませる」と「ほんを よまさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-04",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ごはんを たべ（させる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  ごはんを たべ（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。ごはんを たべ、まる。",
+    "sentenceBefore": "ごはんを たべ",
+    "sentenceAfter": "",
+    "illustration": "rice",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "saseru",
+    "characterHint": "「ごはんを たべせる」と「ごはんを たべさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-05",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "にもつを もた（せる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  にもつを もた（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。にもつを もた、まる。",
+    "sentenceBefore": "にもつを もた",
+    "sentenceAfter": "",
+    "illustration": "box",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "seru",
+    "characterHint": "「にもつを もたせる」と「にもつを もたさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-06",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ひとを かんどう（させる）",
+    "promptDisplay": "「せる」か「させる」を えらぼう！  ひとを かんどう（　）",
+    "promptSpeech": "「せる」か「させる」、あてはまる ほうを えらんでね。ひとを かんどう、まる。",
+    "sentenceBefore": "ひとを かんどう",
+    "sentenceAfter": "",
+    "illustration": "star",
+    "choices": [
+      {
+        "id": "seru",
+        "label": "せる"
+      },
+      {
+        "id": "saseru",
+        "label": "させる"
+      }
+    ],
+    "answerId": "saseru",
+    "characterHint": "「ひとを かんどうせる」と「ひとを かんどうさせる」、しぜんに きこえるのは どっちかな？",
+    "parentQuestion": "使役表現『〜せる／〜させる』の自然なつながりを声に出して身につけましょう。"
+  },
+  {
+    "id": "particle-p17-07",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ともだちに なら（ない）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  ともだちに なら（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ ともだちに なら、まる。",
+    "sentenceBefore": "ともだちに なら",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
+    ],
+    "answerId": "nai",
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
+  },
+  {
+    "id": "particle-p17-08",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "ともだちに なり（たい）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  ともだちに なり（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ ともだちに なり、まる。",
+    "sentenceBefore": "ともだちに なり",
+    "sentenceAfter": "",
+    "illustration": "boy",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
     ],
     "answerId": "tai",
-    "correctSpeech": "だいせいかい！ともだちに なりたい！"
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
   },
   {
-    "id": "calc-chain-01",
-    "domain": "calc_chain",
-    "type": "calc_chain",
-    "term": "後期",
+    "id": "particle-p17-09",
     "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "まだ しら（ない）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  まだ しら（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ まだ しら、まる。",
+    "sentenceBefore": "まだ しら",
+    "sentenceAfter": "",
+    "illustration": "book",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
+    ],
+    "answerId": "nai",
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
+  },
+  {
+    "id": "particle-p17-10",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "いえに かえり（たい）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  いえに かえり（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ いえに かえり、まる。",
+    "sentenceBefore": "いえに かえり",
+    "sentenceAfter": "",
+    "illustration": "house",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
+    ],
+    "answerId": "tai",
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
+  },
+  {
+    "id": "particle-p17-11",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "もっと しり（たい）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  もっと しり（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ もっと しり、まる。",
+    "sentenceBefore": "もっと しり",
+    "sentenceAfter": "",
+    "illustration": "book",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
+    ],
+    "answerId": "tai",
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
+  },
+  {
+    "id": "particle-p17-12",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.17",
+    "isExam": false,
+    "type": "particle_choice",
+    "title": "いえに かえら（ない）",
+    "promptDisplay": "「たい」か「ない」を えらぼう！  いえに かえら（　）",
+    "promptSpeech": "「たい」か「ない」を えらぼう！ いえに かえら、まる。",
+    "sentenceBefore": "いえに かえら",
+    "sentenceAfter": "",
+    "illustration": "house",
+    "choices": [
+      {
+        "id": "tai",
+        "label": "たい"
+      },
+      {
+        "id": "nai",
+        "label": "ない"
+      }
+    ],
+    "answerId": "nai",
+    "characterHint": "『なら（ない）』と『なり（たい）』みたいに、まえの おと を よく きいてみよう！",
+    "parentQuestion": "同じ動詞の『未然形＋ない（なら・しら・かえら）』と『連用形＋たい（なり・しり・かえり）』の対比が教材の核です。"
+  },
+  {
+    "id": "comp-p18-rashii",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.18",
+    "isExam": false,
+    "type": "composition",
+    "title": "「らしい」の ぶんしょうづくり",
+    "targetWord": "らしい",
+    "exampleSentence": "あしたは あめが ふるらしい。",
+    "promptDisplay": "「らしい」を つかって いろいろな ぶんしょうを つくろう！（5つ つくれるよ）",
+    "promptSpeech": "「らしい」を つかって、いろいろな ぶんしょうを つくってみよう！ことばカードを えらんだり、おうちのかたと いっしょに かいたり できるよ！",
+    "blocks": {
+      "when": [
+        "あしたは",
+        "きょうは",
+        "らいしゅう",
+        "あの こは",
+        "ピヨたまは"
+      ],
+      "what": [
+        "あめが ふる",
+        "えんそくに いく",
+        "ケーキを たべる",
+        "はなが さく",
+        "およぐのが すき",
+        "ゆきが ふりそう"
+      ]
+    },
+    "characterHint": "カードを えらんで「〜らしい。」を つくって ピヨたまに きかせてね！",
+    "parentQuestion": "p.18原本の5行作文です。「あしたは〜らしい」など、子どもが口頭で作った文を一緒に5枠へ記録して音読すると定着します。"
+  },
+  {
+    "id": "comp-p19-rareru",
+    "month": "9月",
+    "domain": "particles",
+    "pageRef": "p.19",
+    "isExam": false,
+    "type": "composition",
+    "title": "「られる」の ぶんしょうづくり",
+    "targetWord": "られる",
+    "exampleSentence": "おなかいっぱい たべられる。",
+    "promptDisplay": "「られる」を つかって いろいろな ぶんしょうを つくろう！（5つ つくれるよ）",
+    "promptSpeech": "「られる」を つかって、いろいろな ぶんしょうを つくってみよう！じぶんの ぶんしょうを つくって ピヨたまに おしえてね！",
+    "blocks": {
+      "when": [
+        "おなかいっぱい",
+        "ひとりでも",
+        "せんせいに",
+        "おおきい こえで",
+        "じょうずに"
+      ],
+      "what": [
+        "たべ",
+        "ほめ",
+        "ね",
+        "おき",
+        "わすれ",
+        "み"
+      ]
+    },
+    "characterHint": "「たべ＋られる」「ほめ＋られる」みたいに くみあわせてみよう！",
+    "parentQuestion": "p.19原本の5行作文です。可能（たべられる）や受け身（ほめられる）の文を楽しくたくさん作ってみましょう。"
+  },
+  {
+    "id": "calc-chain-p20-01",
+    "month": "9月",
+    "domain": "calc_chain",
     "pageRef": "p.20",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "6 + 3 + 1",
-    "promptDisplay": "りんごは ぜんぶで いくつに なるかな？",
-    "promptSpeech": "ろく たす さん たす いち わ、いくつに なるかな？",
-    "characterHint": "6こと 3こで 9こ！あと 1こ たすと…？",
-    "parentQuestion": "「どの じゅんばんで かぞえたかな？6と3で9、それに1をたして10だね！」と途中の計算を言葉にして聞いてみましょう。",
-    "steps": [6, 3, 1],
-    "ops": ["+", "+"],
+    "type": "calc_chain",
+    "title": "2＋8＋0",
+    "promptDisplay": "2 ＋ 8 ＋ 0 ＝ いくつに なるかな？",
+    "promptSpeech": "2 たす 8 たす 0 は、いくつに なるかな？",
+    "steps": [
+      2,
+      8,
+      0
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
     "answer": 10,
-    "choices": [8, 9, 10]
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 2＋8＝10！つぎに 10＋0 を かんがえよう！",
+    "parentQuestion": "まず最初の『2＋8=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
   },
   {
-    "id": "calc-chain-02",
-    "domain": "calc_chain",
-    "type": "calc_chain",
-    "term": "後期",
+    "id": "calc-chain-p20-02",
     "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "6＋3＋1",
+    "promptDisplay": "6 ＋ 3 ＋ 1 ＝ いくつに なるかな？",
+    "promptSpeech": "6 たす 3 たす 1 は、いくつに なるかな？",
+    "steps": [
+      6,
+      3,
+      1
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 6＋3＝9！つぎに 9＋1 を かんがえよう！",
+    "parentQuestion": "まず最初の『6＋3=9』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-03",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "8＋2＋0",
+    "promptDisplay": "8 ＋ 2 ＋ 0 ＝ いくつに なるかな？",
+    "promptSpeech": "8 たす 2 たす 0 は、いくつに なるかな？",
+    "steps": [
+      8,
+      2,
+      0
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 8＋2＝10！つぎに 10＋0 を かんがえよう！",
+    "parentQuestion": "まず最初の『8＋2=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-04",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "3＋7＋0",
+    "promptDisplay": "3 ＋ 7 ＋ 0 ＝ いくつに なるかな？",
+    "promptSpeech": "3 たす 7 たす 0 は、いくつに なるかな？",
+    "steps": [
+      3,
+      7,
+      0
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 3＋7＝10！つぎに 10＋0 を かんがえよう！",
+    "parentQuestion": "まず最初の『3＋7=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-05",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5＋2＋2",
+    "promptDisplay": "5 ＋ 2 ＋ 2 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 2 たす 2 は、いくつに なるかな？",
+    "steps": [
+      5,
+      2,
+      2
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 9,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 5＋2＝7！つぎに 7＋2 を かんがえよう！",
+    "parentQuestion": "まず最初の『5＋2=7』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-06",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5＋4＋1",
+    "promptDisplay": "5 ＋ 4 ＋ 1 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 4 たす 1 は、いくつに なるかな？",
+    "steps": [
+      5,
+      4,
+      1
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 5＋4＝9！つぎに 9＋1 を かんがえよう！",
+    "parentQuestion": "まず最初の『5＋4=9』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-07",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5＋1＋4",
+    "promptDisplay": "5 ＋ 1 ＋ 4 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 1 たす 4 は、いくつに なるかな？",
+    "steps": [
+      5,
+      1,
+      4
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 5＋1＝6！つぎに 6＋4 を かんがえよう！",
+    "parentQuestion": "まず最初の『5＋1=6』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-08",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "4＋2＋4",
+    "promptDisplay": "4 ＋ 2 ＋ 4 ＝ いくつに なるかな？",
+    "promptSpeech": "4 たす 2 たす 4 は、いくつに なるかな？",
+    "steps": [
+      4,
+      2,
+      4
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 4＋2＝6！つぎに 6＋4 を かんがえよう！",
+    "parentQuestion": "まず最初の『4＋2=6』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-09",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5＋1＋2",
+    "promptDisplay": "5 ＋ 1 ＋ 2 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 1 たす 2 は、いくつに なるかな？",
+    "steps": [
+      5,
+      1,
+      2
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 8,
+    "choices": [
+      7,
+      8,
+      9
+    ],
+    "characterHint": "まず 5＋1＝6！つぎに 6＋2 を かんがえよう！",
+    "parentQuestion": "まず最初の『5＋1=6』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p20-10",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.20",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "3＋6＋1",
+    "promptDisplay": "3 ＋ 6 ＋ 1 ＝ いくつに なるかな？",
+    "promptSpeech": "3 たす 6 たす 1 は、いくつに なるかな？",
+    "steps": [
+      3,
+      6,
+      1
+    ],
+    "ops": [
+      "+",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 3＋6＝9！つぎに 9＋1 を かんがえよう！",
+    "parentQuestion": "まず最初の『3＋6=9』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-01",
+    "month": "9月",
+    "domain": "calc_chain",
     "pageRef": "p.21",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "7 + 2 − 5",
-    "promptDisplay": "7 たす 2 ひく 5 は いくつかな？",
-    "promptSpeech": "なな たす に ひく ご わ、いくつかな？",
-    "characterHint": "まず 7と 2を あわせて 9！そこから 5こ たべちゃおう！",
-    "parentQuestion": "「さいしょに ふえて、つぎに へるんだね！とちゅうで いくつに なったか おぼえていられたかな？」と聞いてみましょう。",
-    "steps": [7, 2, 5],
-    "ops": ["+", "-"],
-    "answer": 4,
-    "choices": [3, 4, 5]
+    "type": "calc_chain",
+    "title": "7＋1−6",
+    "promptDisplay": "7 ＋ 1 − 6 ＝ いくつに なるかな？",
+    "promptSpeech": "7 たす 1 ひく 6 は、いくつに なるかな？",
+    "steps": [
+      7,
+      1,
+      6
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 2,
+    "choices": [
+      1,
+      2,
+      3
+    ],
+    "characterHint": "まず 7＋1＝8！つぎに 8−6 を かんがえよう！",
+    "parentQuestion": "まず最初の『7＋1=8』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
   },
   {
-    "id": "calc-chain-03",
-    "domain": "calc_chain",
-    "type": "calc_chain",
-    "term": "後期",
+    "id": "calc-chain-p21-02",
     "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7＋2−5",
+    "promptDisplay": "7 ＋ 2 − 5 ＝ いくつに なるかな？",
+    "promptSpeech": "7 たす 2 ひく 5 は、いくつに なるかな？",
+    "steps": [
+      7,
+      2,
+      5
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 4,
+    "choices": [
+      3,
+      4,
+      5
+    ],
+    "characterHint": "まず 7＋2＝9！つぎに 9−5 を かんがえよう！",
+    "parentQuestion": "まず最初の『7＋2=9』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-03",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "4＋3−2",
+    "promptDisplay": "4 ＋ 3 − 2 ＝ いくつに なるかな？",
+    "promptSpeech": "4 たす 3 ひく 2 は、いくつに なるかな？",
+    "steps": [
+      4,
+      3,
+      2
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 5,
+    "choices": [
+      4,
+      5,
+      6
+    ],
+    "characterHint": "まず 4＋3＝7！つぎに 7−2 を かんがえよう！",
+    "parentQuestion": "まず最初の『4＋3=7』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-04",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5＋5−6",
+    "promptDisplay": "5 ＋ 5 − 6 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 5 ひく 6 は、いくつに なるかな？",
+    "steps": [
+      5,
+      5,
+      6
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 4,
+    "choices": [
+      3,
+      4,
+      5
+    ],
+    "characterHint": "まず 5＋5＝10！つぎに 10−6 を かんがえよう！",
+    "parentQuestion": "まず最初の『5＋5=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-05",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "1＋9−1",
+    "promptDisplay": "1 ＋ 9 − 1 ＝ いくつに なるかな？",
+    "promptSpeech": "1 たす 9 ひく 1 は、いくつに なるかな？",
+    "steps": [
+      1,
+      9,
+      1
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 9,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 1＋9＝10！つぎに 10−1 を かんがえよう！",
+    "parentQuestion": "まず最初の『1＋9=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-06",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7＋3−4",
+    "promptDisplay": "7 ＋ 3 − 4 ＝ いくつに なるかな？",
+    "promptSpeech": "7 たす 3 ひく 4 は、いくつに なるかな？",
+    "steps": [
+      7,
+      3,
+      4
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 6,
+    "choices": [
+      5,
+      6,
+      7
+    ],
+    "characterHint": "まず 7＋3＝10！つぎに 10−4 を かんがえよう！",
+    "parentQuestion": "まず最初の『7＋3=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-07",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "6＋2−2",
+    "promptDisplay": "6 ＋ 2 − 2 ＝ いくつに なるかな？",
+    "promptSpeech": "6 たす 2 ひく 2 は、いくつに なるかな？",
+    "steps": [
+      6,
+      2,
+      2
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 6,
+    "choices": [
+      5,
+      6,
+      7
+    ],
+    "characterHint": "まず 6＋2＝8！つぎに 8−2 を かんがえよう！",
+    "parentQuestion": "まず最初の『6＋2=8』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-08",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7＋3−3",
+    "promptDisplay": "7 ＋ 3 − 3 ＝ いくつに なるかな？",
+    "promptSpeech": "7 たす 3 ひく 3 は、いくつに なるかな？",
+    "steps": [
+      7,
+      3,
+      3
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 7,
+    "choices": [
+      6,
+      7,
+      8
+    ],
+    "characterHint": "まず 7＋3＝10！つぎに 10−3 を かんがえよう！",
+    "parentQuestion": "まず最初の『7＋3=10』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-09",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "4＋3−6",
+    "promptDisplay": "4 ＋ 3 − 6 ＝ いくつに なるかな？",
+    "promptSpeech": "4 たす 3 ひく 6 は、いくつに なるかな？",
+    "steps": [
+      4,
+      3,
+      6
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 1,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 4＋3＝7！つぎに 7−6 を かんがえよう！",
+    "parentQuestion": "まず最初の『4＋3=7』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p21-10",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.21",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "6＋2−7",
+    "promptDisplay": "6 ＋ 2 − 7 ＝ いくつに なるかな？",
+    "promptSpeech": "6 たす 2 ひく 7 は、いくつに なるかな？",
+    "steps": [
+      6,
+      2,
+      7
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "answer": 1,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 6＋2＝8！つぎに 8−7 を かんがえよう！",
+    "parentQuestion": "まず最初の『6＋2=8』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-01",
+    "month": "9月",
+    "domain": "calc_chain",
     "pageRef": "p.22",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "7 − 4 + 4",
-    "promptDisplay": "7 ひく 4 たす 4 は いくつかな？",
-    "promptSpeech": "なな ひく よん たす よん わ、いくつかな？",
-    "characterHint": "4こ へって、また 4こ ふえたら もとの かずに もどるよ！",
-    "parentQuestion": "「4ひいて 4たしたら、さいしょの 7と おなじになったね！ふしぎだね！」と数の性質に気づかせてみましょう。",
-    "steps": [7, 4, 4],
-    "ops": ["-", "+"],
+    "type": "calc_chain",
+    "title": "7−4＋4",
+    "promptDisplay": "7 − 4 ＋ 4 ＝ いくつに なるかな？",
+    "promptSpeech": "7 ひく 4 たす 4 は、いくつに なるかな？",
+    "steps": [
+      7,
+      4,
+      4
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
     "answer": 7,
-    "choices": [5, 7, 8]
+    "choices": [
+      6,
+      7,
+      8
+    ],
+    "characterHint": "まず 7−4＝3！つぎに 3＋4 を かんがえよう！",
+    "parentQuestion": "まず最初の『7−4=3』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
   },
   {
-    "id": "calc-chain-04",
-    "domain": "calc_chain",
-    "type": "calc_chain",
-    "term": "後期",
+    "id": "calc-chain-p22-02",
     "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7−4＋1",
+    "promptDisplay": "7 − 4 ＋ 1 ＝ いくつに なるかな？",
+    "promptSpeech": "7 ひく 4 たす 1 は、いくつに なるかな？",
+    "steps": [
+      7,
+      4,
+      1
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 4,
+    "choices": [
+      3,
+      4,
+      5
+    ],
+    "characterHint": "まず 7−4＝3！つぎに 3＋1 を かんがえよう！",
+    "parentQuestion": "まず最初の『7−4=3』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-03",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "3−2＋5",
+    "promptDisplay": "3 − 2 ＋ 5 ＝ いくつに なるかな？",
+    "promptSpeech": "3 ひく 2 たす 5 は、いくつに なるかな？",
+    "steps": [
+      3,
+      2,
+      5
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 6,
+    "choices": [
+      5,
+      6,
+      7
+    ],
+    "characterHint": "まず 3−2＝1！つぎに 1＋5 を かんがえよう！",
+    "parentQuestion": "まず最初の『3−2=1』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-04",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "3−2＋3",
+    "promptDisplay": "3 − 2 ＋ 3 ＝ いくつに なるかな？",
+    "promptSpeech": "3 ひく 2 たす 3 は、いくつに なるかな？",
+    "steps": [
+      3,
+      2,
+      3
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 4,
+    "choices": [
+      3,
+      4,
+      5
+    ],
+    "characterHint": "まず 3−2＝1！つぎに 1＋3 を かんがえよう！",
+    "parentQuestion": "まず最初の『3−2=1』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-05",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "6−5＋6",
+    "promptDisplay": "6 − 5 ＋ 6 ＝ いくつに なるかな？",
+    "promptSpeech": "6 ひく 5 たす 6 は、いくつに なるかな？",
+    "steps": [
+      6,
+      5,
+      6
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 7,
+    "choices": [
+      6,
+      7,
+      8
+    ],
+    "characterHint": "まず 6−5＝1！つぎに 1＋6 を かんがえよう！",
+    "parentQuestion": "まず最初の『6−5=1』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-06",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5−1＋4",
+    "promptDisplay": "5 − 1 ＋ 4 ＝ いくつに なるかな？",
+    "promptSpeech": "5 ひく 1 たす 4 は、いくつに なるかな？",
+    "steps": [
+      5,
+      1,
+      4
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 8,
+    "choices": [
+      7,
+      8,
+      9
+    ],
+    "characterHint": "まず 5−1＝4！つぎに 4＋4 を かんがえよう！",
+    "parentQuestion": "まず最初の『5−1=4』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-07",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "9−3＋4",
+    "promptDisplay": "9 − 3 ＋ 4 ＝ いくつに なるかな？",
+    "promptSpeech": "9 ひく 3 たす 4 は、いくつに なるかな？",
+    "steps": [
+      9,
+      3,
+      4
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 10,
+    "choices": [
+      8,
+      9,
+      10
+    ],
+    "characterHint": "まず 9−3＝6！つぎに 6＋4 を かんがえよう！",
+    "parentQuestion": "まず最初の『9−3=6』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-08",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "1−1＋2",
+    "promptDisplay": "1 − 1 ＋ 2 ＝ いくつに なるかな？",
+    "promptSpeech": "1 ひく 1 たす 2 は、いくつに なるかな？",
+    "steps": [
+      1,
+      1,
+      2
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 2,
+    "choices": [
+      1,
+      2,
+      3
+    ],
+    "characterHint": "まず 1−1＝0！つぎに 0＋2 を かんがえよう！",
+    "parentQuestion": "まず最初の『1−1=0』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-09",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "2−1＋7",
+    "promptDisplay": "2 − 1 ＋ 7 ＝ いくつに なるかな？",
+    "promptSpeech": "2 ひく 1 たす 7 は、いくつに なるかな？",
+    "steps": [
+      2,
+      1,
+      7
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 8,
+    "choices": [
+      7,
+      8,
+      9
+    ],
+    "characterHint": "まず 2−1＝1！つぎに 1＋7 を かんがえよう！",
+    "parentQuestion": "まず最初の『2−1=1』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p22-10",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.22",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "8−3＋1",
+    "promptDisplay": "8 − 3 ＋ 1 ＝ いくつに なるかな？",
+    "promptSpeech": "8 ひく 3 たす 1 は、いくつに なるかな？",
+    "steps": [
+      8,
+      3,
+      1
+    ],
+    "ops": [
+      "-",
+      "+"
+    ],
+    "answer": 6,
+    "choices": [
+      5,
+      6,
+      7
+    ],
+    "characterHint": "まず 8−3＝5！つぎに 5＋1 を かんがえよう！",
+    "parentQuestion": "まず最初の『8−3=5』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-01",
+    "month": "9月",
+    "domain": "calc_chain",
     "pageRef": "p.23",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "10 − 4 − 5",
-    "promptDisplay": "10 ひく 4 ひく 5 は いくつかな？",
-    "promptSpeech": "じゅう ひく よん ひく ご わ、いくつかな？",
-    "characterHint": "10から 4を ひくと 6！そこから 5を ひくと のこりは？",
-    "parentQuestion": "「4と5を あわせて 9ひいたのとおなじだね！」と別の考え方も楽しく紹介してみてください。",
-    "steps": [10, 4, 5],
-    "ops": ["-", "-"],
+    "type": "calc_chain",
+    "title": "6−1−4",
+    "promptDisplay": "6 − 1 − 4 ＝ いくつに なるかな？",
+    "promptSpeech": "6 ひく 1 ひく 4 は、いくつに なるかな？",
+    "steps": [
+      6,
+      1,
+      4
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
     "answer": 1,
-    "choices": [1, 2, 3]
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 6−1＝5！つぎに 5−4 を かんがえよう！",
+    "parentQuestion": "まず最初の『6−1=5』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
   },
   {
-    "id": "calc-carry-01",
-    "domain": "calc_carry",
-    "type": "calc_carry",
-    "term": "後期",
+    "id": "calc-chain-p23-02",
     "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "5−2−3",
+    "promptDisplay": "5 − 2 − 3 ＝ いくつに なるかな？",
+    "promptSpeech": "5 ひく 2 ひく 3 は、いくつに なるかな？",
+    "steps": [
+      5,
+      2,
+      3
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 0,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 5−2＝3！つぎに 3−3 を かんがえよう！",
+    "parentQuestion": "まず最初の『5−2=3』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-03",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "8−1−3",
+    "promptDisplay": "8 − 1 − 3 ＝ いくつに なるかな？",
+    "promptSpeech": "8 ひく 1 ひく 3 は、いくつに なるかな？",
+    "steps": [
+      8,
+      1,
+      3
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 4,
+    "choices": [
+      3,
+      4,
+      5
+    ],
+    "characterHint": "まず 8−1＝7！つぎに 7−3 を かんがえよう！",
+    "parentQuestion": "まず最初の『8−1=7』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-04",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "10−4−5",
+    "promptDisplay": "10 − 4 − 5 ＝ いくつに なるかな？",
+    "promptSpeech": "10 ひく 4 ひく 5 は、いくつに なるかな？",
+    "steps": [
+      10,
+      4,
+      5
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 1,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 10−4＝6！つぎに 6−5 を かんがえよう！",
+    "parentQuestion": "まず最初の『10−4=6』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-05",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "10−5−4",
+    "promptDisplay": "10 − 5 − 4 ＝ いくつに なるかな？",
+    "promptSpeech": "10 ひく 5 ひく 4 は、いくつに なるかな？",
+    "steps": [
+      10,
+      5,
+      4
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 1,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 10−5＝5！つぎに 5−4 を かんがえよう！",
+    "parentQuestion": "まず最初の『10−5=5』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-06",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7−3−1",
+    "promptDisplay": "7 − 3 − 1 ＝ いくつに なるかな？",
+    "promptSpeech": "7 ひく 3 ひく 1 は、いくつに なるかな？",
+    "steps": [
+      7,
+      3,
+      1
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 3,
+    "choices": [
+      2,
+      3,
+      4
+    ],
+    "characterHint": "まず 7−3＝4！つぎに 4−1 を かんがえよう！",
+    "parentQuestion": "まず最初の『7−3=4』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-07",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "10−8−2",
+    "promptDisplay": "10 − 8 − 2 ＝ いくつに なるかな？",
+    "promptSpeech": "10 ひく 8 ひく 2 は、いくつに なるかな？",
+    "steps": [
+      10,
+      8,
+      2
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 0,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 10−8＝2！つぎに 2−2 を かんがえよう！",
+    "parentQuestion": "まず最初の『10−8=2』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-08",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "7−5−2",
+    "promptDisplay": "7 − 5 − 2 ＝ いくつに なるかな？",
+    "promptSpeech": "7 ひく 5 ひく 2 は、いくつに なるかな？",
+    "steps": [
+      7,
+      5,
+      2
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 0,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 7−5＝2！つぎに 2−2 を かんがえよう！",
+    "parentQuestion": "まず最初の『7−5=2』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-09",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "4−1−3",
+    "promptDisplay": "4 − 1 − 3 ＝ いくつに なるかな？",
+    "promptSpeech": "4 ひく 1 ひく 3 は、いくつに なるかな？",
+    "steps": [
+      4,
+      1,
+      3
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 0,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 4−1＝3！つぎに 3−3 を かんがえよう！",
+    "parentQuestion": "まず最初の『4−1=3』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-chain-p23-10",
+    "month": "9月",
+    "domain": "calc_chain",
+    "pageRef": "p.23",
+    "isExam": false,
+    "type": "calc_chain",
+    "title": "4−3−1",
+    "promptDisplay": "4 − 3 − 1 ＝ いくつに なるかな？",
+    "promptSpeech": "4 ひく 3 ひく 1 は、いくつに なるかな？",
+    "steps": [
+      4,
+      3,
+      1
+    ],
+    "ops": [
+      "-",
+      "-"
+    ],
+    "answer": 0,
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "characterHint": "まず 4−3＝1！つぎに 1−1 を かんがえよう！",
+    "parentQuestion": "まず最初の『4−3=1』を頭の中で覚えておいてから次の計算へつなぐ練習です。"
+  },
+  {
+    "id": "calc-carry-p24-01",
+    "month": "9月",
+    "domain": "calc_carry",
     "pageRef": "p.24",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "4 + 8（10のかたまり）",
-    "promptDisplay": "10の かたまりを つくって けいさんしよう！ 4 ＋ 8 ＝ ？",
-    "promptSpeech": "じゅうの かたまりお つくって けいさんしよう！よん たす はち わ いくつかな？",
-    "characterHint": "4に あと 6を たすと 10の たまごパックが いっぱい！のこりは 2だよ！",
-    "parentQuestion": "「4を 10にするには 8から いくつ もらってきたかな？のこりは いくつ？」とさくらんぼ計算の考え方を一緒に確認してみましょう。",
+    "type": "calc_carry",
+    "carryStep": 0,
+    "title": "4＋8（10の まとまり①）",
+    "promptDisplay": "4 ＋ 8 ＝ 4 ＋ 6 ＋ 2 ＝ ？",
+    "promptSpeech": "4 たす 8 を 10の まとまり で かんがえよう！4 に 6 を たすと 10 に なるよ！",
     "a": 4,
     "b": 8,
-    "makeTenNeed": 6,
-    "remainder": 2,
+    "makeTen": 6,
+    "rem": 2,
     "answer": 12,
-    "choices": [11, 12, 13]
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "8 を「6」と「2」に わけると、10 と 2 で 12 だね！",
+    "parentQuestion": "p.24は『10をつくる数（6）』が書かれており、残りの『2』を見つけて10＋2＝12へつなぐ第1段階です。"
   },
   {
-    "id": "calc-carry-02",
-    "domain": "calc_carry",
-    "type": "calc_carry",
-    "term": "後期",
+    "id": "calc-carry-p24-02",
     "month": "9月",
+    "domain": "calc_carry",
     "pageRef": "p.24",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "9 + 3（10のかたまり）",
-    "promptDisplay": "10の かたまりを つくろう！ 9 ＋ 3 ＝ ？",
-    "promptSpeech": "じゅうの かたまりお つくろう！きゅう たす さん わ いくつかな？",
-    "characterHint": "9は あと 1で 10になるよ！3を 1と 2に わけてみよう！",
-    "parentQuestion": "「9は あと1で 10になるから かんたんだね！『10と いくつ』で かんがえるのが ポイントだよ。」",
+    "type": "calc_carry",
+    "carryStep": 1,
+    "title": "2＋9（10の まとまり①）",
+    "promptDisplay": "2 ＋ 9 ＝ 2 ＋ 8 ＋ □ ＝ ？",
+    "promptSpeech": "2 たす 9 を 10の まとまり で かんがえよう！2 に 8 を たすと 10 に なるよ！",
+    "a": 2,
+    "b": 9,
+    "makeTen": 8,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "9 を「8」と「1」に わけると、10 と 1 で 11 だね！",
+    "parentQuestion": "p.24は『10をつくる数（8）』が書かれており、残りの『1』を見つけて10＋1＝11へつなぐ第1段階です。"
+  },
+  {
+    "id": "calc-carry-p24-03",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.24",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 1,
+    "title": "9＋3（10の まとまり①）",
+    "promptDisplay": "9 ＋ 3 ＝ 9 ＋ 1 ＋ □ ＝ ？",
+    "promptSpeech": "9 たす 3 を 10の まとまり で かんがえよう！9 に 1 を たすと 10 に なるよ！",
     "a": 9,
     "b": 3,
-    "makeTenNeed": 1,
-    "remainder": 2,
+    "makeTen": 1,
+    "rem": 2,
     "answer": 12,
-    "choices": [11, 12, 14]
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "3 を「1」と「2」に わけると、10 と 2 で 12 だね！",
+    "parentQuestion": "p.24は『10をつくる数（1）』が書かれており、残りの『2』を見つけて10＋2＝12へつなぐ第1段階です。"
   },
   {
-    "id": "calc-carry-03",
-    "domain": "calc_carry",
-    "type": "calc_carry",
-    "term": "後期",
+    "id": "calc-carry-p24-04",
     "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.24",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 1,
+    "title": "5＋7（10の まとまり①）",
+    "promptDisplay": "5 ＋ 7 ＝ 5 ＋ 5 ＋ □ ＝ ？",
+    "promptSpeech": "5 たす 7 を 10の まとまり で かんがえよう！5 に 5 を たすと 10 に なるよ！",
+    "a": 5,
+    "b": 7,
+    "makeTen": 5,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "7 を「5」と「2」に わけると、10 と 2 で 12 だね！",
+    "parentQuestion": "p.24は『10をつくる数（5）』が書かれており、残りの『2』を見つけて10＋2＝12へつなぐ第1段階です。"
+  },
+  {
+    "id": "calc-carry-p24-05",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.24",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 1,
+    "title": "2＋9（10の まとまり①）",
+    "promptDisplay": "2 ＋ 9 ＝ 2 ＋ 8 ＋ □ ＝ ？",
+    "promptSpeech": "2 たす 9 を 10の まとまり で かんがえよう！2 に 8 を たすと 10 に なるよ！",
+    "a": 2,
+    "b": 9,
+    "makeTen": 8,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "9 を「8」と「1」に わけると、10 と 1 で 11 だね！",
+    "parentQuestion": "p.24は『10をつくる数（8）』が書かれており、残りの『1』を見つけて10＋1＝11へつなぐ第1段階です。"
+  },
+  {
+    "id": "calc-carry-p25-01",
+    "month": "9月",
+    "domain": "calc_carry",
     "pageRef": "p.25",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "7 + 6（10のかたまり）",
-    "promptDisplay": "10の かたまりを つくろう！ 7 ＋ 6 ＝ ？",
-    "promptSpeech": "じゅうの かたまりお つくろう！なな たす ろく わ いくつかな？",
-    "characterHint": "7は あと 3で 10！6を 3と 3に わけて 10と 3で…？",
-    "parentQuestion": "「6を 3と 3に わけられたね！たまごパックが 10こと あと 3こで いくつかな？」",
-    "a": 7,
-    "b": 6,
-    "makeTenNeed": 3,
-    "remainder": 3,
-    "answer": 13,
-    "choices": [12, 13, 14]
+    "type": "calc_carry",
+    "carryStep": 0,
+    "title": "4＋7（10の まとまり②）",
+    "promptDisplay": "4 ＋ 7 ＝ 4 ＋ 6 ＋ 1 ＝ ？",
+    "promptSpeech": "4 たす 7 を じぶんで わけてみよう！4 に いくつ たしたら 10 に なるかな？",
+    "a": 4,
+    "b": 7,
+    "makeTen": 6,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "4 に「6」を たすと 10！のこり「1」で 11 だよ！",
+    "parentQuestion": "p.25は2つの空欄を自分で埋める第2段階です。『4はあと6で10になるね』と声かけしてみましょう。"
   },
   {
-    "id": "calc-carry-04",
-    "domain": "calc_carry",
-    "type": "calc_carry",
-    "term": "後期",
+    "id": "calc-carry-p25-02",
     "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.25",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 2,
+    "title": "9＋6（10の まとまり②）",
+    "promptDisplay": "9 ＋ 6 ＝ 9 ＋ □ ＋ □ ＝ ？",
+    "promptSpeech": "9 たす 6 を じぶんで わけてみよう！9 に いくつ たしたら 10 に なるかな？",
+    "a": 9,
+    "b": 6,
+    "makeTen": 1,
+    "rem": 5,
+    "answer": 15,
+    "choices": [
+      14,
+      15,
+      16
+    ],
+    "characterHint": "9 に「1」を たすと 10！のこり「5」で 15 だよ！",
+    "parentQuestion": "p.25は2つの空欄を自分で埋める第2段階です。『9はあと1で10になるね』と声かけしてみましょう。"
+  },
+  {
+    "id": "calc-carry-p25-03",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.25",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 2,
+    "title": "2＋9（10の まとまり②）",
+    "promptDisplay": "2 ＋ 9 ＝ 2 ＋ □ ＋ □ ＝ ？",
+    "promptSpeech": "2 たす 9 を じぶんで わけてみよう！2 に いくつ たしたら 10 に なるかな？",
+    "a": 2,
+    "b": 9,
+    "makeTen": 8,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "2 に「8」を たすと 10！のこり「1」で 11 だよ！",
+    "parentQuestion": "p.25は2つの空欄を自分で埋める第2段階です。『2はあと8で10になるね』と声かけしてみましょう。"
+  },
+  {
+    "id": "calc-carry-p25-04",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.25",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 2,
+    "title": "7＋6（10の まとまり②）",
+    "promptDisplay": "7 ＋ 6 ＝ 7 ＋ □ ＋ □ ＝ ？",
+    "promptSpeech": "7 たす 6 を じぶんで わけてみよう！7 に いくつ たしたら 10 に なるかな？",
+    "a": 7,
+    "b": 6,
+    "makeTen": 3,
+    "rem": 3,
+    "answer": 13,
+    "choices": [
+      12,
+      13,
+      14
+    ],
+    "characterHint": "7 に「3」を たすと 10！のこり「3」で 13 だよ！",
+    "parentQuestion": "p.25は2つの空欄を自分で埋める第2段階です。『7はあと3で10になるね』と声かけしてみましょう。"
+  },
+  {
+    "id": "calc-carry-p25-05",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.25",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 2,
+    "title": "4＋8（10の まとまり②）",
+    "promptDisplay": "4 ＋ 8 ＝ 4 ＋ □ ＋ □ ＝ ？",
+    "promptSpeech": "4 たす 8 を じぶんで わけてみよう！4 に いくつ たしたら 10 に なるかな？",
+    "a": 4,
+    "b": 8,
+    "makeTen": 6,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "4 に「6」を たすと 10！のこり「2」で 12 だよ！",
+    "parentQuestion": "p.25は2つの空欄を自分で埋める第2段階です。『4はあと6で10になるね』と声かけしてみましょう。"
+  },
+  {
+    "id": "calc-carry-p26-01",
+    "month": "9月",
+    "domain": "calc_carry",
     "pageRef": "p.26",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "8 + 6（くりあがり）",
-    "promptDisplay": "チャレンジ！ 8 ＋ 6 ＝ ？",
-    "promptSpeech": "チャレンジ！はち たす ろく わ いくつかな？",
-    "characterHint": "8に 2を たして 10！のこりの 4を あわせると？",
-    "parentQuestion": "「ゆびを つかわずに『8と2で10、のこりは4だから14！』と頭でイメージできるようになってきました！」",
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "5＋7（じりき チャレンジ）",
+    "promptDisplay": "5 ＋ 7 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 7 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 5,
+    "b": 7,
+    "makeTen": 5,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "5 に 5 を わけて 10！のこりの 2 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『5＋5＝10、あと2』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-02",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "6＋9（じりき チャレンジ）",
+    "promptDisplay": "6 ＋ 9 ＝ いくつに なるかな？",
+    "promptSpeech": "6 たす 9 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 6,
+    "b": 9,
+    "makeTen": 4,
+    "rem": 5,
+    "answer": 15,
+    "choices": [
+      14,
+      15,
+      16
+    ],
+    "characterHint": "6 に 4 を わけて 10！のこりの 5 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『6＋4＝10、あと5』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-03",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "3＋9（じりき チャレンジ）",
+    "promptDisplay": "3 ＋ 9 ＝ いくつに なるかな？",
+    "promptSpeech": "3 たす 9 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 3,
+    "b": 9,
+    "makeTen": 7,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "3 に 7 を わけて 10！のこりの 2 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『3＋7＝10、あと2』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-04",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "4＋9（じりき チャレンジ）",
+    "promptDisplay": "4 ＋ 9 ＝ いくつに なるかな？",
+    "promptSpeech": "4 たす 9 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 4,
+    "b": 9,
+    "makeTen": 6,
+    "rem": 3,
+    "answer": 13,
+    "choices": [
+      12,
+      13,
+      14
+    ],
+    "characterHint": "4 に 6 を わけて 10！のこりの 3 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『4＋6＝10、あと3』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-05",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "3＋8（じりき チャレンジ）",
+    "promptDisplay": "3 ＋ 8 ＝ いくつに なるかな？",
+    "promptSpeech": "3 たす 8 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 3,
+    "b": 8,
+    "makeTen": 7,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "3 に 7 を わけて 10！のこりの 1 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『3＋7＝10、あと1』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-06",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "8＋6（じりき チャレンジ）",
+    "promptDisplay": "8 ＋ 6 ＝ いくつに なるかな？",
+    "promptSpeech": "8 たす 6 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
     "a": 8,
     "b": 6,
-    "makeTenNeed": 2,
-    "remainder": 4,
+    "makeTen": 2,
+    "rem": 4,
     "answer": 14,
-    "choices": [13, 14, 15]
+    "choices": [
+      13,
+      14,
+      15
+    ],
+    "characterHint": "8 に 2 を わけて 10！のこりの 4 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『8＋2＝10、あと4』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-07",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "9＋8（じりき チャレンジ）",
+    "promptDisplay": "9 ＋ 8 ＝ いくつに なるかな？",
+    "promptSpeech": "9 たす 8 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 9,
+    "b": 8,
+    "makeTen": 1,
+    "rem": 7,
+    "answer": 17,
+    "choices": [
+      16,
+      17,
+      18
+    ],
+    "characterHint": "9 に 1 を わけて 10！のこりの 7 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『9＋1＝10、あと7』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-08",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "4＋7（じりき チャレンジ）",
+    "promptDisplay": "4 ＋ 7 ＝ いくつに なるかな？",
+    "promptSpeech": "4 たす 7 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 4,
+    "b": 7,
+    "makeTen": 6,
+    "rem": 1,
+    "answer": 11,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "4 に 6 を わけて 10！のこりの 1 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『4＋6＝10、あと1』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-09",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "3＋9（じりき チャレンジ）",
+    "promptDisplay": "3 ＋ 9 ＝ いくつに なるかな？",
+    "promptSpeech": "3 たす 9 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 3,
+    "b": 9,
+    "makeTen": 7,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "3 に 7 を わけて 10！のこりの 2 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『3＋7＝10、あと2』と唱えられたら花丸です。"
+  },
+  {
+    "id": "calc-carry-p26-10",
+    "month": "9月",
+    "domain": "calc_carry",
+    "pageRef": "p.26",
+    "isExam": false,
+    "type": "calc_carry",
+    "carryStep": 3,
+    "title": "5＋7（じりき チャレンジ）",
+    "promptDisplay": "5 ＋ 7 ＝ いくつに なるかな？",
+    "promptSpeech": "5 たす 7 は、いくつに なるかな？あたまの なかで 10の まとまりを つくってみよう！",
+    "a": 5,
+    "b": 7,
+    "makeTen": 5,
+    "rem": 2,
+    "answer": 12,
+    "choices": [
+      11,
+      12,
+      13
+    ],
+    "characterHint": "5 に 5 を わけて 10！のこりの 2 を たすと…？",
+    "parentQuestion": "p.26は分解式なしの自力計算です。指で数えずに『5＋5＝10、あと2』と唱えられたら花丸です。"
+  },
+  {
+    "id": "exam-pattern-01",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.27",
+    "isExam": true,
+    "type": "pattern",
+    "title": "きまりを みつけよう①（□△○）",
+    "promptDisplay": "きまりを みつけて、ひだりのはしの「？」に はいる かたちを えらぼう！",
+    "promptSpeech": "ならびかたの きまりを みつけて、いちばん ひだりの はてな に はいる かたちを えらぼう！",
+    "sequence": [
+      "?",
+      "square",
+      "triangle",
+      "circle",
+      "square",
+      "triangle",
+      "circle",
+      "square"
+    ],
+    "choices": [
+      {
+        "id": "circle",
+        "symbol": "circle"
+      },
+      {
+        "id": "triangle",
+        "symbol": "triangle"
+      },
+      {
+        "id": "square",
+        "symbol": "square"
+      }
+    ],
+    "answerId": "circle",
+    "characterHint": "「しかく・さんかく・まる」の 3つが くりかえしているよ！しかく の まえは なにかな？",
+    "parentQuestion": "『□・△・○』の3つのかたまりに気づけたか、声に出してリズムで確かめましょう。"
+  },
+  {
+    "id": "exam-pattern-02",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.27",
+    "isExam": true,
+    "type": "pattern",
+    "title": "きまりを みつけよう②（◉◉◎）",
+    "promptDisplay": "くろまる と しろまる の きまりを みつけて、「？」を えらぼう！",
+    "promptSpeech": "くろい まる と しろい まる の きまりを みつけて、いちばん ひだりの はてな に はいる ものを えらぼう！",
+    "sequence": [
+      "?",
+      "double_black",
+      "double_black",
+      "double_white",
+      "double_black",
+      "double_black",
+      "double_white",
+      "double_black"
+    ],
+    "choices": [
+      {
+        "id": "double_black",
+        "symbol": "double_black"
+      },
+      {
+        "id": "double_white",
+        "symbol": "double_white"
+      },
+      {
+        "id": "circle",
+        "symbol": "circle"
+      }
+    ],
+    "answerId": "double_white",
+    "characterHint": "「くろ・くろ・しろ」の 3つが くりかえしているよ！くろ・くろ の まえは どっちかな？",
+    "parentQuestion": "p.27中段の原本問題です。『くろ・くろ・しろ』の周期を逆向きにたどる思考力を育てます。"
+  },
+  {
+    "id": "exam-pattern-03",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.27",
+    "isExam": true,
+    "type": "pattern",
+    "title": "きまりを みつけよう③（→↑↓）",
+    "promptDisplay": "やじるしの きまりを みつけて、「？」に はいる むきを えらぼう！",
+    "promptSpeech": "やじるしの むきの きまりを みつけて、いちばん ひだりの はてな に はいる やじるしを えらぼう！",
+    "sequence": [
+      "?",
+      "arrow_right",
+      "arrow_up",
+      "arrow_down",
+      "arrow_right",
+      "arrow_up",
+      "arrow_down",
+      "arrow_right"
+    ],
+    "choices": [
+      {
+        "id": "arrow_up",
+        "symbol": "arrow_up"
+      },
+      {
+        "id": "arrow_down",
+        "symbol": "arrow_down"
+      },
+      {
+        "id": "arrow_right",
+        "symbol": "arrow_right"
+      }
+    ],
+    "answerId": "arrow_down",
+    "characterHint": "「みぎ・うえ・した」が くりかえしているよ！みぎ の 1つ まえは どれかな？",
+    "parentQuestion": "『みぎ・うえ・した』の周期の1つ手前に戻る思考は小学校入試の頻出問題です。"
+  },
+  {
+    "id": "exam-mirror-01",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.28",
+    "isExam": true,
+    "type": "mirror",
+    "title": "かがみに うつすと①（おとこのこ・とけい・いぬ）",
+    "promptDisplay": "ひだりの えを かがみに うつすと、どの えに みえるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの えを かがみに うつすと、どの えに みえるかな？とけいの すうじ や はり、いぬの しっぽ まで よく みてね！",
+    "scene": "boy_dog",
+    "choices": [
+      {
+        "id": "m1_a",
+        "variant": "bad_clock_nums"
+      },
+      {
+        "id": "m1_b",
+        "variant": "correct_mirror"
+      },
+      {
+        "id": "m1_c",
+        "variant": "bad_clock_hands"
+      },
+      {
+        "id": "m1_d",
+        "variant": "bad_dog_tail"
+      }
+    ],
+    "answerId": "m1_b",
+    "characterHint": "4つとも ひっくりかえっているけど、とけいの すうじ・はり・いぬの しっぽ の むきを よく くらべてみよう！",
+    "parentQuestion": "p.28原本通り、4択すべてが鏡像ベースで『時計の鏡文字・針の向き・犬のしっぽ』の細部を見抜く本格的な入試問題です。"
+  },
+  {
+    "id": "exam-mirror-02",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.28",
+    "isExam": true,
+    "type": "mirror",
+    "title": "かがみに うつすと②（うさぎ・けんだま・にんぎょう）",
+    "promptDisplay": "うさぎ と けんだま と にんぎょう、かがみに うつすと どれかな？",
+    "promptSpeech": "うさぎ と けんだま と にんぎょう を かがみに うつすと どれに みえるかな？ならびかた や にんぎょうの むきを よく みてね！",
+    "scene": "bunny_doll",
+    "choices": [
+      {
+        "id": "m2_a",
+        "variant": "correct_mirror"
+      },
+      {
+        "id": "m2_b",
+        "variant": "bad_kendama_pos"
+      },
+      {
+        "id": "m2_c",
+        "variant": "bad_doll_pose"
+      },
+      {
+        "id": "m2_d",
+        "variant": "bad_string_hat"
+      }
+    ],
+    "answerId": "m2_a",
+    "characterHint": "かがみの ちかくに あった にんぎょうが ひだりに きて、みぎむきに なるよ！けんだまの ひも の むきも チェック！",
+    "parentQuestion": "『配置の入れ替わり』と『人形・けん玉ひもの向き反転』を同時に確認する力が問われます。"
+  },
+  {
+    "id": "exam-overlap-01",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい①（さんかくと ななめせん）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "l1_a",
+    "cardB": "l1_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "l1_ok"
+      },
+      {
+        "id": "ov_2",
+        "card": "l1_w1"
+      },
+      {
+        "id": "ov_3",
+        "card": "l1_w2"
+      },
+      {
+        "id": "ov_4",
+        "card": "l1_w3"
+      }
+    ],
+    "answerId": "ov_1",
+    "characterHint": "さんかく と ななめせん を かさねてみよう！みぎうえ から のびる 2ほんの せんが ポイントだよ！",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "exam-overlap-02",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい②（くろい まるカーブ）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "l2_a",
+    "cardB": "l2_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "l2_w1"
+      },
+      {
+        "id": "ov_2",
+        "card": "l2_w2"
+      },
+      {
+        "id": "ov_3",
+        "card": "l2_w3"
+      },
+      {
+        "id": "ov_4",
+        "card": "l2_ok"
+      }
+    ],
+    "answerId": "ov_4",
+    "characterHint": "みぎうえ と ひだりした の かどが くろく、まんなかも つながるよ！Zの かたち に なるかな？",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "exam-overlap-03",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい③（まる と ひだりした しかく）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "l3_a",
+    "cardB": "l3_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "l3_w1"
+      },
+      {
+        "id": "ov_2",
+        "card": "l3_w2"
+      },
+      {
+        "id": "ov_3",
+        "card": "l3_w3"
+      },
+      {
+        "id": "ov_4",
+        "card": "l3_ok"
+      }
+    ],
+    "answerId": "ov_4",
+    "characterHint": "ひだりしたの かど まで しかくく くろく ぬられるよ！ほかの 3つの おうぎがたも ばしょを チェック！",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "exam-overlap-04",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい④（まるの かさなり）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "r1_a",
+    "cardB": "r1_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "r1_w1"
+      },
+      {
+        "id": "ov_2",
+        "card": "r1_ok"
+      },
+      {
+        "id": "ov_3",
+        "card": "r1_w2"
+      },
+      {
+        "id": "ov_4",
+        "card": "r1_w3"
+      }
+    ],
+    "answerId": "ov_2",
+    "characterHint": "ひだりした の 1つが おなじ ばしょで かさなるから、くろい ところは ぜんぶで 3つに なるよ！",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "exam-overlap-05",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい⑤（ばってん と ひしがた）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "r2_a",
+    "cardB": "r2_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "r2_ok"
+      },
+      {
+        "id": "ov_2",
+        "card": "r2_w1"
+      },
+      {
+        "id": "ov_3",
+        "card": "r2_w2"
+      },
+      {
+        "id": "ov_4",
+        "card": "r2_w3"
+      }
+    ],
+    "answerId": "ov_1",
+    "characterHint": "ばってん・じゅうじ・ひしがた が ぜんぶ あつまる 1まいを さがそう！",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "exam-overlap-06",
+    "month": "9月",
+    "domain": "exam_spatial",
+    "pageRef": "p.29",
+    "isExam": true,
+    "type": "overlap",
+    "title": "かさねずけい⑥（まんなかからの せん）",
+    "promptDisplay": "ひだりの 2まいを かさねると、どの かたちに なるかな？（4つから えらぼう）",
+    "promptSpeech": "ひだりの 2まいの カードを ぴたっと かさねると、どの かたちに なるかな？",
+    "cardA": "r3_a",
+    "cardB": "r3_b",
+    "choices": [
+      {
+        "id": "ov_1",
+        "card": "r3_w1"
+      },
+      {
+        "id": "ov_2",
+        "card": "r3_w2"
+      },
+      {
+        "id": "ov_3",
+        "card": "r3_ok"
+      },
+      {
+        "id": "ov_4",
+        "card": "r3_w3"
+      }
+    ],
+    "answerId": "ov_3",
+    "characterHint": "ひだりうえ と みぎよこ には せんが ないよ！のこりの 6ほうこう に せんが あるのは どれかな？",
+    "parentQuestion": "『消える線・増える線・重なって1つになる塗りつぶし』を頭の中で合成する入試頻出問題です。"
+  },
+  {
+    "id": "net-match-all",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "line_match_net",
+    "title": "てんかいず 5つい5 せんむすび",
+    "promptDisplay": "うえの 5つの かたちと、したの てんかいずを せんで むすぼう！",
+    "promptSpeech": "うえの かたちは、したの どの てんかいずを くみたてた ものかな？おなじ かたちを せんで つなごう！",
+    "pairs": [
+      {
+        "id": "cube",
+        "solidType": "cube",
+        "label": "さいころ",
+        "netKind": "cube_crank"
+      },
+      {
+        "id": "tetra",
+        "solidType": "tetra",
+        "label": "さんかくすい",
+        "netKind": "tetra_tri"
+      },
+      {
+        "id": "rect_prism",
+        "solidType": "rect_prism",
+        "label": "ながいはこ",
+        "netKind": "rect_cross"
+      },
+      {
+        "id": "cylinder",
+        "solidType": "cylinder",
+        "label": "つつ",
+        "netKind": "cylinder_ok"
+      },
+      {
+        "id": "cone",
+        "solidType": "cone",
+        "label": "とんがり",
+        "netKind": "cone"
+      }
+    ],
+    "rightOrder": [
+      "cylinder",
+      "cone",
+      "rect_prism",
+      "tetra",
+      "cube"
+    ],
+    "characterHint": "うえの かたちを タッチしてから、あう てんかいずを タッチして せんで つなごう！",
+    "parentQuestion": "p.30原本そのままの5対5線結びです。難しい立体は『3Dてんかいず』タブで実際にパタッと開いて確かめられます。"
+  },
+  {
+    "id": "net-01",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "net3d",
+    "solidType": "cube",
+    "title": "さいころ（りっぽうたい）",
+    "promptDisplay": "うえの さいころを ひらくと、どの てんかいずに なるかな？",
+    "promptSpeech": "うえの さいころを ひらくと、どの てんかいずに なるかな？",
+    "choices": [
+      {
+        "id": "n1_a",
+        "netKind": "cube_crank"
+      },
+      {
+        "id": "n1_b",
+        "netKind": "cube_bad_overlap"
+      },
+      {
+        "id": "n1_c",
+        "netKind": "rect_cross"
+      }
+    ],
+    "answerId": "n1_a",
+    "characterHint": "さいころは おなじ おおきさの しかくが 6まい！おったときに かさならないのを さがそう！",
+    "parentQuestion": "『まるい面はいくつある？』『四角は何枚？』と3Dを回しながら親子で数えてみましょう。"
+  },
+  {
+    "id": "net-02",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "net3d",
+    "solidType": "tetra",
+    "title": "さんかくすい（せいしめんたい）",
+    "promptDisplay": "さんかくの ピラミッドを ひらくと、どの てんかいずに なるかな？",
+    "promptSpeech": "さんかくの ピラミッドを ひらくと、どの てんかいずに なるかな？",
+    "choices": [
+      {
+        "id": "n2_a",
+        "netKind": "square_pyramid"
+      },
+      {
+        "id": "n2_b",
+        "netKind": "tetra_tri"
+      },
+      {
+        "id": "n2_c",
+        "netKind": "cone"
+      }
+    ],
+    "answerId": "n2_b",
+    "characterHint": "そこも よこも ぜんぶ さんかく！さんかくが 4まい あつまるよ！",
+    "parentQuestion": "『まるい面はいくつある？』『四角は何枚？』と3Dを回しながら親子で数えてみましょう。"
+  },
+  {
+    "id": "net-03",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "net3d",
+    "solidType": "rect_prism",
+    "title": "ながい はこ（ちょくほうたい）",
+    "promptDisplay": "ながい はこを ひらくと、どの てんかいずに なるかな？",
+    "promptSpeech": "ながい はこを ひらくと、どの てんかいずに なるかな？",
+    "choices": [
+      {
+        "id": "n3_a",
+        "netKind": "cube_crank"
+      },
+      {
+        "id": "n3_b",
+        "netKind": "cylinder_ok"
+      },
+      {
+        "id": "n3_c",
+        "netKind": "rect_cross"
+      }
+    ],
+    "answerId": "n3_c",
+    "characterHint": "ながい しかくが 4まい と、うえと したの しかくが 2まい だよ！",
+    "parentQuestion": "『まるい面はいくつある？』『四角は何枚？』と3Dを回しながら親子で数えてみましょう。"
+  },
+  {
+    "id": "net-04",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "net3d",
+    "solidType": "cone",
+    "title": "とんがりぼうし（えんすい）",
+    "promptDisplay": "うえの とんがりぼうしは、どの てんかいずを くみたてた ものかな？",
+    "promptSpeech": "うえの とんがりぼうしは、どの てんかいずを くみたてた ものかな？",
+    "choices": [
+      {
+        "id": "n4_a",
+        "netKind": "cone_bad_two"
+      },
+      {
+        "id": "n4_b",
+        "netKind": "cylinder_ok"
+      },
+      {
+        "id": "n4_c",
+        "netKind": "cone"
+      }
+    ],
+    "answerId": "n4_c",
+    "characterHint": "とんがりぼうしの そこは まるが 1つ だけ！うえは おうぎがた だよ！",
+    "parentQuestion": "『まるい面はいくつある？』『四角は何枚？』と3Dを回しながら親子で数えてみましょう。"
+  },
+  {
+    "id": "net-05",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.30",
+    "isExam": true,
+    "type": "net3d",
+    "solidType": "cylinder",
+    "title": "まるい つつ（えんちゅう）",
+    "promptDisplay": "まるい つつを ひらくと、どの てんかいずに なるかな？",
+    "promptSpeech": "まるい つつを ひらくと、どの てんかいずに なるかな？",
+    "choices": [
+      {
+        "id": "n5_a",
+        "netKind": "cylinder_bad_same"
+      },
+      {
+        "id": "n5_b",
+        "netKind": "cylinder_ok"
+      },
+      {
+        "id": "n5_c",
+        "netKind": "cone"
+      }
+    ],
+    "answerId": "n5_b",
+    "characterHint": "うえと したの ふたが まる 2つ！ながい しかくの りょうがわに 1つずつ つくよ！",
+    "parentQuestion": "『まるい面はいくつある？』『四角は何枚？』と3Dを回しながら親子で数えてみましょう。"
+  },
+  {
+    "id": "dotgrid-01",
+    "month": "9月",
+    "domain": "writing",
+    "pageRef": "p.31",
+    "isExam": true,
+    "type": "dotgrid",
+    "title": "てんずけい①（おはな と ちょうちょ）",
+    "cols": 6,
+    "rows": 8,
+    "promptDisplay": "ひだりの おてほんと おなじように、みぎの てんを せんで むすぼう！",
+    "promptSpeech": "ひだりの おてほんを よく みて、みぎの てんを せんで むすんで おはなを かこう！",
+    "targetEdges": [
+      [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      [
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ]
+    ],
+    "targetArcs": [],
+    "characterHint": "まず うえの おおきな ひしがた から かくと わかりやすいよ！てんの かずを かぞえながら むすぼう！",
+    "parentQuestion": "p.31左上（6×8原本）。『うえから何番目・ひだりから何番目』と座標を意識すると正確に写せます。"
+  },
+  {
+    "id": "dotgrid-02",
+    "month": "9月",
+    "domain": "writing",
+    "pageRef": "p.31",
+    "isExam": true,
+    "type": "dotgrid",
+    "title": "てんずけい②（さんかく・ひしがた パズル）",
+    "cols": 6,
+    "rows": 8,
+    "promptDisplay": "ひだりの おてほんと おなじように、さんかく と ひしがた を かこう！",
+    "promptSpeech": "ひだりの おてほんを よく みて、おなじ かたちに せんを ひいてみよう！",
+    "targetEdges": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      [
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          5,
+          7
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "targetArcs": [],
+    "characterHint": "ひだりうえ・みぎうえ・ひだりした・みぎした、4つの ブロックに わけて 1つずつ かいてみよう！",
+    "parentQuestion": "p.31右上（6×8原本）。斜め線の角度（1マス進むか2マス進むか）を比べる観察力が育ちます。"
+  },
+  {
+    "id": "dotgrid-03",
+    "month": "9月",
+    "domain": "writing",
+    "pageRef": "p.31",
+    "isExam": true,
+    "type": "dotgrid",
+    "title": "てんずけい③（ななめ やじるし・カーブつき）",
+    "cols": 6,
+    "rows": 8,
+    "promptDisplay": "まっすぐな せん と カーブ（まるい せん）を つかって、おてほんと おなじ かたちを かこう！",
+    "promptSpeech": "こんどは カーブの せんも あるよ！ボタンで まっすぐ と カーブ を きりかえて かいてみよう！",
+    "targetEdges": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          5,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "targetArcs": [
+      {
+        "from": [
+          3,
+          1
+        ],
+        "to": [
+          4,
+          2
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          4,
+          6
+        ],
+        "to": [
+          3,
+          5
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          2,
+          4
+        ],
+        "to": [
+          1,
+          3
+        ],
+        "sweep": 1
+      }
+    ],
+    "characterHint": "まるく ふくらむ ところは『カーブ』ボタンに きりかえて、てん と てん を むすんでね！",
+    "parentQuestion": "p.31左下（6×8・曲線3箇所）。直線と半円弧の膨らむ向きを見分ける高度な点図形です。"
+  },
+  {
+    "id": "dotgrid-04",
+    "month": "9月",
+    "domain": "writing",
+    "pageRef": "p.31",
+    "isExam": true,
+    "type": "dotgrid",
+    "title": "てんずけい④（ロケット・カーブつき）",
+    "cols": 6,
+    "rows": 8,
+    "promptDisplay": "かっこいい ロケットを、まっすぐな せん と カーブで そっくりに かこう！",
+    "promptSpeech": "ひだりの おてほんと おなじように、まっすぐな せん と カーブ を つかって ロケットを かこう！",
+    "targetEdges": [
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      [
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "targetArcs": [
+      {
+        "from": [
+          1,
+          4
+        ],
+        "to": [
+          1,
+          3
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          4,
+          3
+        ],
+        "to": [
+          4,
+          4
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          2,
+          2
+        ],
+        "to": [
+          3,
+          2
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          3,
+          2
+        ],
+        "to": [
+          3,
+          3
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          3,
+          3
+        ],
+        "to": [
+          2,
+          3
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "to": [
+          2,
+          2
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          1,
+          6
+        ],
+        "to": [
+          1,
+          5
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          1,
+          6
+        ],
+        "to": [
+          1,
+          7
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          4,
+          5
+        ],
+        "to": [
+          4,
+          6
+        ],
+        "sweep": 1
+      },
+      {
+        "from": [
+          4,
+          7
+        ],
+        "to": [
+          4,
+          6
+        ],
+        "sweep": 1
+      }
+    ],
+    "characterHint": "左右 おなじ かたち（たいしょう）に なっているよ！まんなかの おはな まど は 4つの カーブだよ！",
+    "parentQuestion": "p.31右下（6×8・曲線つきロケット）。左右対称性に気づくと楽しく正確に描き上げられます。"
+  },
+  {
+    "id": "blocks-01",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.32",
+    "isExam": true,
+    "type": "blocks3d",
+    "title": "つみきを うえから みたず①",
+    "promptDisplay": "つみきを まうえから みた かたちは どれかな？",
+    "promptSpeech": "つみきを まうえから みた かたちは どれかな？ゆびで まわして たしかめてもいいよ！",
+    "blocks": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "shape": "cylinder"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1,
+        "shape": "prism_ne"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "z": 0,
+        "shape": "prism_ne"
+      }
+    ],
+    "choices": [
+      {
+        "id": "b1_a",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "diag_nw_se"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "diag_nw_se"
+          }
+        ]
+      },
+      {
+        "id": "b1_b",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "prism_sw"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "prism_ne"
+          }
+        ]
+      },
+      {
+        "id": "b1_c",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "diag_nw_se"
+          }
+        ]
+      }
+    ],
+    "answerId": "b1_a",
+    "characterHint": "まるい つつ（○）は ひだりから 2ばんめの てまえに あるよ！",
+    "parentQuestion": "p.32左1段目。円柱が『手前』にあるか『奥』にあるかを見極める問題です。"
+  },
+  {
+    "id": "blocks-02",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.32",
+    "isExam": true,
+    "type": "blocks3d",
+    "title": "つみきを うえから みたず②",
+    "promptDisplay": "つみきを まうえから みた かたちは どれかな？",
+    "promptSpeech": "この つみきを まうえから みると、どの かたちに みえるかな？",
+    "blocks": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1,
+        "shape": "cylinder"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "shape": "cylinder"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "z": 0,
+        "shape": "prism_ne"
+      }
+    ],
+    "choices": [
+      {
+        "id": "b2_a",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "diag_nw_se"
+          }
+        ]
+      },
+      {
+        "id": "b2_b",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          }
+        ]
+      },
+      {
+        "id": "b2_c",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "prism_ne"
+          }
+        ]
+      }
+    ],
+    "answerId": "b2_a",
+    "characterHint": "まるい つつが おく と てまえに 2つ、みぎはしに ななめの つみきが ついているよ！",
+    "parentQuestion": "p.32左2段目。前後2つの円柱と右端のパーツの数を確認しましょう。"
+  },
+  {
+    "id": "blocks-03",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.32",
+    "isExam": true,
+    "type": "blocks3d",
+    "title": "つみきを うえから みたず③",
+    "promptDisplay": "ひだりてまえ の かど に ちゅうもく！うえから みたずは どれかな？",
+    "promptSpeech": "ひだりてまえ の さんかく に ちゅうもくして、うえから みた かたちを えらぼう！",
+    "blocks": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "z": 0,
+        "shape": "cylinder"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "shape": "prism_ne"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 1,
+        "shape": "cube"
+      }
+    ],
+    "choices": [
+      {
+        "id": "b3_a",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "prism_ne"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "cube"
+          }
+        ]
+      },
+      {
+        "id": "b3_b",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "prism_ne"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "cube"
+          }
+        ]
+      },
+      {
+        "id": "b3_c",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 3,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "cube"
+          }
+        ]
+      }
+    ],
+    "answerId": "b3_a",
+    "characterHint": "ひだりてまえ の かどが ななめに きられて さんかくに なっているよ！みぎおく に まる○！",
+    "parentQuestion": "p.32左3段目。左手前の角が斜めに欠けた外周シルエットを見抜く問題です。"
+  },
+  {
+    "id": "blocks-04",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.32",
+    "isExam": true,
+    "type": "blocks3d",
+    "title": "つみきを うえから みたず④",
+    "promptDisplay": "おくに つみきは あるかな？ないかな？うえから みたずを えらぼう！",
+    "promptSpeech": "まるい つつ の おくに つみきが あるかな？ないかな？よく みて えらんでね！",
+    "blocks": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "shape": "cylinder"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 1,
+        "shape": "prism_sw"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 2,
+        "shape": "prism_nw"
+      }
+    ],
+    "choices": [
+      {
+        "id": "b4_a",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "prism_sw"
+          },
+          {
+            "x": 1,
+            "z": 2,
+            "shape": "prism_nw"
+          }
+        ]
+      },
+      {
+        "id": "b4_b",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "prism_sw"
+          },
+          {
+            "x": 1,
+            "z": 2,
+            "shape": "prism_nw"
+          }
+        ]
+      },
+      {
+        "id": "b4_c",
+        "blocks": [
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "prism_sw"
+          },
+          {
+            "x": 1,
+            "z": 2,
+            "shape": "prism_nw"
+          }
+        ]
+      }
+    ],
+    "answerId": "b4_b",
+    "characterHint": "まるい つつ の うしろ（おく）には つみきは ないよ！てまえに さんかくが ついているよ！",
+    "parentQuestion": "p.32右1段目（原本忠実修正済み）。円柱の奥にブロックが無いことと、一番手前の三角を確認しましょう。"
+  },
+  {
+    "id": "blocks-05",
+    "month": "9月",
+    "domain": "shape3d",
+    "pageRef": "p.32",
+    "isExam": true,
+    "type": "blocks3d",
+    "title": "つみきを うえから みたず⑤",
+    "promptDisplay": "りょうはしの かどを よく みて、うえから みたずを えらぼう！",
+    "promptSpeech": "ひだりてまえ と みぎてまえ の かどを よく みて、うえから みた かたちを えらぼう！",
+    "blocks": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "shape": "cylinder"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "shape": "cube"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "shape": "prism_ne"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "shape": "cube"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 1,
+        "shape": "prism_nw"
+      }
+    ],
+    "choices": [
+      {
+        "id": "b5_a",
+        "blocks": [
+          {
+            "x": 0,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": -1,
+            "shape": "cube"
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "diag_nw_se"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "prism_ne"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "prism_nw"
+          }
+        ]
+      },
+      {
+        "id": "b5_b",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "diag_nw_se"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "prism_ne"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "prism_nw"
+          }
+        ]
+      },
+      {
+        "id": "b5_c",
+        "blocks": [
+          {
+            "x": 0,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 0,
+            "shape": "cylinder"
+          },
+          {
+            "x": 2,
+            "z": 0,
+            "shape": "cube"
+          },
+          {
+            "x": 0,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 1,
+            "z": 1,
+            "shape": "cube"
+          },
+          {
+            "x": 2,
+            "z": 1,
+            "shape": "cube"
+          }
+        ]
+      }
+    ],
+    "answerId": "b5_b",
+    "characterHint": "てまえの ひだり と みぎ の かどが どっちも ななめに カットされて、だいけい みたいに みえるよ！",
+    "parentQuestion": "p.32右2段目（新規完全収録）。左右手前がどちらも斜めに欠けた台形シルエットを確認しましょう。"
+  },
+  {
+    "id": "exam-sound-01",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（1もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "さる",
+      "initial": "さ",
+      "illustration": "monkey"
+    },
+    "choices": [
+      {
+        "id": "s1_1",
+        "name": "やかん",
+        "illustration": "kettle"
+      },
+      {
+        "id": "s1_2",
+        "name": "かさ",
+        "illustration": "umbrella"
+      },
+      {
+        "id": "s1_3",
+        "name": "たぬき",
+        "illustration": "tanuki"
+      },
+      {
+        "id": "s1_4",
+        "name": "さくらんぼ",
+        "illustration": "cherry"
+      },
+      {
+        "id": "s1_5",
+        "name": "しゃぼんだま",
+        "illustration": "bubbles"
+      }
+    ],
+    "answerId": "s1_4",
+    "characterHint": "ひだりの えは「さる」！さいしょの おとは「さ」だよ！「さ」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-02",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（2もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "ろうそく",
+      "initial": "ろ",
+      "illustration": "candle"
+    },
+    "choices": [
+      {
+        "id": "s2_1",
+        "name": "れいぞうこ",
+        "illustration": "fridge"
+      },
+      {
+        "id": "s2_2",
+        "name": "どーなつ",
+        "illustration": "donut"
+      },
+      {
+        "id": "s2_3",
+        "name": "ろぼっと",
+        "illustration": "robot"
+      },
+      {
+        "id": "s2_4",
+        "name": "ぼうし",
+        "illustration": "hat"
+      },
+      {
+        "id": "s2_5",
+        "name": "おおかみ",
+        "illustration": "wolf"
+      }
+    ],
+    "answerId": "s2_3",
+    "characterHint": "ひだりの えは「ろうそく」！さいしょの おとは「ろ」だよ！「ろ」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-03",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（3もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "とけい",
+      "initial": "と",
+      "illustration": "clock"
+    },
+    "choices": [
+      {
+        "id": "s3_1",
+        "name": "こっぷ",
+        "illustration": "cup"
+      },
+      {
+        "id": "s3_2",
+        "name": "とんぼ",
+        "illustration": "dragonfly"
+      },
+      {
+        "id": "s3_3",
+        "name": "ほうき",
+        "illustration": "broom"
+      },
+      {
+        "id": "s3_4",
+        "name": "おに",
+        "illustration": "oni"
+      },
+      {
+        "id": "s3_5",
+        "name": "もも",
+        "illustration": "peach"
+      }
+    ],
+    "answerId": "s3_2",
+    "characterHint": "ひだりの えは「とけい」！さいしょの おとは「と」だよ！「と」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-04",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（4もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "こあら",
+      "initial": "こ",
+      "illustration": "koala"
+    },
+    "choices": [
+      {
+        "id": "s4_1",
+        "name": "ごりら",
+        "illustration": "gorilla"
+      },
+      {
+        "id": "s4_2",
+        "name": "こおろぎ",
+        "illustration": "cricket"
+      },
+      {
+        "id": "s4_3",
+        "name": "そうじき",
+        "illustration": "vacuum"
+      },
+      {
+        "id": "s4_4",
+        "name": "とらんぷ",
+        "illustration": "cards"
+      },
+      {
+        "id": "s4_5",
+        "name": "しょうぼうしゃ",
+        "illustration": "firetruck"
+      }
+    ],
+    "answerId": "s4_2",
+    "characterHint": "ひだりの えは「こあら」！さいしょの おとは「こ」だよ！「こ」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-05",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（5もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "ふうせん",
+      "initial": "ふ",
+      "illustration": "balloon"
+    },
+    "choices": [
+      {
+        "id": "s5_1",
+        "name": "ふくろう",
+        "illustration": "owl"
+      },
+      {
+        "id": "s5_2",
+        "name": "あんぱん",
+        "illustration": "bun"
+      },
+      {
+        "id": "s5_3",
+        "name": "ぶた",
+        "illustration": "pig"
+      },
+      {
+        "id": "s5_4",
+        "name": "ゆきだるま",
+        "illustration": "snowman"
+      },
+      {
+        "id": "s5_5",
+        "name": "くま",
+        "illustration": "bear"
+      }
+    ],
+    "answerId": "s5_1",
+    "characterHint": "ひだりの えは「ふうせん」！さいしょの おとは「ふ」だよ！「ふ」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-06",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（6もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "いぬ",
+      "initial": "い",
+      "illustration": "dog"
+    },
+    "choices": [
+      {
+        "id": "s6_1",
+        "name": "いるか",
+        "illustration": "dolphin"
+      },
+      {
+        "id": "s6_2",
+        "name": "しか",
+        "illustration": "deer"
+      },
+      {
+        "id": "s6_3",
+        "name": "ひまわり",
+        "illustration": "sunflower"
+      },
+      {
+        "id": "s6_4",
+        "name": "にんじん",
+        "illustration": "carrot"
+      },
+      {
+        "id": "s6_5",
+        "name": "きんぎょ",
+        "illustration": "goldfish"
+      }
+    ],
+    "answerId": "s6_1",
+    "characterHint": "ひだりの えは「いぬ」！さいしょの おとは「い」だよ！「い」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-07",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（7もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "ちゅうりっぷ",
+      "initial": "ち",
+      "illustration": "tulip"
+    },
+    "choices": [
+      {
+        "id": "s7_1",
+        "name": "くり",
+        "illustration": "chestnut"
+      },
+      {
+        "id": "s7_2",
+        "name": "じゅーす",
+        "illustration": "juice"
+      },
+      {
+        "id": "s7_3",
+        "name": "ゆり",
+        "illustration": "lily"
+      },
+      {
+        "id": "s7_4",
+        "name": "すりっぱ",
+        "illustration": "slippers"
+      },
+      {
+        "id": "s7_5",
+        "name": "ちりとり",
+        "illustration": "dustpan"
+      }
+    ],
+    "answerId": "s7_5",
+    "characterHint": "ひだりの えは「ちゅうりっぷ」！さいしょの おとは「ち」だよ！「ち」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-08",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（8もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "ねこ",
+      "initial": "ね",
+      "illustration": "cat"
+    },
+    "choices": [
+      {
+        "id": "s8_1",
+        "name": "へりこぷたー",
+        "illustration": "helicopter"
+      },
+      {
+        "id": "s8_2",
+        "name": "えんぴつ",
+        "illustration": "pencil"
+      },
+      {
+        "id": "s8_3",
+        "name": "ねずみ",
+        "illustration": "mouse"
+      },
+      {
+        "id": "s8_4",
+        "name": "てんとうむし",
+        "illustration": "ladybug"
+      },
+      {
+        "id": "s8_5",
+        "name": "けいと",
+        "illustration": "yarn"
+      }
+    ],
+    "answerId": "s8_3",
+    "characterHint": "ひだりの えは「ねこ」！さいしょの おとは「ね」だよ！「ね」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-sound-09",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.33",
+    "isExam": true,
+    "type": "initial_sound",
+    "title": "おなじ おと①〜⑨（9もんめ）",
+    "promptDisplay": "ひだりうえの えと、おなじ ことば（さいしょの おと）で はじまる えを 1つ えらぼう！",
+    "promptSpeech": "ひだりうえの えと、さいしょの おとが おなじ えを 1つ みつけて タッチしてね！",
+    "targetItem": {
+      "name": "めだか",
+      "initial": "め",
+      "illustration": "medaka"
+    },
+    "choices": [
+      {
+        "id": "s9_1",
+        "name": "おわん",
+        "illustration": "bowl"
+      },
+      {
+        "id": "s9_2",
+        "name": "でんわ",
+        "illustration": "phone"
+      },
+      {
+        "id": "s9_3",
+        "name": "れもん",
+        "illustration": "lemon"
+      },
+      {
+        "id": "s9_4",
+        "name": "よだれかけ",
+        "illustration": "bib"
+      },
+      {
+        "id": "s9_5",
+        "name": "めろん",
+        "illustration": "melon"
+      }
+    ],
+    "answerId": "s9_5",
+    "characterHint": "ひだりの えは「めだか」！さいしょの おとは「め」だよ！「め」で はじまる えを さがそう！",
+    "parentQuestion": "p.33原本（全9問・各5択）。濁音や似た音（例：こ/ご、ふ/ぶ）に惑わされず、最初の音をはっきり唱えて見分けましょう。"
+  },
+  {
+    "id": "exam-season-01",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（1もんめ・なつ）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "なつ",
+    "targetItem": {
+      "name": "ふうりん",
+      "illustration": "windchime"
+    },
+    "choices": [
+      {
+        "id": "se1_1",
+        "name": "はごいた",
+        "illustration": "hagoita"
+      },
+      {
+        "id": "se1_2",
+        "name": "おにのめん",
+        "illustration": "oni"
+      },
+      {
+        "id": "se1_3",
+        "name": "うきわ",
+        "illustration": "swimring"
+      },
+      {
+        "id": "se1_4",
+        "name": "かきごおり",
+        "illustration": "shavedice"
+      },
+      {
+        "id": "se1_5",
+        "name": "すとーぶ",
+        "illustration": "stove"
+      },
+      {
+        "id": "se1_6",
+        "name": "さくら",
+        "illustration": "sakura"
+      }
+    ],
+    "answerIds": [
+      "se1_3",
+      "se1_4"
+    ],
+    "characterHint": "ひだりの え「ふうりん」は『なつ』だよ！『なつ』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「うきわ」と「かきごおり」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-02",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（2もんめ・ふゆ）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "ふゆ",
+    "targetItem": {
+      "name": "せーたー",
+      "illustration": "sweater"
+    },
+    "choices": [
+      {
+        "id": "se2_1",
+        "name": "ひやしんす",
+        "illustration": "hyacinth"
+      },
+      {
+        "id": "se2_2",
+        "name": "もみじ",
+        "illustration": "maple"
+      },
+      {
+        "id": "se2_3",
+        "name": "あいす",
+        "illustration": "icepop"
+      },
+      {
+        "id": "se2_4",
+        "name": "かまきり",
+        "illustration": "mantis"
+      },
+      {
+        "id": "se2_5",
+        "name": "すきー",
+        "illustration": "ski"
+      },
+      {
+        "id": "se2_6",
+        "name": "かどまつ",
+        "illustration": "kadomatsu"
+      }
+    ],
+    "answerIds": [
+      "se2_5",
+      "se2_6"
+    ],
+    "characterHint": "ひだりの え「せーたー」は『ふゆ』だよ！『ふゆ』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「すきー」と「かどまつ」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-03",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（3もんめ・ふゆ）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "ふゆ",
+    "targetItem": {
+      "name": "ゆきだるま",
+      "illustration": "snowman"
+    },
+    "choices": [
+      {
+        "id": "se3_1",
+        "name": "にゅうがくしき",
+        "illustration": "schoolbag"
+      },
+      {
+        "id": "se3_2",
+        "name": "いもほり",
+        "illustration": "sweetpotato"
+      },
+      {
+        "id": "se3_3",
+        "name": "おつきみ",
+        "illustration": "tsukimi"
+      },
+      {
+        "id": "se3_4",
+        "name": "くりすますつりー",
+        "illustration": "xmastree"
+      },
+      {
+        "id": "se3_5",
+        "name": "あじさい",
+        "illustration": "hydrangea"
+      },
+      {
+        "id": "se3_6",
+        "name": "てぶくろ",
+        "illustration": "gloves"
+      }
+    ],
+    "answerIds": [
+      "se3_4",
+      "se3_6"
+    ],
+    "characterHint": "ひだりの え「ゆきだるま」は『ふゆ』だよ！『ふゆ』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「くりすますつりー」と「てぶくろ」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-04",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（4もんめ・はる）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "はる",
+    "targetItem": {
+      "name": "ちょうちょ",
+      "illustration": "butterfly"
+    },
+    "choices": [
+      {
+        "id": "se4_1",
+        "name": "ほたる",
+        "illustration": "firefly"
+      },
+      {
+        "id": "se4_2",
+        "name": "ひやしんす",
+        "illustration": "hyacinth"
+      },
+      {
+        "id": "se4_3",
+        "name": "こすもす",
+        "illustration": "cosmos"
+      },
+      {
+        "id": "se4_4",
+        "name": "まふらー",
+        "illustration": "scarf"
+      },
+      {
+        "id": "se4_5",
+        "name": "すけーと",
+        "illustration": "skate"
+      },
+      {
+        "id": "se4_6",
+        "name": "たけのこ",
+        "illustration": "bamboo_shoot"
+      }
+    ],
+    "answerIds": [
+      "se4_2",
+      "se4_6"
+    ],
+    "characterHint": "ひだりの え「ちょうちょ」は『はる』だよ！『はる』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「ひやしんす」と「たけのこ」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-05",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（5もんめ・なつ）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "なつ",
+    "targetItem": {
+      "name": "ひまわり",
+      "illustration": "sunflower"
+    },
+    "choices": [
+      {
+        "id": "se5_1",
+        "name": "かがみもち",
+        "illustration": "kagamimochi"
+      },
+      {
+        "id": "se5_2",
+        "name": "うちわ",
+        "illustration": "uchiwa"
+      },
+      {
+        "id": "se5_3",
+        "name": "ひなにんぎょう",
+        "illustration": "hina"
+      },
+      {
+        "id": "se5_4",
+        "name": "せみ",
+        "illustration": "cicada"
+      },
+      {
+        "id": "se5_5",
+        "name": "いちょう",
+        "illustration": "ginkgo"
+      },
+      {
+        "id": "se5_6",
+        "name": "なのはな",
+        "illustration": "nanohana"
+      }
+    ],
+    "answerIds": [
+      "se5_2",
+      "se5_4"
+    ],
+    "characterHint": "ひだりの え「ひまわり」は『なつ』だよ！『なつ』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「うちわ」と「せみ」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-06",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（6もんめ・はる）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "はる",
+    "targetItem": {
+      "name": "こいのぼり",
+      "illustration": "koinobori"
+    },
+    "choices": [
+      {
+        "id": "se6_1",
+        "name": "ゆり",
+        "illustration": "lily"
+      },
+      {
+        "id": "se6_2",
+        "name": "まめまき",
+        "illustration": "mamemaki"
+      },
+      {
+        "id": "se6_3",
+        "name": "もも",
+        "illustration": "peach"
+      },
+      {
+        "id": "se6_4",
+        "name": "こたつ",
+        "illustration": "kotatsu"
+      },
+      {
+        "id": "se6_5",
+        "name": "たんぽぽ",
+        "illustration": "dandelion"
+      },
+      {
+        "id": "se6_6",
+        "name": "ちょうちょとり",
+        "illustration": "butterfly_net"
+      }
+    ],
+    "answerIds": [
+      "se6_5",
+      "se6_6"
+    ],
+    "characterHint": "ひだりの え「こいのぼり」は『はる』だよ！『はる』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「たんぽぽ」と「ちょうちょとり」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-07",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（7もんめ・あき）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "あき",
+    "targetItem": {
+      "name": "すすき",
+      "illustration": "susuki"
+    },
+    "choices": [
+      {
+        "id": "se7_1",
+        "name": "たなばた",
+        "illustration": "tanabata"
+      },
+      {
+        "id": "se7_2",
+        "name": "つくし",
+        "illustration": "tsukushi"
+      },
+      {
+        "id": "se7_3",
+        "name": "もみじ",
+        "illustration": "maple"
+      },
+      {
+        "id": "se7_4",
+        "name": "きのこ",
+        "illustration": "mushroom"
+      },
+      {
+        "id": "se7_5",
+        "name": "さんたさん",
+        "illustration": "santa"
+      },
+      {
+        "id": "se7_6",
+        "name": "かぶとむし",
+        "illustration": "beetle"
+      }
+    ],
+    "answerIds": [
+      "se7_3",
+      "se7_4"
+    ],
+    "characterHint": "ひだりの え「すすき」は『あき』だよ！『あき』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「もみじ」と「きのこ」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-08",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（8もんめ・あき）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "あき",
+    "targetItem": {
+      "name": "こおろぎ",
+      "illustration": "cricket"
+    },
+    "choices": [
+      {
+        "id": "se8_1",
+        "name": "どんぐり",
+        "illustration": "acorn"
+      },
+      {
+        "id": "se8_2",
+        "name": "ゆきがっせん",
+        "illustration": "snowball"
+      },
+      {
+        "id": "se8_3",
+        "name": "ちゅうりっぷ",
+        "illustration": "tulip"
+      },
+      {
+        "id": "se8_4",
+        "name": "かしわもち",
+        "illustration": "kashiwamochi"
+      },
+      {
+        "id": "se8_5",
+        "name": "かき",
+        "illustration": "persimmon"
+      },
+      {
+        "id": "se8_6",
+        "name": "か",
+        "illustration": "mosquito"
+      }
+    ],
+    "answerIds": [
+      "se8_1",
+      "se8_5"
+    ],
+    "characterHint": "ひだりの え「こおろぎ」は『あき』だよ！『あき』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「どんぐり」と「かき」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "exam-season-09",
+    "month": "9月",
+    "domain": "exam_logic",
+    "pageRef": "p.34",
+    "isExam": true,
+    "type": "season_multi",
+    "title": "おなじ きせつ（9もんめ・なつ）",
+    "promptDisplay": "ひだりの えと おなじ きせつの ものを 2つ えらぼう！",
+    "promptSpeech": "ひだりの えと おなじ きせつの ものを、みぎの 6つから 2つ みつけて タッチしてね！",
+    "targetSeason": "なつ",
+    "targetItem": {
+      "name": "かいすいよく",
+      "illustration": "beach"
+    },
+    "choices": [
+      {
+        "id": "se9_1",
+        "name": "せんぷうき",
+        "illustration": "fan"
+      },
+      {
+        "id": "se9_2",
+        "name": "おはなみ",
+        "illustration": "sakura"
+      },
+      {
+        "id": "se9_3",
+        "name": "すいか",
+        "illustration": "watermelon"
+      },
+      {
+        "id": "se9_4",
+        "name": "かかし",
+        "illustration": "scarecrow"
+      },
+      {
+        "id": "se9_5",
+        "name": "つくし",
+        "illustration": "tsukushi"
+      },
+      {
+        "id": "se9_6",
+        "name": "つらら",
+        "illustration": "icicle"
+      }
+    ],
+    "answerIds": [
+      "se9_1",
+      "se9_3"
+    ],
+    "characterHint": "ひだりの え「かいすいよく」は『なつ』だよ！『なつ』の ものを 2つ さがしてみよう！",
+    "parentQuestion": "p.34原本（全9問・各6択）。正解は「せんぷうき」と「すいか」です。身近な行事・花・虫の季節を会話でつなげましょう。"
+  },
+  {
+    "id": "moon-match-all",
+    "month": "9月",
+    "domain": "moon",
+    "pageRef": "p.35",
+    "isExam": false,
+    "type": "line_match_moon",
+    "title": "つきの みちかけ 5つい5 せんむすび",
+    "promptDisplay": "つきの かたち と その なまえを せんで むすぼう！",
+    "promptSpeech": "ひだりの つきの かたち と、みぎの なまえを せんで むすぼう！ぜんぶ 5つ つなげるかな？",
+    "pairs": [
+      {
+        "id": "new",
+        "phase": "new",
+        "label": "しんげつ"
+      },
+      {
+        "id": "crescent",
+        "phase": "crescent",
+        "label": "みかづき"
+      },
+      {
+        "id": "first_quarter",
+        "phase": "first_quarter",
+        "label": "じょうげんのつき"
+      },
+      {
+        "id": "full",
+        "phase": "full",
+        "label": "まんげつ"
+      },
+      {
+        "id": "last_quarter",
+        "phase": "last_quarter",
+        "label": "かげんのつき"
+      }
+    ],
+    "rightOrder": [
+      "crescent",
+      "last_quarter",
+      "new",
+      "first_quarter",
+      "full"
+    ],
+    "characterHint": "ひだりの つきを タッチしてから、みぎの なまえを タッチして せんで つなごう！",
+    "parentQuestion": "p.35原本そのままの5対5線結びです。みぎが光るのが上弦、ひだりが光るのが下弦と覚えましょう。"
   },
   {
     "id": "moon-01",
-    "domain": "science_moon",
-    "type": "moon_phase",
-    "term": "後期",
     "month": "9月",
+    "domain": "moon",
     "pageRef": "p.35",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "つきの みちかけ①（みかづき）",
-    "promptDisplay": "この おつきさまの なまえは どれかな？",
-    "promptSpeech": "この おつきさまの なまえわ どれかな？",
-    "characterHint": "バナナみたいに ほそくて かわいい おつきさまだよ！",
-    "parentQuestion": "「ほそい おつきさまが どんどん ふくらんで まんげつに なるんだよ。よぞらで みつけたら おしえてね！」",
+    "type": "moon_phase",
     "phase": "crescent",
+    "title": "つきの なまえ：みかづき",
+    "promptDisplay": "ほそい バナナ みたいな この つきの なまえは なにかな？",
+    "promptSpeech": "ほそい バナナ みたいな この つきの なまえは なにかな？",
     "choices": [
-      { "id": "new", "label": "しんげつ" },
-      { "id": "crescent", "label": "みかづき" },
-      { "id": "full", "label": "まんげつ" }
+      {
+        "id": "crescent",
+        "label": "みかづき"
+      },
+      {
+        "id": "full",
+        "label": "まんげつ"
+      },
+      {
+        "id": "new",
+        "label": "しんげつ"
+      }
     ],
-    "answerId": "crescent"
+    "answerId": "crescent",
+    "characterHint": "ほそく ゆみみたいに ひかる つきだよ！",
+    "parentQuestion": "夜空の月を実際に観察しながら、5つの月相の名前を楽しく結びつけてみましょう。"
   },
   {
     "id": "moon-02",
-    "domain": "science_moon",
-    "type": "moon_phase",
-    "term": "後期",
     "month": "9月",
+    "domain": "moon",
     "pageRef": "p.35",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "つきの みちかけ②（じょうげんのつき）",
-    "promptDisplay": "みぎがわが ひかっている はんぶんの つきは どれかな？",
-    "promptSpeech": "みぎがわが ひかっている はんぶんの つきわ どれかな？",
-    "characterHint": "これから まんげつに むかって ふくらむ はんぶんの つきだよ！",
-    "parentQuestion": "「『じょうげん』は みぎがわ、『かげん』は ひだりがわが ひかるんだね。ゆみのかたちに みえるから『げん』っていうんだよ！」",
+    "type": "moon_phase",
     "phase": "first_quarter",
+    "title": "つきの なまえ：じょうげんのつき",
+    "promptDisplay": "この はんぶんの つきの なまえは なにかな？",
+    "promptSpeech": "この はんぶんの つきの なまえは なにかな？",
     "choices": [
-      { "id": "first_quarter", "label": "じょうげんのつき" },
-      { "id": "last_quarter", "label": "かげんのつき" },
-      { "id": "new", "label": "しんげつ" }
+      {
+        "id": "first_quarter",
+        "label": "じょうげんのつき"
+      },
+      {
+        "id": "last_quarter",
+        "label": "かげんのつき"
+      },
+      {
+        "id": "crescent",
+        "label": "みかづき"
+      }
     ],
-    "answerId": "first_quarter"
+    "answerId": "first_quarter",
+    "characterHint": "みぎがわが ひかって これから まんげつに なる はんぶんの つきは『じょうげん』だよ！",
+    "parentQuestion": "夜空の月を実際に観察しながら、5つの月相の名前を楽しく結びつけてみましょう。"
   },
   {
     "id": "moon-03",
-    "domain": "science_moon",
-    "type": "moon_phase",
-    "term": "後期",
     "month": "9月",
+    "domain": "moon",
     "pageRef": "p.35",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "つきの みちかけ③（しんげつ）",
-    "promptDisplay": "まっくろで みえない おつきさまの なまえは どれかな？",
-    "promptSpeech": "まっくろで みえない おつきさまの なまえわ どれかな？",
-    "characterHint": "あたらしく はじまる つき だから「しん…」だよ！",
-    "parentQuestion": "「まっくろで みえない『しんげつ』から、みかづき→じょうげん→まんげつ→かげん と くりかえすんだよ！」",
+    "type": "moon_phase",
     "phase": "new",
+    "title": "つきの なまえ：しんげつ",
+    "promptDisplay": "くらくて ほとんど みえない この つきの なまえは なにかな？",
+    "promptSpeech": "くらくて ほとんど みえない この つきの なまえは なにかな？",
     "choices": [
-      { "id": "full", "label": "まんげつ" },
-      { "id": "last_quarter", "label": "かげんのつき" },
-      { "id": "new", "label": "しんげつ" }
+      {
+        "id": "full",
+        "label": "まんげつ"
+      },
+      {
+        "id": "new",
+        "label": "しんげつ"
+      },
+      {
+        "id": "last_quarter",
+        "label": "かげんのつき"
+      }
     ],
-    "answerId": "new"
+    "answerId": "new",
+    "characterHint": "あたらしい つきの はじまり だから『しんげつ』っていうよ！",
+    "parentQuestion": "夜空の月を実際に観察しながら、5つの月相の名前を楽しく結びつけてみましょう。"
   },
   {
     "id": "moon-04",
-    "domain": "science_moon",
-    "type": "moon_phase",
-    "term": "後期",
     "month": "9月",
+    "domain": "moon",
     "pageRef": "p.35",
     "isExam": false,
-    "difficulty": 1,
-    "shortTitle": "つきの みちかけ④（まんげつ）",
-    "promptDisplay": "まんまるく かがやく おつきさまの なまえは どれかな？",
-    "promptSpeech": "まんまるく かがやく おつきさまの なまえわ どれかな？",
-    "characterHint": "ぜんぶ ひかって まんまるな つき だよ！",
-    "parentQuestion": "「十五夜（じゅうごや）のおつきさまは『まんげつ』だね！おだんごを かざって ながめるんだよ」",
+    "type": "moon_phase",
     "phase": "full",
+    "title": "つきの なまえ：まんげつ",
+    "promptDisplay": "まんまる ぴかぴかの この つきの なまえは なにかな？",
+    "promptSpeech": "まんまる ぴかぴかの この つきの なまえは なにかな？",
     "choices": [
-      { "id": "crescent", "label": "みかづき" },
-      { "id": "full", "label": "まんげつ" },
-      { "id": "new", "label": "しんげつ" }
+      {
+        "id": "crescent",
+        "label": "みかづき"
+      },
+      {
+        "id": "full",
+        "label": "まんげつ"
+      },
+      {
+        "id": "first_quarter",
+        "label": "じょうげんのつき"
+      }
     ],
-    "answerId": "full"
+    "answerId": "full",
+    "characterHint": "おつきみの ときに みる まんまるの つきだよ！",
+    "parentQuestion": "夜空の月を実際に観察しながら、5つの月相の名前を楽しく結びつけてみましょう。"
   },
   {
     "id": "moon-05",
-    "domain": "science_moon",
-    "type": "moon_phase",
-    "term": "後期",
     "month": "9月",
+    "domain": "moon",
     "pageRef": "p.35",
     "isExam": false,
-    "difficulty": 2,
-    "shortTitle": "つきの みちかけ⑤（かげんのつき）",
-    "promptDisplay": "ひだりがわが ひかっている はんぶんの つきは どれかな？",
-    "promptSpeech": "ひだりがわが ひかっている はんぶんの つきわ どれかな？",
-    "characterHint": "まんげつから すこしずつ ほそくなる はんぶんの つき だよ！",
-    "parentQuestion": "「ひだりがわが ひかる はんぶんの つきは『かげんのつき』っていうんだよ！」",
+    "type": "moon_phase",
     "phase": "last_quarter",
+    "title": "つきの なまえ：かげんのつき",
+    "promptDisplay": "この はんぶんの つきの なまえは なにかな？",
+    "promptSpeech": "この はんぶんの つきの なまえは なにかな？",
     "choices": [
-      { "id": "first_quarter", "label": "じょうげんのつき" },
-      { "id": "last_quarter", "label": "かげんのつき" },
-      { "id": "crescent", "label": "みかづき" }
+      {
+        "id": "first_quarter",
+        "label": "じょうげんのつき"
+      },
+      {
+        "id": "last_quarter",
+        "label": "かげんのつき"
+      },
+      {
+        "id": "new",
+        "label": "しんげつ"
+      }
     ],
-    "answerId": "last_quarter"
+    "answerId": "last_quarter",
+    "characterHint": "ひだりがわが ひかって ほそくなっていく はんぶんの つきは『かげん』だよ！",
+    "parentQuestion": "夜空の月を実際に観察しながら、5つの月相の名前を楽しく結びつけてみましょう。"
   }
 ]

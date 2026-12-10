@@ -106,7 +106,7 @@ const DEFAULT_DEMO_STATE = {
     },
     {
       questionId: 'moon-01',
-      domain: 'science_moon',
+      domain: 'moon',
       correct: true,
       timestamp: Date.now() - 1200000,
       pageRef: 'p.35',

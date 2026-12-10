@@ -394,9 +394,9 @@ export default function ParentView({
                 </div>
               ))}
             </div>
-            <h3 style={{ marginTop: 20 }}>現在の収録状況（9月・全9単元／計 {questions.length} 問）</h3>
+            <h3 style={{ marginTop: 20 }}>現在の収録状況（9月テキスト全35ページ＋カード学習／計 {questions.length + 90 + 48} 項目）</h3>
             <p className="panel-lead">
-              カタカナ・助詞・続いた計算・繰り上がる足し算・小学校入試図形/思考（p.27〜34）・月の満ち欠け（p.35 全5相）の9単元・計 <strong>{questions.length}問</strong> を収録しています。今後の月別テキスト追加にも対応した構成です。
+              原本p.3〜p.35の全問題（カタカナ書き・単語 <strong>90項目</strong>、まちがいなおし・助詞・助動詞・作文・計算・小学校入試・月の満ち欠け <strong>{questions.length}問</strong>）に加え、p.2カード学習「世界の国旗（24か国）」「世界の地域の動物（24種）」を完全収録しています。
             </p>
           </div>
         </div>
