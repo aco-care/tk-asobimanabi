@@ -1,11 +1,11 @@
 import React from 'react';
 import PhraseText from './PhraseText';
 import Icon2yo from './Icons2yo';
+import { getMascotAsset2yo } from '../utils/assetOverrides2yo';
 
 /**
  * TKあそびまなび 2さい 主役キャラクター「ピヨたま」
- * 2歳児テキスト表紙のマスコットから着想を得た、丸くてあたたかいオリジナルキャラクター。
- * 状態（idle / talking / happy / curious / celebrate）に応じて全身がぷるん・ぴょんぴょん動きます。
+ * - `src/assets/mascot/<mood>.png|svg|webp` に画像を置くだけで自動差し替え可能
  */
 export default function Mascot2yo({
   mood = 'idle',
@@ -17,6 +17,7 @@ export default function Mascot2yo({
   className = '',
 }) {
   const effectiveMood = isSpeaking && mood === 'idle' ? 'talking' : mood;
+  const overrideUrl = getMascotAsset2yo(effectiveMood);
 
   return (
     <div
@@ -41,8 +42,16 @@ export default function Mascot2yo({
         className={`mascot2-btn mood-${effectiveMood}`}
         onClick={onClick}
         aria-label="ピヨたまに タッチする"
-        style={{ width: size, height: size }}
+        style={{ width: 'var(--mascot-size)', height: 'var(--mascot-size)' }}
       >
+        {overrideUrl ? (
+          <img
+            src={overrideUrl}
+            alt="ピヨたま"
+            className="mascot2-svg mascot2-img"
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        ) : (
         <svg viewBox="0 0 200 200" width="100%" height="100%" className="mascot2-svg">
           {/* やわらかな地面のかげ */}
           <ellipse cx="100" cy="182" rx="50" ry="11" fill="rgba(160, 102, 54, 0.16)" className="mascot2-shadow" />
@@ -198,6 +207,7 @@ export default function Mascot2yo({
             )}
           </g>
         </svg>
+        )}
       </button>
     </div>
   );

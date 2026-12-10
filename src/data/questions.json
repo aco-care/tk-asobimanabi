@@ -103,7 +103,7 @@
     "shortTitle": "しかくちゅうの てんかいず",
     "promptDisplay": "うえの ながいはこは、どの てんかいずを くみたてた ものかな？",
     "promptSpeech": "うえの ながいはこわ、どの てんかいずお くみたてた ものかな？",
-    "characterHint": "よこの めんは ほそながい しかくが 4まい、うえと したは せいはうけいが 2まい だよ！",
+    "characterHint": "よこの めんは ほそながい しかくが 4まい、うえと したは せいほうけいが 2まい だよ！",
     "parentQuestion": "「さいころの はこと、この ながいはこ、よこの めんの ながさが ちがうことに きづいたかな？」と話してみましょう。",
     "solidType": "square_prism",
     "solidName": "しかくちゅう（ながいはこ）",
@@ -1140,7 +1140,7 @@
     "pageRef": "p.35",
     "isExam": false,
     "difficulty": 2,
-    "shortTitle": "つきの みちかけ③（しんげつ・まんげつ）",
+    "shortTitle": "つきの みちかけ③（しんげつ）",
     "promptDisplay": "まっくろで みえない おつきさまの なまえは どれかな？",
     "promptSpeech": "まっくろで みえない おつきさまの なまえわ どれかな？",
     "characterHint": "あたらしく はじまる つき だから「しん…」だよ！",
@@ -1152,5 +1152,49 @@
       { "id": "new", "label": "しんげつ" }
     ],
     "answerId": "new"
+  },
+  {
+    "id": "moon-04",
+    "domain": "science_moon",
+    "type": "moon_phase",
+    "term": "後期",
+    "month": "9月",
+    "pageRef": "p.35",
+    "isExam": false,
+    "difficulty": 1,
+    "shortTitle": "つきの みちかけ④（まんげつ）",
+    "promptDisplay": "まんまるく かがやく おつきさまの なまえは どれかな？",
+    "promptSpeech": "まんまるく かがやく おつきさまの なまえわ どれかな？",
+    "characterHint": "ぜんぶ ひかって まんまるな つき だよ！",
+    "parentQuestion": "「十五夜（じゅうごや）のおつきさまは『まんげつ』だね！おだんごを かざって ながめるんだよ」",
+    "phase": "full",
+    "choices": [
+      { "id": "crescent", "label": "みかづき" },
+      { "id": "full", "label": "まんげつ" },
+      { "id": "new", "label": "しんげつ" }
+    ],
+    "answerId": "full"
+  },
+  {
+    "id": "moon-05",
+    "domain": "science_moon",
+    "type": "moon_phase",
+    "term": "後期",
+    "month": "9月",
+    "pageRef": "p.35",
+    "isExam": false,
+    "difficulty": 2,
+    "shortTitle": "つきの みちかけ⑤（かげんのつき）",
+    "promptDisplay": "ひだりがわが ひかっている はんぶんの つきは どれかな？",
+    "promptSpeech": "ひだりがわが ひかっている はんぶんの つきわ どれかな？",
+    "characterHint": "まんげつから すこしずつ ほそくなる はんぶんの つき だよ！",
+    "parentQuestion": "「ひだりがわが ひかる はんぶんの つきは『かげんのつき』っていうんだよ！」",
+    "phase": "last_quarter",
+    "choices": [
+      { "id": "first_quarter", "label": "じょうげんのつき" },
+      { "id": "last_quarter", "label": "かげんのつき" },
+      { "id": "crescent", "label": "みかづき" }
+    ],
+    "answerId": "last_quarter"
   }
 ]

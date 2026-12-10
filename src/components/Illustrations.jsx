@@ -1,8 +1,9 @@
 import React from 'react';
+import { getArtAsset } from '../utils/assetOverrides';
 
 /**
  * テキストブックの写真を直接使わず、5歳児が見やすくワクワクするオリジナルSVGイラスト集。
- * 展開図プレビュー・積み木の上から見た図（3Dデータから自動生成）・重ね図形・鏡映像・月の満ち欠け・生活イラストをすべて内蔵。
+ * - `src/assets/art/<name>.png|svg|webp` に画像を置くだけで自動差し替え可能
  */
 
 /** 1. 積み木の上から見た図（3Dブロック配列から幾何学的に100%正確に生成！） */
@@ -194,17 +195,17 @@ export function Net2DPreview({ kind, size = 110 }) {
       )}
       {kind === 'cone' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#F3E8FF">
-          {/* 正解：円錐の展開図（扇形1つ＋円1つ） */}
-          <circle cx="60" cy="27" r="16" fill="#E9D5FF" />
-          <path d="M60 44 L18 72 Q60 94 102 72 Z" fill="#DDD6FE" />
+          {/* 正解：円錐の展開図（扇形の弧に底面の円が1つ接合） */}
+          <path d="M60 12 L22 50 Q60 66 98 50 Z" fill="#DDD6FE" />
+          <circle cx="60" cy="74" r="16" fill="#E9D5FF" />
         </g>
       )}
       {kind === 'cone_bad_two' && (
         <g stroke={stroke} strokeWidth="2.2" fill="#F3E8FF">
-          {/* ひっかけ：円が2つ付いている */}
-          <circle cx="42" cy="25" r="14" fill="#E9D5FF" />
-          <circle cx="78" cy="25" r="14" fill="#E9D5FF" />
-          <path d="M60 44 L18 72 Q60 94 102 72 Z" fill="#DDD6FE" />
+          {/* ひっかけ：底面の円が2つ付いている */}
+          <path d="M60 12 L22 50 Q60 66 98 50 Z" fill="#DDD6FE" />
+          <circle cx="42" cy="74" r="14" fill="#E9D5FF" />
+          <circle cx="78" cy="74" r="14" fill="#E9D5FF" />
         </g>
       )}
     </svg>
@@ -255,8 +256,8 @@ export function OverlapCardSVG({ layers = [], size = 96 }) {
         return (
           <g key={idx}>
             <circle cx="50" cy="50" r="38" fill="none" stroke="#2D3142" strokeWidth="2.5" />
-            <path d="M50,50 L23,23 A38,38 0 0,1 50,12 Z" fill="#E04338" />
-            <path d="M50,50 L77,77 A38,38 0 0,1 50,88 Z" fill="#E04338" />
+            <path d="M50,50 L23,23 A38,38 0 0,1 50,12 Z" fill="#2D3142" />
+            <path d="M50,50 L77,77 A38,38 0 0,1 50,88 Z" fill="#2D3142" />
           </g>
         );
       case 'pie_wrong1':
@@ -264,7 +265,7 @@ export function OverlapCardSVG({ layers = [], size = 96 }) {
           <g key={idx}>
             <circle cx="50" cy="50" r="38" fill="none" stroke="#2D3142" strokeWidth="2.5" />
             <path d="M50,50 L12,50 A38,38 0 0,1 50,12 Z" fill="#2D3142" />
-            <path d="M50,50 L88,50 A38,38 0 0,1 50,88 Z" fill="#E04338" />
+            <path d="M50,50 L88,50 A38,38 0 0,1 50,88 Z" fill="#2D3142" />
           </g>
         );
       case 'pie_wrong2':
@@ -272,7 +273,7 @@ export function OverlapCardSVG({ layers = [], size = 96 }) {
           <g key={idx}>
             <circle cx="50" cy="50" r="38" fill="none" stroke="#2D3142" strokeWidth="2.5" />
             <path d="M50,50 L50,12 A38,38 0 0,1 88,50 Z" fill="#2D3142" />
-            <path d="M50,50 L88,50 A38,38 0 0,1 50,88 Z" fill="#E04338" />
+            <path d="M50,50 L88,50 A38,38 0 0,1 50,88 Z" fill="#2D3142" />
           </g>
         );
       default:
@@ -435,6 +436,18 @@ export function MoonPhaseSVG({ phase, size = 130 }) {
 
 /** 7. オリジナル生活・自然イラスト（p.11-19, p.33-34対応） */
 export function ItemIllustration({ name, size = 84 }) {
+  const overrideUrl = getArtAsset(name);
+  if (overrideUrl) {
+    return (
+      <img
+        src={overrideUrl}
+        alt={name}
+        width={size}
+        height={size}
+        style={{ width: size, height: size, objectFit: 'contain' }}
+      />
+    );
+  }
   const map = {
     seesaw: (
       <g>

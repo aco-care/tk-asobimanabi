@@ -1,12 +1,27 @@
 import React from 'react';
+import { getIconAsset2yo } from '../utils/assetOverrides2yo';
 
 /**
  * TKあそびまなび 2さい 統一デザイン・オリジナル絵本SVGアイコン集
- * OS依存の絵文字を使わず、ピヨたまと同じ「あたたかいココア色の丸い輪郭＋パステル塗り」で
- * ホーム・ボタン・お花メーター・全6単元アイコンを統一しています。
+ * - `src/assets/icons/<name>.png|svg|webp` に画像を置くだけで自動差し替え可能
  */
 export default function Icon2yo({ name, size = 28, className = '' }) {
   const s = size;
+  const overrideUrl = getIconAsset2yo(name);
+  if (overrideUrl) {
+    return (
+      <img
+        src={overrideUrl}
+        alt=""
+        width={s}
+        height={s}
+        className={`icon2-svg icon2-img ${className}`}
+        aria-hidden="true"
+        style={{ width: s, height: s, objectFit: 'contain' }}
+      />
+    );
+  }
+
   const stroke = '#4A3735';
 
   return (

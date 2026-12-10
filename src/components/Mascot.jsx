@@ -1,10 +1,10 @@
 import React from 'react';
 import PhraseText from './PhraseText';
+import { getMascotAsset } from '../utils/assetOverrides';
 
 /**
- * TKあそびまなび 主役キャラクター「ピヨたま」
- * テキストブック表紙のかわいい丸いマスコットから着想を得たオリジナルキャラクター。
- * 状態（idle / talking / happy / thinking / celebrate）に応じて表情と動きが変化します。
+ * TKあそびまなび 5さい 主役キャラクター「ピヨたま」
+ * - `src/assets/mascot/<mood>.png|svg|webp` に画像を置くだけで自動差し替え可能
  */
 export default function Mascot({
   mood = 'idle',
@@ -15,6 +15,8 @@ export default function Mascot({
   className = '',
 }) {
   const effectiveMood = isSpeaking && mood === 'idle' ? 'talking' : mood;
+  const overrideUrl = getMascotAsset(effectiveMood);
+  const BodyTag = onClick ? 'button' : 'div';
 
   return (
     <div className={`mascot-wrap ${className}`} style={{ '--mascot-size': `${size}px` }}>
@@ -23,13 +25,21 @@ export default function Mascot({
           <PhraseText text={speech} />
         </div>
       )}
-      <button
-        type="button"
-        className={`mascot-btn mood-${effectiveMood}`}
+      <BodyTag
+        type={onClick ? 'button' : undefined}
+        className={`mascot-btn mood-${effectiveMood} ${onClick ? 'interactive' : 'static'}`}
         onClick={onClick}
-        aria-label="ピヨたまに タッチして おはなしする"
-        style={{ width: size, height: size }}
+        aria-label={onClick ? 'ピヨたまに タッチして おはなしする' : undefined}
+        style={{ width: 'var(--mascot-size)', height: 'var(--mascot-size)' }}
       >
+        {overrideUrl ? (
+          <img
+            src={overrideUrl}
+            alt="ピヨたま"
+            className="mascot-svg mascot-img"
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        ) : (
         <svg viewBox="0 0 200 200" width="100%" height="100%" className="mascot-svg">
           {/* 地面のやわらかい影 */}
           <ellipse cx="100" cy="182" rx="48" ry="10" fill="rgba(45, 72, 102, 0.14)" className="mascot-shadow" />
@@ -170,7 +180,8 @@ export default function Mascot({
             )}
           </g>
         </svg>
-      </button>
+        )}
+      </BodyTag>
     </div>
   );
 }

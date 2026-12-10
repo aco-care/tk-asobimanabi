@@ -600,7 +600,39 @@ export function DotGridBoard({ question, onComplete }) {
   }, [question.id]);
 
   const normEdge = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-  const targetSet = new Set(targetEdges.map(([a, b]) => normEdge(a, b)));
+
+  const gcd = (a, b) => {
+    let x = Math.abs(a);
+    let y = Math.abs(b);
+    while (y !== 0) {
+      const t = x % y;
+      x = y;
+      y = t;
+    }
+    return x || 1;
+  };
+
+  // 同一直線上の点を経由して分割描画しても同一図形と判定できるよう最小格子辺へ分解
+  const expandToUnitEdges = (edgePairs) => {
+    const set = new Set();
+    for (const [a, b] of edgePairs) {
+      const [x1, y1] = a.split(',').map(Number);
+      const [x2, y2] = b.split(',').map(Number);
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const steps = gcd(dx, dy);
+      const sx = dx / steps;
+      const sy = dy / steps;
+      for (let i = 0; i < steps; i += 1) {
+        const p1 = `${x1 + sx * i},${y1 + sy * i}`;
+        const p2 = `${x1 + sx * (i + 1)},${y1 + sy * (i + 1)}`;
+        set.add(normEdge(p1, p2));
+      }
+    }
+    return set;
+  };
+
+  const targetUnitSet = expandToUnitEdges(targetEdges);
 
   const handleDotClick = (key) => {
     if (done) return;
@@ -619,9 +651,9 @@ export function DotGridBoard({ question, onComplete }) {
   };
 
   const checkAnswer = () => {
-    const userSet = new Set(edges);
+    const userUnitSet = expandToUnitEdges(edges.map((e) => e.split('|')));
     const allMatch =
-      targetSet.size === userSet.size && [...targetSet].every((e) => userSet.has(e));
+      targetUnitSet.size === userUnitSet.size && [...targetUnitSet].every((e) => userUnitSet.has(e));
     if (allMatch) {
       setDone(true);
       onComplete(true);

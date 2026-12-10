@@ -38,13 +38,7 @@ const HOME_GREETINGS = [
   },
 ];
 
-const NEXT_ACTIVITY_ORDER = [
-  'shape_roll',
-  'hiragana_ha_ma',
-  'counting_words',
-  'trace_4_5',
-  'vehicle_cards',
-];
+const NEXT_ACTIVITY_ORDER = curriculum.activities.map((a) => a.id);
 
 export default function App() {
   const [screen, setScreen] = useState('home'); // 'home' | 'play' | 'celebrate' | 'parent'
@@ -191,7 +185,7 @@ export default function App() {
 
   return (
     <div className="app2-viewport">
-      {/* === 1. ホーム画面（2〜3歳児向け 1画面プレイマット・スクロールゼロ設計） === */}
+      {/* === 1. ホーム画面（2〜3歳児向け 1画面プレイマット・スマホ/タブレット/PC 3段階対応） === */}
       {screen === 'home' && (
         <div className="home2-screen home2-playmat">
           <div className="meadow2-decor" aria-hidden="true">
@@ -202,131 +196,152 @@ export default function App() {
             <div className="hill2-fg" />
           </div>
 
-          {/* 1行固定コンパクトバー（大人向け要素は控えめに右上へ集約） */}
-          <header className="home2-topbar compact">
-            <div className="brand2-mini">
-              <Icon2yo name="sun" size={22} />
-              <span>あそびまなび</span>
-            </div>
-
-            <div className="home2-top-right compact">
-              <button
-                type="button"
-                className="ghost2-sound-btn"
-                onClick={toggleMute}
-                aria-label={mutedUi ? 'おとを オンにする' : 'おとを オフにする'}
-              >
-                <Icon2yo name={mutedUi ? 'sound_off' : 'sound_on'} size={18} />
-              </button>
-              <button
-                type="button"
-                className={`parent2-hold-btn ${parentHolding ? 'holding' : ''}`}
-                onPointerDown={startParentHold}
-                onPointerUp={() => cancelParentHold(true)}
-                onPointerLeave={() => cancelParentHold(false)}
-                onPointerCancel={() => cancelParentHold(false)}
-                onContextMenu={(e) => e.preventDefault()}
-                aria-label="おうちのかた（1びょう ながおしで ひらく）"
-              >
-                <span className="hold2-fill" aria-hidden="true" />
-                <Icon2yo name="lock" size={13} />
-                <span>おうちのかた</span>
-              </button>
-            </div>
-          </header>
-
-          {parentHintToast && (
-            <div className="parent2-hold-toast" role="status">
-              おとなのひと：ボタンを 1びょう ながおし
-            </div>
-          )}
-
-          {/* 横並びヒーロー帯：ピヨたま（左）＋ 吹き出し＆タップで喋る3つのおはな（右） */}
-          <section className="home2-hero-band" aria-label="ピヨたまと きょうのおはな">
-            <div className="hero2-mascot-left">
-              <Mascot2yo
-                mood={homeMood}
-                size={104}
-                isSpeaking={homeSpeaking}
-                onClick={handleMascotTap}
-              />
-            </div>
-
-            <div className="hero2-right-col">
-              <button
-                type="button"
-                className="hero2-speech-pill"
-                onClick={handleMascotTap}
-              >
-                <Icon2yo name="sound_on" size={16} />
-                <span>{homeSpeech}</span>
-              </button>
-
-              <button
-                type="button"
-                className={`daily2-flower-bar ${dailyComplete ? 'complete' : ''}`}
-                onClick={handleFlowerGoalTap}
-                aria-label={`きょうのおはな ${dailyDone} / ${progress.todayTarget}`}
-              >
-                <div className="daily2-flower-icons">
-                  {Array.from({ length: progress.todayTarget }).map((_, i) => (
-                    <span key={i} className={`flower2-pip ${i < dailyDone ? 'bloomed' : ''}`}>
-                      <Icon2yo name={i < dailyDone ? 'flower' : 'sprout'} size={28} />
-                    </span>
-                  ))}
+          <div className="home2-inner">
+            {/* 1行固定コンパクトバー（大人向け要素は控えめに右上へ集約） */}
+            <header className="home2-topbar compact">
+              <div className="brand2-group">
+                <div className="brand2-mini">
+                  <Icon2yo name="sun" size={22} />
+                  <span>あそびまなび</span>
                 </div>
-                <span className="daily2-goal-mini">5〜10ぷん</span>
-              </button>
-            </div>
-          </section>
+                <span className="month2-pill">{curriculum.month || '9月'}</span>
+              </div>
 
-          {/* 脈動する超巨大「あそぶ！」ヒーローCTA（文字が読めなくても一目で分かる主役ボタン） */}
-          <button
-            type="button"
-            className="btn2-hero-play"
-            onClick={() => openActivity(todayRecommendedAct.id)}
-          >
-            <span className="hero-play-icon">
-              <Icon2yo name={todayRecommendedAct.icon} size={38} />
-            </span>
-            <span className="hero-play-text">
-              <strong>あそぶ！</strong>
-              <small>{todayRecommendedAct.shortName}</small>
-            </span>
-            <span className="hero-play-arrow" aria-hidden="true">
-              <Icon2yo name="next" size={24} />
-            </span>
-          </button>
-
-          {/* 絵が主役の5単元トイブロック（上2枚＋下3枚の5枚完結・孤立カードなし・スクロールゼロ） */}
-          <main className="toys2-grid" aria-label="あそびを えらぶ">
-            {curriculum.activities.map((act, idx) => {
-              const isRec = act.id === todayRecommendedAct.id;
-              return (
+              <div className="home2-top-right compact">
                 <button
-                  key={act.id}
                   type="button"
-                  className={`toy2-card ${idx < 2 ? 'toy2-wide' : 'toy2-compact'} ${isRec ? 'recommended' : ''}`}
-                  style={{
-                    '--u-color': act.color,
-                    '--u-dark': act.colorDark,
-                    '--u-soft': act.bgSoft,
-                  }}
-                  onClick={() => openActivity(act.id)}
+                  className="ghost2-sound-btn"
+                  onClick={toggleMute}
+                  aria-label={mutedUi ? 'おとを オンにする' : 'おとを オフにする'}
                 >
-                  {isRec && (
-                    <span className="toy2-rec-star" aria-hidden="true">
-                      <Icon2yo name="sparkle" size={18} />
-                    </span>
-                  )}
-                  <span className="toy2-art">
-                    <Icon2yo name={act.icon} size={idx < 2 ? 58 : 50} />
-                  </span>
-                  <strong className="toy2-title">{act.shortName}</strong>
+                  <Icon2yo name={mutedUi ? 'sound_off' : 'sound_on'} size={18} />
                 </button>
-              );
-            })}
-          </main>
+                <button
+                  type="button"
+                  className={`parent2-hold-btn ${parentHolding ? 'holding' : ''}`}
+                  onPointerDown={startParentHold}
+                  onPointerUp={() => cancelParentHold(true)}
+                  onPointerLeave={() => cancelParentHold(false)}
+                  onPointerCancel={() => cancelParentHold(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      sfx.tap();
+                      stopSpeaking();
+                      setScreen('parent');
+                    }
+                  }}
+                  onContextMenu={(e) => e.preventDefault()}
+                  title="1びょう ながおし で 保護者ノートをひらきます"
+                  aria-label="おうちのかた（1びょう ながおしで ひらく）"
+                >
+                  <span className="hold2-fill" aria-hidden="true" />
+                  <Icon2yo name="lock" size={13} />
+                  <span>おうちのかた</span>
+                </button>
+              </div>
+            </header>
+
+            {parentHintToast && (
+              <div className="parent2-hold-toast" role="status">
+                おとなのひと：ボタンを 1びょう ながおし
+              </div>
+            )}
+
+            <div className="home2-main-grid">
+              <div className="home2-left-pane">
+                {/* 横並びヒーロー帯：ピヨたま（左）＋ 吹き出し＆タップで喋る3つのおはな（右） */}
+                <section className="home2-hero-band" aria-label="ピヨたまと きょうのおはな">
+                  <div className="hero2-mascot-left">
+                    <Mascot2yo
+                      mood={homeMood}
+                      size={104}
+                      isSpeaking={homeSpeaking}
+                      onClick={handleMascotTap}
+                    />
+                  </div>
+
+                  <div className="hero2-right-col">
+                    <button
+                      type="button"
+                      className="hero2-speech-pill"
+                      onClick={handleMascotTap}
+                    >
+                      <Icon2yo name="sound_on" size={16} />
+                      <span>{homeSpeech}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`daily2-flower-bar ${dailyComplete ? 'complete' : ''}`}
+                      onClick={handleFlowerGoalTap}
+                      aria-label={`きょうのおはな ${dailyDone} / ${progress.todayTarget}`}
+                    >
+                      <div className="daily2-flower-icons">
+                        {Array.from({ length: progress.todayTarget }).map((_, i) => (
+                          <span key={i} className={`flower2-pip ${i < dailyDone ? 'bloomed' : ''}`}>
+                            <Icon2yo name={i < dailyDone ? 'flower' : 'sprout'} size={28} />
+                          </span>
+                        ))}
+                      </div>
+                      <span className="daily2-goal-mini">5〜10ぷん</span>
+                    </button>
+                  </div>
+                </section>
+
+                {/* 脈動する超巨大「あそぶ！」ヒーローCTA（文字が読めなくても一目で分かる主役ボタン） */}
+                <button
+                  type="button"
+                  className="btn2-hero-play"
+                  onClick={() => openActivity(todayRecommendedAct.id)}
+                >
+                  <span className="hero-play-icon">
+                    <Icon2yo name={todayRecommendedAct.icon} size={38} />
+                  </span>
+                  <span className="hero-play-text">
+                    <strong>あそぶ！</strong>
+                    <small>{todayRecommendedAct.shortName}</small>
+                  </span>
+                  <span className="hero-play-arrow" aria-hidden="true">
+                    <Icon2yo name="next" size={24} />
+                  </span>
+                </button>
+              </div>
+
+              {/* 絵が主役のトイブロック（5単元完結＆将来6単元以上に増えても自動調整） */}
+              <main
+                className={`toys2-grid ${curriculum.activities.length > 5 ? 'many-units' : ''}`}
+                aria-label="あそびを えらぶ"
+              >
+                {curriculum.activities.map((act, idx) => {
+                  const isRec = act.id === todayRecommendedAct.id;
+                  return (
+                    <button
+                      key={act.id}
+                      type="button"
+                      className={`toy2-card ${idx < 2 ? 'toy2-wide' : 'toy2-compact'} ${isRec ? 'recommended' : ''}`}
+                      style={{
+                        '--u-color': act.color,
+                        '--u-dark': act.colorDark,
+                        '--u-soft': act.bgSoft,
+                      }}
+                      onClick={() => openActivity(act.id)}
+                    >
+                      {isRec && (
+                        <span className="toy2-rec-star" aria-hidden="true">
+                          <Icon2yo name="sparkle" size={18} />
+                        </span>
+                      )}
+                      <span className="toy2-art">
+                        <Icon2yo name={act.icon} size={idx < 2 ? 58 : 50} />
+                      </span>
+                      <strong className="toy2-title">{act.shortName}</strong>
+                    </button>
+                  );
+                })}
+              </main>
+            </div>
+          </div>
         </div>
       )}
 

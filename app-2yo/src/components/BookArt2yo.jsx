@@ -1,14 +1,26 @@
 import React, { useId } from 'react';
+import { getArtAsset2yo } from '../utils/assetOverrides2yo';
 
 /**
  * TKあそびまなび 2さい 絵本デザイナー仕様・オリジナルイラスト集
- * - すべてのイラストに共通の「やわらかな水彩グラデーション・立体ハイライト・やさしい地面影・
- *   ココア色の均一輪郭」を適用し、図形を並べただけの見た目にならないよう丁寧に造形しています。
- * - ひざ（半ズボン＋赤い靴の子どもの足＋膝ハイライト）、ひじ（半袖の曲げた腕）、
- *   うし（目と重ならない模様・大きな耳・きらきら目＋ほっぺ）など視認性を徹底改善。
+ * - `src/assets/art/<kind>.png|svg|webp` に画像を置くだけで自動差し替え可能
  */
 export default function BookArt2yo({ kind, size = 112, className = '' }) {
   const uid = useId().replace(/:/g, '');
+  const overrideUrl = getArtAsset2yo(kind);
+  if (overrideUrl) {
+    return (
+      <img
+        src={overrideUrl}
+        alt={kind}
+        width={size}
+        height={size}
+        className={`book-art-svg book-art-img ${className}`}
+        style={{ width: size, height: size, objectFit: 'contain' }}
+      />
+    );
+  }
+
   const stroke = '#4A3735';
 
   return (

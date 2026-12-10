@@ -51,7 +51,7 @@ const DEFAULT_DEMO_STATE = {
       parentQuestion: '「こえに だすと『わ』に きこえるけれど、かくときは『は』になるんだよ。ほかにも『〜は』がつく ことばを さがしてみよう！」',
     },
     {
-      questionId: 'particle-02',
+      questionId: 'particle-03',
       domain: 'particles',
       correct: true,
       timestamp: Date.now() - 86400000,
@@ -83,8 +83,8 @@ const DEFAULT_DEMO_STATE = {
       correct: true,
       timestamp: Date.now() - 3600000,
       pageRef: 'p.20',
-      title: '2 + 8 + 0',
-      parentQuestion: '「2と8を さきに たすと いくつになるかな？10のかたまり みつけたね！」と工夫をほめてみましょう。',
+      title: '6 + 3 + 1',
+      parentQuestion: '「じゅんばんに たしていくと ぴったり 10 になったね！」と手順をほめてみましょう。',
     },
     {
       questionId: 'calc-carry-01',
@@ -97,7 +97,7 @@ const DEFAULT_DEMO_STATE = {
     },
     {
       questionId: 'exam-overlap-01',
-      domain: 'exam_logic',
+      domain: 'exam_spatial',
       correct: true,
       timestamp: Date.now() - 1800000,
       pageRef: 'p.29',
