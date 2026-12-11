@@ -3864,6 +3864,30 @@ button.flower-dot:disabled {
   color: #166534;
 }
 
+.kata-feedback-banner.info {
+  background: #EFF6FF;
+  border: 2.5px solid #60A5FA;
+  color: #1D4ED8;
+}
+
+.kata-model-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kata-stroke-badge {
+  background: #FFF7ED;
+  border: 2px solid #FDBA74;
+  color: #C2410C;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .kata-board-actions {
   display: flex;
   gap: 10px;
